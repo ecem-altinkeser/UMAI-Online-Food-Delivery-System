@@ -91,3 +91,157 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+
+# Online Delivery System - Git Workflow Guide
+
+Welcome to the **Online Delivery System** repository! This guide explains how to set up the repository, work with branches, and contribute using Git.
+
+## **Getting Started**
+
+### **1. Clone the Repository**
+To get a local copy of the repository, run:
+```bash
+git clone https://gitlab.com/your-username/your-repo.git
+cd your-repo
+```
+
+### **2. Create a New Branch**
+Before making any changes, create a new branch:
+```bash
+git checkout -b feature-branch-name
+```
+Replace `feature-branch-name` with a meaningful name, such as `update-ui` or `add-api-endpoint`.
+
+### **3. Make Changes and Update the Branch**
+Edit or add new files as needed. You can check the status of your changes with:
+```bash
+git status
+```
+To add all changes:
+```bash
+git add .
+```
+To add specific files:
+```bash
+git add file-name
+```
+
+### **4. Commit Your Changes**
+Once you've made changes, commit them with a meaningful message:
+```bash
+git commit -m "Describe your changes here"
+```
+
+### **5. Push Your Branch to GitLab**
+After committing, push your branch to GitLab:
+```bash
+git push origin feature-branch-name
+```
+
+### **6. Create a Merge Request (Pull Request)**
+1. Go to **GitLab → Your Repository**.
+2. Click on **Merge Requests**.
+3. Click **New Merge Request**.
+4. Select your branch (`feature-branch-name`) as the source and `main` as the target.
+5. Add a description of your changes and click **Create Merge Request**.
+
+### **7. Code Review and Merging**
+- The team will review your code and may request changes.
+- Once approved, the branch will be merged into `main`.
+- After merging, delete the branch:
+  ```bash
+  git branch -d feature-branch-name
+  git push origin --delete feature-branch-name
+  ```
+
+## **Additional Git Commands**
+
+### **Get Another Branch**
+To switch to or get another branch in your Git repository, follow these steps:
+
+#### **1. List All Branches**
+To see all available branches:
+```bash
+git branch -a
+```
+- **Local branches** will be listed in white.
+- **Remote branches** will be listed in red (e.g., `remotes/origin/branch-name`).
+
+#### **2. Switch to an Existing Branch**
+If the branch already exists locally, switch to it:
+```bash
+git checkout branch-name
+```
+OR (recommended for newer Git versions):
+```bash
+git switch branch-name
+```
+
+#### **3. Get a Remote Branch (If Not Available Locally)**
+If the branch exists on GitLab but not locally, fetch it first:
+```bash
+git fetch origin
+```
+Then check out the branch:
+```bash
+git checkout -b branch-name origin/branch-name
+```
+OR using the new syntax:
+```bash
+git switch --track origin/branch-name
+```
+
+#### **4. Create a New Branch (If Needed)**
+If you want to start a new branch:
+```bash
+git checkout -b new-branch-name
+```
+OR:
+```bash
+git switch -c new-branch-name
+```
+Then push it to GitLab:
+```bash
+git push origin new-branch-name
+```
+
+### **Pull Latest Changes from Main**
+Before starting new work, update your local `main` branch:
+```bash
+git checkout main
+git pull origin main
+```
+
+### **Rebase Your Branch (Optional but Recommended)**
+To keep your branch updated with `main`:
+```bash
+git checkout feature-branch-name
+git fetch origin
+git rebase origin/main
+```
+If conflicts occur, resolve them, then continue:
+```bash
+git add .
+git rebase --continue
+```
+
+### **Undo Last Commit (Before Pushing)**
+If you need to undo the last commit:
+```bash
+git reset --soft HEAD~1
+```
+
+### **Stash Changes (If Switching Branches Temporarily)**
+To save uncommitted changes:
+```bash
+git stash
+```
+To apply them later:
+```bash
+git stash pop
+```
+
+## **Conclusion**
+Following this workflow ensures a smooth collaboration process. If you have any questions, feel free to ask in the GitLab issue tracker or comments on merge requests. 🚀
+
