@@ -1,0 +1,1641 @@
+﻿1. we aUSER:This documents outlines the system-wide requirements for the online food delivery service UMAI. This document provides insight into system-wide functionalities, qualities such as usability, reliability, performance and supportability, describes system interfaces and state the related requirements. This document also state business rules defining and constraining the busines aspects of the project. This document explains system constraints and system compliances. Lastly, this document provides use case diagrams, activity diagrams and ER diagram clarfiymg how system will be operating. arrange this paragraph for my online food delivery service ,which is called UMAI,. this will be introduction of srs document
+CHATGPT: Introduction
+This document outlines the system-wide requirements for the online food delivery service, UMAI. It provides a comprehensive overview of the system’s functionalities, including key features and interactions. Additionally, it details essential system qualities such as usability, reliability, performance, and supportability.
+
+
+The document also describes system interfaces and specifies related requirements. Furthermore, it defines business rules that govern and constrain the operational aspects of the project. System constraints and compliance requirements are also addressed.
+
+
+Lastly, this document includes use case diagrams, activity diagrams, and an ER diagram to illustrate the system’s functionality and workflow. These visual representations clarify how UMAI operates and interacts with users and external components.
+
+
+USER: The system must be reachable from Chrome browser. The system must be a web application where it is reachable from all devices such as computer mobile phone and tablet. The system must provide a simple user interface that is easy to use. Customers should be able to order food with minimal clicking. Customers should be able to go to favourite restaurants with minimal clicks. The system must onlşy give access to specific parts of the website to specific roles. The system must provide an all-in search bar to search for food type, cuisine and restaurants. System must provide a simple page for assigning orders to couriers. Couriers should be able to accept or reject an order with one click. Customers should be able to see their order’s status. System must provide an easy interface to add, remove, edit menu items for restaurants. Sign-up process should be easy for customers, couriers and restaurants. Restaurants should be able to cancel their orders. System must provide easy account management functionalities such as changing password, changing addresses. edit these usability requirements and add possible usability requirements that are not here 
+CHATGBT: ### **Usability Requirements for UMAI Online Food Delivery System**  
+
+
+The usability requirements ensure that the **UMAI** online food delivery system is intuitive, efficient, and accessible across various devices.  
+
+
+---
+
+
+### **1. Accessibility & Platform Compatibility**  
+- The system must be a **web application**, accessible from all major web browsers, including **Google Chrome, Firefox, Safari, and Edge**.  
+- The system must be **responsive and mobile-friendly**, ensuring usability across devices such as **computers, mobile phones, and tablets**.  
+- The application should load within **3 seconds** on standard internet connections.  
+
+
+---
+
+
+### **2. User Interface & Navigation**  
+- The system must provide a **simple and intuitive user interface** with clear navigation.  
+- Customers should be able to **order food with minimal clicks** (ideally in three or fewer steps).  
+- Customers should be able to access their **favorite restaurants** with minimal effort (e.g., through a favorites section or quick-access links).  
+- The system must provide an **all-in-one search bar** to search for **food types, cuisines, and restaurants** efficiently.  
+- The system must use **clear icons and labels** to enhance usability and reduce confusion.  
+
+
+---
+
+
+### **3. Role-Based Access & Security**  
+- The system must restrict access to **specific parts of the website** based on user roles (e.g., customer, restaurant, courier, admin).  
+- Customers, couriers, and restaurants must have **separate dashboards** tailored to their needs.  
+
+
+---
+
+
+### **4. Order Management & Tracking**  
+- Customers must be able to **track their order status in real time** (e.g., "Preparing," "Out for Delivery," "Delivered").  
+- The system must provide a **simple page for assigning orders to couriers** to streamline the delivery process.  
+- Couriers should be able to **accept or reject an order with one click** to improve efficiency.  
+- Restaurants should have the ability to **cancel orders** when necessary, with automated customer notifications.  
+- The system should provide **automatic order updates via notifications (email, SMS, or in-app alerts)**.  
+
+
+---
+
+
+### **5. Menu & Account Management**  
+- Restaurants should be able to **easily add, remove, and edit menu items** using an intuitive interface.  
+- Customers should have an easy-to-use account management section for:  
+  - **Changing passwords**  
+  - **Updating addresses**  
+  - **Managing payment methods**  
+- The sign-up process should be **quick and easy** for customers, couriers, and restaurants, requiring minimal input.  
+- The system should allow **social media or Google sign-up options** for faster registration.  
+
+
+---
+
+
+### **6. Error Handling & User Assistance**  
+- The system must provide **clear and actionable error messages** (e.g., “Invalid card number, please check your input”).  
+- The system should **auto-save user inputs** in case of unexpected errors, allowing users to continue without restarting their process.  
+- The application should include **tooltips and hints** for complex features to assist first-time users.  
+- A **FAQ section or chatbot** should be available to help users with common issues.  
+
+
+---
+
+
+### **7. Customer Experience & Feedback**  
+- The system should allow users to **rate and review restaurants** and couriers after an order.  
+- A **customer support feature** (live chat, email, or phone) should be available for quick assistance.  
+- Users should have an option to **report issues with orders** (e.g., wrong item delivered, late delivery).  
+- The system should offer **loyalty rewards or discounts** for frequent users to encourage engagement.  
+
+
+---
+
+
+Would you like to add any additional requirements based on your project vision? 😊
+
+
+USER: System-Wide Functional Requirements [Statement of system-wide functional requirements, not expressed as use cases. Examples include auditing, authentication, printing, reporting.]fill this part for umai 
+CHATGPT: ### **System-Wide Functional Requirements for UMAI Online Food Delivery System**  
+
+
+The following system-wide functional requirements define the core functionalities of the **UMAI** online food delivery system, independent of specific use cases.  
+
+
+---
+
+
+### **1. Authentication & Authorization**  
+- The system must support **secure user authentication** using email/password and **OAuth login** (Google, Facebook, etc.).  
+- Role-based access control (RBAC) must be implemented to **restrict access** to different parts of the system:  
+  - **Customers** can browse, order, and manage their accounts.  
+  - **Restaurants** can manage menus, process orders, and view sales reports.  
+  - **Couriers** can view and accept delivery requests.  
+  - **Admins** can oversee system-wide operations.  
+- The system should support **two-factor authentication (2FA)** for added security.  
+
+
+---
+
+
+### **2. Auditing & Logging**  
+- The system must maintain a **detailed audit log** of key activities, including:  
+  - Order placements, modifications, and cancellations.  
+  - Login attempts and account changes.  
+  - Payment transactions and refunds.  
+  - Courier acceptance/rejection of orders.  
+- Admins should have access to audit logs to **monitor and investigate system activity**.  
+
+
+---
+
+
+### **3. Payment Processing**  
+- The system must support multiple payment options, including **credit/debit cards, PayPal, digital wallets, and cash on delivery**.  
+- Payments must be processed securely using **PCI DSS-compliant payment gateways**.  
+- The system must generate **digital invoices and receipts** for every order.  
+- Refunds should be automatically processed in case of order cancellation (if applicable).  
+
+
+---
+
+
+### **4. Reporting & Analytics**  
+- The system must provide **real-time reports** for:  
+  - **Order history and trends** (for restaurants and admins).  
+  - **Sales reports** for restaurants.  
+  - **Delivery performance metrics** for couriers.  
+  - **Customer activity and retention data** for marketing insights.  
+- Reports should be **exportable** in PDF, CSV, and Excel formats.  
+
+
+---
+
+
+### **5. Notification System**  
+- The system should provide real-time **email, SMS, and in-app notifications** for:  
+  - Order confirmations, status updates, and delivery tracking.  
+  - Promotions, discounts, and special offers.  
+  - Failed payment alerts and account security updates.  
+- Users should be able to customize **notification preferences**.  
+
+
+---
+
+
+### **6. Printing & Order Management**  
+- Restaurants should have the option to **print order receipts** directly from the system.  
+- The system should support **automatic printing** of new orders to help restaurants manage workflow efficiently.  
+
+
+---
+
+
+### **7. Search & Filtering**  
+- The system must provide a **powerful search engine** to find:  
+  - Restaurants based on name, cuisine, or location.  
+  - Food items based on ingredients or meal type.  
+  - Couriers based on availability and delivery radius.  
+- Filters should allow users to sort results by **ratings, delivery time, and price range**.  
+
+
+---
+
+
+### **8. System Performance & Scalability**  
+- The system must be able to handle **high traffic loads**, supporting at least **10,000 concurrent users**.  
+- System uptime must be at least **99.9%** to ensure availability.  
+- A **caching mechanism** should be implemented to reduce load times and improve performance.  
+
+
+---
+
+
+### **9. Localization & Multi-Language Support**  
+- The system should support **multiple languages**, allowing users to choose their preferred language.  
+- It must automatically adjust **currency, date, and time formats** based on the user’s location.  
+
+
+---
+
+
+### **10. Data Backup & Recovery**  
+- The system must perform **automated daily backups** of critical data, including user accounts, orders, and transactions.  
+- A **disaster recovery plan** should be in place to restore the system in case of failure.  
+
+
+---
+
+
+Would you like to refine any of these or add more based on specific needs? 😊
+
+
+USER:Reliability [Reliability includes the product and/or system's ability to keep running under stress and adverse conditions. Specify requirements for reliability acceptance levels, and how they will be measured and evaluated. Suggested topics are availability, frequency of severity of failures and recoverability.] fill this part
+
+
+CHATGBT: ### **Reliability Requirements for UMAI Online Food Delivery System**  
+
+
+Reliability ensures that the **UMAI** online food delivery system remains operational under stress and adverse conditions. The following requirements define **availability, failure management, and recovery processes** to maintain system stability.  
+
+
+---
+
+
+### **1. System Availability**  
+- The system must maintain an **uptime of at least 99.9%**, ensuring **minimal downtime**.  
+- The system should remain **accessible 24/7**, with scheduled maintenance occurring **outside peak hours** (e.g., midnight to 4 AM).  
+- Real-time monitoring tools must be implemented to **detect system failures and performance issues**.  
+
+
+---
+
+
+### **2. Failure Management & Error Handling**  
+- The system must be able to handle **at least 10,000 concurrent users** without performance degradation.  
+- The system should automatically **log and classify failures** based on severity:  
+  - **Critical failures** (e.g., database crashes, payment gateway failures) must trigger an **immediate alert** to the technical team and be resolved within **30 minutes**.  
+  - **Major failures** (e.g., slow response times, partial service outages) must be addressed within **2 hours**.  
+  - **Minor failures** (e.g., UI glitches, delayed notifications) must be resolved within **24 hours**.  
+- Automated alerts should be sent to administrators via **email, SMS, or a monitoring dashboard** in case of system failures.  
+
+
+---
+
+
+### **3. Data Consistency & Recovery**  
+- The system must ensure **data integrity** by preventing order duplication or transaction loss in case of unexpected shutdowns.  
+- **Automated database backups** should occur at least **every 6 hours**, with incremental backups every **30 minutes** for critical data (orders, payments, user information).  
+- In case of system failure, data should be **fully recoverable within 15 minutes** using backup restoration procedures.  
+- A **failover mechanism** should redirect traffic to a backup server in case of hardware or cloud failures.  
+
+
+---
+
+
+### **4. Stress & Load Handling**  
+- The system must be **stress-tested** to handle peak traffic loads, such as:  
+  - **High-order volumes during lunch/dinner hours.**  
+  - **Flash sales or promotions leading to sudden traffic spikes.**  
+  - **Major events or holidays that increase demand.**  
+- A **load balancing mechanism** must distribute traffic efficiently across multiple servers to prevent system crashes.  
+
+
+---
+
+
+### **5. Disaster Recovery Plan**  
+- In the event of a **major system failure**, a full recovery must be possible within **1 hour**.  
+- The system must have a **secondary server** (disaster recovery environment) to switch to in case of hardware or cloud service failures.  
+- A dedicated **incident response team** should be assigned to handle critical failures and ensure rapid resolution.  
+
+
+---
+
+
+### **6. Measuring & Evaluating Reliability**  
+- System reliability will be measured using:  
+  - **Mean Time Between Failures (MTBF):** The average time between two system failures should be **at least 6 months**.  
+  - **Mean Time to Recover (MTTR):** The average time to recover from a failure should be **less than 1 hour**.  
+  - **Error logs & uptime reports:** Regularly analyzed to detect recurring issues and optimize system performance.  
+- Performance and failure metrics should be reviewed **weekly**, with detailed reports generated **monthly**.  
+
+
+---
+
+
+Would you like to add more specific requirements, such as third-party monitoring tools or advanced recovery techniques? 😊
+
+
+USER: Performance [The performance characteristics of the system should be outlined in this section. Examples are response time, throughput, capacity and startup or shutdown times.] fill this requiremts accordingly to the explatiob
+
+
+CHATGBT:### **Performance Requirements for UMAI Online Food Delivery System**  
+
+
+The following performance requirements define the **speed, capacity, and efficiency** of the UMAI system to ensure a seamless user experience.  
+
+
+---
+
+
+### **1. Response Time**  
+- The system must respond to user actions **within 2 seconds** for standard interactions (e.g., browsing restaurants, adding items to the cart).  
+- The search and filtering system must return results **within 1.5 seconds**.  
+- The checkout process, including payment verification, must be completed **within 3 seconds** under normal conditions.  
+- Order status updates must be reflected **in real-time** with minimal delay (less than **1 second**).  
+
+
+---
+
+
+### **2. Throughput & Concurrent Users**  
+- The system must be capable of handling **at least 10,000 concurrent users** without degradation in performance.  
+- The system should process a minimum of **500 transactions per second**, including order placements, payments, and status updates.  
+- The database should support **100,000+ simultaneous reads and writes** without significant slowdowns.  
+
+
+---
+
+
+### **3. Capacity & Scalability**  
+- The system must be designed to **scale horizontally and vertically**, ensuring smooth performance during peak hours.  
+- The application must handle **at least 1 million registered users** and **process up to 50,000 orders per day**.  
+- Cloud-based auto-scaling mechanisms should be implemented to **handle unexpected traffic spikes**.  
+
+
+---
+
+
+### **4. Startup & Shutdown Times**  
+- The system must be able to **restart within 30 seconds** after an unexpected failure.  
+- Application deployment updates should **not exceed 5 minutes** and should occur during low-traffic hours to minimize disruptions.  
+
+
+---
+
+
+### **5. Database Performance**  
+- Read/write operations to the database should be completed **within 50 milliseconds** for standard queries.  
+- Data indexing and caching mechanisms must be used to **reduce query execution time by at least 40%**.  
+- Automated database optimization should be performed **weekly** to maintain fast query execution.  
+
+
+---
+
+
+### **6. Network & API Performance**  
+- API response time should not exceed **300 milliseconds** for any standard request.  
+- External integrations (e.g., payment gateways, Google Maps) should **respond within 500 milliseconds** to avoid slowing down workflows.  
+- The system must use **CDN caching** to load static assets (images, scripts, stylesheets) in **less than 1 second**.  
+
+
+---
+
+
+### **7. Load Testing & Benchmarking**  
+- Load testing must be conducted regularly to ensure the system can handle:  
+  - **2x expected peak traffic** without performance degradation.  
+  - **High-order volumes during holidays, promotions, and special events.**  
+- Benchmark results should be reviewed **monthly** to optimize system performance.  
+
+
+---
+
+
+Would you like additional details on specific components like API rate limits or caching mechanisms? 😊
+
+
+USER: keep in mind that we are making this project in a course in university
+
+
+CHATGBT: Got it! Since this is a university course project, do you want me to keep the requirements practical and feasible for your development resources, or are you aiming for a more industry-level specification? Let me know how detailed you want things to be! 😊
+
+
+USER: make it practical and feasiable
+CHATGPT: Got it! I'll ensure the requirements remain realistic and achievable within the scope of your course project while maintaining essential functionality. Let me know if you need adjustments to fit your project timeline or development resources. 😊
+
+
+USER: update Performance Requirements for UMAI Online Food Delivery System accordingly
+
+
+CHATGPT:  Performance Requirements for UMAI Online Food Delivery System (Practical & Feasible Version)
+The following performance requirements are designed to ensure that the UMAI system functions efficiently while remaining practical for a university course project.
+________________
+
+
+1. Response Time
+* The system should respond to basic user actions (e.g., browsing restaurants, adding items to the cart) within 3 seconds under normal conditions.
+* The search and filtering system should return results within 3 seconds for standard queries.
+* The checkout process, including payment verification, should be completed within 5 seconds.
+* Order status updates should be reflected within 2 seconds after a change.
+________________
+
+
+2. Throughput & Concurrent Users
+* The system should support at least 50 concurrent users without performance degradation.
+* The system should process a minimum of 5 transactions per second (e.g., order placements, payments, and status updates).
+* The database should handle at least 1,000 simultaneous reads and writes without significant slowdowns.
+________________
+
+
+3. Capacity & Scalability
+* The system should be designed to handle up to 1,000 registered users and at least 100 active users per day.
+* The application should be capable of processing at least 200 orders per day during peak usage.
+* Simple caching mechanisms (e.g., in-memory caching for frequently accessed data) should be implemented to improve performance.
+________________
+
+
+4. Startup & Shutdown Times
+* The system should be able to restart within 1 minute in case of failure.
+* Deployment updates should be completed within 10 minutes to minimize downtime.
+________________
+
+
+5. Database Performance
+* Read/write operations to the database should be completed within 100 milliseconds for standard queries.
+* Indexing should be used to optimize frequent queries, improving query response time.
+* The system should have basic database backup functionality, ensuring that data is not lost due to unexpected shutdowns.
+________________
+
+
+6. Network & API Performance
+* API response time should not exceed 500 milliseconds for basic requests.
+* External integrations (e.g., payment processing, maps) should respond within 2 seconds.
+* The system should use compressed static assets (e.g., optimized images and scripts) to reduce loading times.
+________________
+
+
+7. Load Testing & Benchmarking
+* The system should be tested under simulated loads to ensure it can handle at least twice the expected daily traffic without crashing.
+* Basic performance testing should be conducted using tools like JMeter or browser-based developer tools to measure response times.
+________________
+
+
+This version keeps things achievable within a university project while ensuring a smooth user experience. Would you like any adjustments based on your tech stack or available resources? 😊
+USER: give Supportability requirements accordingly [This section indicates any requirements that will enhance the supportability or maintainability of the system being built, including adaptability and upgrading, compatibility, configurability, scalability and requirements regarding system installation, level of support and maintenance.]
+
+
+CHATGPT: Supportability Requirements for UMAI Online Food Delivery System (Practical & Feasible Version)
+The following supportability requirements are designed to ensure that the UMAI system is easy to maintain, scale, and upgrade while being compatible with future changes or enhancements. These requirements are also tailored to the feasibility of a university course project.
+________________
+
+
+1. System Compatibility & Interoperability
+* The system must be compatible with common web browsers, including Google Chrome, Firefox, and Safari, across Windows, macOS, Android, and iOS platforms.
+* The system must be compatible with the most recent stable versions of React, Spring Boot, and PostgreSQL (or any other technologies being used).
+* The system must support RESTful API architecture to allow easy integration with external services (e.g., payment gateways, delivery services) and future systems.
+________________
+
+
+2. System Upgrading & Adaptability
+* The system must allow for easy updates and upgrades, including:
+   * Simple deployment of new features or bug fixes using a CI/CD pipeline (Continuous Integration/Continuous Deployment).
+   * Version control (e.g., Git) must be used for easy tracking and management of code changes.
+   * Database schema migrations should be manageable without disrupting user experience or data integrity.
+* New features or functionalities should be modular and not require large-scale changes to the existing codebase.
+________________
+
+
+3. Scalability & Performance
+* The system must be designed to scale horizontally (adding more servers) and vertically (increasing server resources) to handle increased traffic or user demand, especially in the future when the user base grows.
+* The system should be able to handle increased data storage (orders, user profiles, menus) without significant rework, using efficient database management practices like indexing and partitioning.
+* The system should be designed for cloud deployment (e.g., AWS, Heroku) with auto-scaling functionality for handling traffic spikes.
+________________
+
+
+4. Configurability
+* The system must allow easy configuration for different environments (e.g., development, testing, production). This can be done through configuration files or environment variables.
+* Key parameters such as payment gateway settings, restaurant delivery zones, and notification services should be easily configurable by administrators without modifying the code.
+* User preferences (such as language, location, and currency) must be configurable on the front-end to enhance the user experience.
+________________
+
+
+5. System Installation & Setup
+* The system must include a clear installation guide for setting up both the backend (Spring Boot) and frontend (React) environments.
+* Automated deployment scripts should be provided to simplify the process of deploying the application to a server.
+* The system should be dockerized or contain detailed instructions on setting up the development environment using Docker for easier testing and deployment.
+________________
+
+
+6. Maintenance & Monitoring
+* The system should have logging and monitoring functionality to track system performance, failures, and user interactions. Logs should be accessible for troubleshooting.
+* Basic error handling and alerting mechanisms should be in place to notify the support team in case of critical system failures (e.g., via email or messaging platforms like Slack).
+* Regular database backups should be scheduled automatically, ensuring no data is lost during maintenance activities.
+* A support ticketing system should be available for users to report issues, and the support team should be able to monitor and track them.
+________________
+
+
+7. Documentation & Knowledge Base
+* The system must have comprehensive documentation for both end-users and developers, including:
+   * User guides for customers, couriers, and restaurants on how to use the system.
+   * API documentation for integrating with external services.
+   * Code documentation and comments for future developers who may need to maintain or extend the system.
+* A knowledge base or FAQ section should be available for customers to self-service common issues.
+________________
+
+
+8. Support Levels
+* The system should offer basic support for troubleshooting during development and testing phases, including:
+   * Regular office hours or communication channels (email, chat) for resolving issues.
+   * A bug tracker for identifying, prioritizing, and fixing issues reported by users or team members.
+* For post-deployment support, a maintenance plan should include:
+   * Monitoring system health.
+   * Providing updates and patches as necessary.
+   * Addressing user feedback for system improvements.
+________________
+
+
+These supportability requirements ensure that the UMAI system is easy to maintain, adaptable for future changes, and well-documented, while still being practical for a university course project. Let me know if you'd like to refine any of these further! 😊
+
+
+2)USERr:i have this part to completer. it is a food delivery web site. Its name is Umai. It has 4 users: Customers, Admins, Restaurants, Couriers. User Interfaces [Describe the user interfaces that are to be implemented by the software. The intention of this section is to state requirements relating to the interface. Interface design may overlap the requirements gathering process.] And I wrote this: The Umai website will provide an intuitive, web-based user interface that allows customers to browse restaurant menus, select dishes, place orders, and track delivery status. For restaurants, it allows add menu, edit prices, assign order to courier. For Admins, approve/ban users. For Couriers, accept delivery and see his/her earnings. Users will interact with the site through clicking, selecting options and form inputs. The system will support major browsers, including Chrome, Firefox, and Safari. can you edit this. 
+CHATGPT:Sure! Here's a more polished version of your user interface description:
+________________
+
+
+The Umai website will offer an intuitive, user-friendly web interface tailored to the specific needs of each user role.
+* Customers will have access to an easy-to-navigate platform where they can browse restaurant menus, select dishes, place orders, and track delivery progress in real-time. The interface will include features for searching restaurants, viewing dish details, and making payments seamlessly.
+
+* Restaurants will be able to manage their menus efficiently. They can add, edit, and update dishes, adjust prices, and assign orders to couriers through a simple dashboard.
+
+* Admins will have access to a backend interface where they can manage user accounts, including approving or banning customers, restaurants, and couriers. Admins will also be able to oversee platform-wide activities and monitor performance.
+
+* Couriers will have a streamlined interface to view and accept delivery assignments, track their delivery status, and access details about earnings, including tips and commissions.
+
+The interface will be interactive, utilizing clicks, dropdowns, buttons, and form inputs for ease of use. The system will be responsive and compatible with major web browsers such as Chrome, Firefox, and Safari, ensuring smooth operation across a variety of devices.
+________________
+
+
+This version makes the descriptions a bit clearer, emphasizes user roles more distinctly, and slightly improves the flow. Let me know if you'd like any further adjustments!
+make this into one paragraph
+ChatGPT said:
+The Umai website will offer an intuitive, user-friendly interface tailored to the needs of each user role. Customers can browse restaurant menus, select dishes, place orders, and track delivery progress in real-time. Restaurants will be able to manage their menus, update prices, and assign orders to couriers through an easy-to-use dashboard. Admins will have access to a backend interface to approve or ban users (customers, restaurants, and couriers) and oversee platform activities. Couriers will be able to view and accept delivery assignments, track delivery status, and monitor earnings. The interface will be interactive, utilizing clicks, dropdowns, buttons, and form inputs for ease of use, and will be compatible with major web browsers such as Chrome, Firefox, and Safari, ensuring a seamless experience across devices.
+You said:
+under the user interfaces part that we wrote there are 4 sub part. Look & Feel [Provide a description of the spirit of the interface. Your client may have given you particular demands such as style, colors to be used, and degree of interaction and so on. This section captures the requirements for the interface rather than the design for the interface.] Layout and Navigation Requirements [Capture requirements on major screen areas and how they should be grouped together.] Consistency [Consistency in the user interface enables users to predict what will happen. This section states requirements on the use of mechanisms to be employed in the user interface. This applies both within the system and with other systems and can be applied at different levels: navigation controls, screen areas sizes and shapes, placements for entering / presenting data, terminology.] User Personalization & Customization Requirements [Requirements on content that should automatically displayed to users or available based on user attributes. Sometimes users allowed to customize the content displayed or to personalize displayed content.] can you help me with these part?
+ChatGPT said:
+Certainly! Here's a detailed breakdown of each section based on your project:
+________________
+
+
+Look & Feel
+ The Umai website should have a clean, modern, and visually appealing design that reflects the convenience and simplicity of food delivery. The color scheme should be warm and inviting, with rich, appetizing tones such as shades of red, orange, and yellow to evoke hunger and excitement, balanced with neutral tones like white or light gray for a professional look. The interface should feel lively and engaging, with interactive elements like buttons and hover effects providing a sense of responsiveness. The tone of the design should be approachable and user-friendly, ensuring that all user types—whether customers, restaurants, admins, or couriers—feel comfortable navigating the site. High-quality images of food and restaurants will be prominently featured to entice customers, while typography should be clear and easy to read across all screen sizes.
+________________
+
+
+Layout and Navigation Requirements
+ The website layout should be simple, with clearly defined areas for each user role. For customers, the main screen should display restaurant options, featured dishes, and search functionality at the top, with an easy-to-navigate order flow. Restaurants will have a management dashboard, showing key sections like menu editing, order assignments, and delivery tracking. Admins will have a control panel with sections for user management, platform analytics, and system settings. Couriers should have a dashboard where they can easily view assigned deliveries, earnings, and delivery status. Navigation should be easy and intuitive with a top or side menu for quick access to the main features for all users. The layout should be responsive, ensuring the website is well-organized and usable on both desktop and mobile devices. Consistent, prominent calls to action (like buttons for placing an order or accepting a delivery) should be strategically placed to enhance usability.
+________________
+
+
+Consistency
+ Consistency is key to making the user experience predictable and intuitive. All interactive elements, such as buttons, links, and dropdown menus, should behave in a similar way across the site, with consistent placement and visual cues. For example, buttons for critical actions like “Place Order” or “Accept Delivery” should always be in the same position on the screen. Terminology should be clear and uniform across the platform—words like “order,” “menu,” “courier,” and “earnings” should always have the same meaning. The size, shape, and color of input fields and buttons should remain consistent to help users navigate efficiently. Additionally, the layout should follow a consistent grid structure so that all users, regardless of their role, can predict where to find essential information and features. This consistency should apply across different devices to ensure a seamless experience whether users are on a mobile phone, tablet, or desktop computer.
+________________
+
+
+User Personalization & Customization Requirements
+ The Umai website should allow users to personalize their experience based on their role and preferences. For customers, personalized content could include tailored restaurant recommendations, favorite dishes, and past orders, making it easier to reorder. Restaurants could have a dashboard that displays insights into popular dishes, customer feedback, and order trends, allowing them to adjust their menus or promotions accordingly. Admins should have customizable settings that allow them to modify user permissions, system alerts, and reporting preferences. Couriers could have an option to set preferences for receiving certain types of deliveries (e.g., distance, restaurant type). Additionally, users should have the ability to modify their account settings, such as updating personal details, payment methods, and notification preferences. Customizable content will improve engagement and make each user’s experience more relevant to their needs.
+________________
+
+
+These sections now clearly lay out the requirements for each aspect of the user interface, covering everything from design and navigation to personalization. Let me know if you'd like any adjustments!
+You said:
+make these part with listing
+ChatGPT said:
+Sure! Here are the parts rewritten with bullet points for clarity:
+________________
+
+
+Look & Feel
+   * Color Scheme: Warm and inviting tones such as red, orange, and yellow, balanced with neutral shades like white or light gray for a professional, clean look.
+   * Visual Appeal: Modern and clean design, with engaging elements that reflect the simplicity and convenience of food delivery.
+   * Interactive Elements: Hover effects and responsive buttons to provide a sense of interactivity and engagement.
+   * Tone and Design: Approachable, user-friendly design ensuring comfort for all user roles (customers, restaurants, admins, couriers).
+   * Images: High-quality food and restaurant images prominently featured to entice customers.
+   * Typography: Clear, easy-to-read fonts across all screen sizes to enhance accessibility.
+________________
+
+
+Layout and Navigation Requirements
+   * Customer Interface: Main screen displaying restaurant options, featured dishes, and search functionality at the top.
+   * Restaurant Interface: Management dashboard with clear sections for menu editing, order assignments, and delivery tracking.
+   * Admin Interface: Control panel with sections for user management, platform analytics, and system settings.
+   * Courier Interface: Dashboard with access to assigned deliveries, earnings, and delivery status.
+   * Navigation: Intuitive and easy-to-use top or side menu for quick access to features.
+   * Responsiveness: Layout should be adaptable and organized for both desktop and mobile devices.
+   * Prominent Calls to Action: Buttons like “Place Order” or “Accept Delivery” should be easy to find and strategically placed.
+________________
+
+
+Consistency
+   * Interactive Elements: Consistent behavior of buttons, links, and dropdowns across the site with uniform placement and visual cues.
+   * Terminology: Consistent use of terms like “order,” “menu,” “courier,” and “earnings” throughout the site.
+   * Design Elements: Uniform size, shape, and color of input fields, buttons, and other interactive elements.
+   * Layout: Consistent grid structure for all pages, helping users predict where to find important information.
+   * Cross-Device Consistency: The layout, navigation, and elements should work seamlessly across mobile, tablet, and desktop platforms.
+________________
+
+
+User Personalization & Customization Requirements
+   * Customer Personalization: Tailored restaurant recommendations, favorite dishes, and easy reordering based on past orders.
+   * Restaurant Personalization: Dashboard insights into popular dishes, customer feedback, and order trends to adjust menus and promotions.
+   * Admin Personalization: Customizable settings for modifying user permissions, system alerts, and reporting preferences.
+   * Courier Personalization: Option to set preferences for delivery types (e.g., distance, restaurant type).
+   * Account Customization: Users should be able to update personal details, payment methods, and notification preferences.
+________________
+
+
+This version organizes the information into easy-to-digest bullet points, making each section clearer and more structured. Let me know if you need any more changes!
+You said:
+i would like to use some tone of blue and some tone of gray so change the color scheme part
+ChatGPT said:
+Certainly! Here's the updated version of the Look & Feel section with the color scheme adjusted to tones of blue and gray:
+________________
+
+
+Look & Feel
+   * Color Scheme: A combination of calming tones of blue (such as navy, sky blue, and teal) and neutral shades of gray (light gray, charcoal) to create a clean, modern, and professional look. The blue tones will evoke trust and reliability, while the gray tones will provide a sleek, minimalistic backdrop.
+   * Visual Appeal: Modern and clean design with a focus on simplicity, reflecting the efficiency and convenience of food delivery.
+   * Interactive Elements: Hover effects and responsive buttons to create a dynamic and engaging user experience.
+   * Tone and Design: Approachable and user-friendly design that ensures ease of navigation for all user roles (customers, restaurants, admins, couriers).
+   * Images: High-quality food and restaurant images featured prominently to draw attention and increase customer engagement.
+   * Typography: Clear and legible fonts across all screen sizes for easy reading and enhanced accessibility.
+________________
+
+
+This update incorporates the blue and gray color tones while maintaining a professional, clean, and engaging aesthetic. Let me know if you'd like further tweaks!
+USER: 1- User interfaces.(we did this) 2-Interfaces to External Systems or Devices(now we will do this): Interfaces to External Systems or Devices [Are there any external systems with which this system must interface? Are there any constraints on the nature of the interface between this system and any external system, such as the format of data passed between these systems, and any particular protocol used? Consider both provided and required interfaces.] Software Interfaces [This section describes software interfaces to other components of the software system. These may be purchased components, components reused from another application or components being developed for subsystems outside of the scope of this SRS, but with which this software application must interact.] Hardware Interfaces [This section defines any hardware interfaces that are to be supported by the software, including logical structure, physical addresses, expected behavior, and so on.] Communications Interfaces [Describe any communications interfaces to other systems or devices such as local area networks, remote serial devices, and so on.]
+ChatGPT said:
+Certainly! Below is a detailed explanation for each of the sections under Interfaces to External Systems or Devices, based on the requirements of the Umai food delivery website:
+________________
+
+
+Interfaces to External Systems or Devices
+Software Interfaces
+   * Payment Gateway: The Umai platform will need to interface with a third-party payment gateway (e.g., Stripe, PayPal, or local payment providers) for processing payments. The system should be able to securely send payment details (such as order amounts and payment methods) and receive payment status updates (e.g., success or failure). This communication should use industry-standard protocols like HTTPS for security.
+   * Restaurant POS Systems: Some restaurants may use a Point of Sale (POS) system to manage orders. The Umai platform may need to interface with these systems to automatically update order status or synchronize menus in real-time. The communication will depend on the specific POS system and may involve APIs, with data formatted in JSON or XML.
+   * Maps & Geolocation API: The system will interface with geolocation and mapping services (e.g., Google Maps, Mapbox) to display restaurant locations, track couriers, and calculate delivery distances. The system will need to send location data (latitude, longitude) and receive map information or route suggestions in response.
+   * SMS/Email Service: To notify customers and couriers of order status updates (e.g., order confirmation, delivery time), the Umai platform will interface with an SMS/email service provider (e.g., Twilio, SendGrid). This will involve sending data such as phone numbers, emails, and message templates, with a standardized API communication.
+Hardware Interfaces
+   * POS Systems: For restaurants that use specific POS devices (e.g., tablets, receipt printers), the Umai platform may need to interface with these devices to automatically print order receipts or show new orders on the screen. The hardware interface will involve communication between the platform and the POS device, using specific protocols or device drivers.
+   * Delivery Devices: If couriers use devices like GPS-enabled smartphones or wearable tech to track deliveries, the Umai platform will need to support communication with these devices. This may involve integrating with mobile apps or hardware to send and receive delivery-related updates, including real-time location tracking and delivery confirmation.
+   * Kiosks/Tablets in Restaurants: Some restaurants may have tablets or kiosks for order management or customer interaction. The system will need to interface with these devices, allowing restaurant staff to manage orders and update statuses in real-time.
+Communications Interfaces
+   * Internet Connectivity: The Umai platform will rely on reliable internet communication for all interactions between customers, restaurants, couriers, and admins. This includes web browsing via HTTP/HTTPS protocols.
+   * Local Area Network (LAN): For restaurants with local systems (e.g., POS or printers), the Umai system may need to communicate over a Local Area Network (LAN) to send data or access hardware devices. This will involve standard networking protocols like TCP/IP for internal restaurant communication.
+   * Mobile Networks: The couriers will use mobile devices connected to cellular networks to receive orders, track deliveries, and update delivery status in real-time. The platform will need to work efficiently with various mobile network providers and ensure the app’s communication is reliable even on different network types (e.g., 4G, 5G, Wi-Fi).
+USER: We are developing a food delivery app called UMAI. For the software requirement specifications report, i need to write business rules section. What i need to do is given as follows: [Business rules are statements that define or constrain some aspect of the business. Business rules are often represented as production rules when they are meant to be directly executed by an IT System: a production rule is an independent statement of programming logic that specifies the execution of one or more actions in the case that its conditions are satisfied. Production Rules define the operation semantic for the system in a technologic independent way. They constrain the behavior expressed in system use cases. Organize this document on rule classes, a high level grouping of candidate or actual rules about one business concept with a specific kind of logic processing, example: Driver Risk Assessment Rules or Customer Validation Rules.] can you give me an example for it?
+ChatGPT: Here’s an example of how you can structure the Business Rules section for your UMAI food delivery app:
+________________
+
+
+Business Rules
+Business rules define the constraints and operational semantics of the UMAI food delivery system. These rules ensure the system's functionality aligns with business objectives while maintaining compliance with industry standards.
+1. Customer Validation Rules
+These rules verify and validate customer details before they can place an order.
+   * BR-001: A customer must provide a valid email address and phone number during registration.
+   * BR-002: Customers must verify their email and phone number via OTP before placing their first order.
+   * BR-003: Customers with more than three canceled orders in the last 30 days may be restricted from placing new orders.
+2. Restaurant Partner Rules
+These rules govern restaurant operations on the platform.
+   * BR-010: Restaurants must provide a valid business license and food safety certification before being listed.
+   * BR-011: A restaurant must update its menu and availability at least once every 24 hours.
+   * BR-012: If a restaurant cancels more than five orders in a day, it will be temporarily deactivated for 24 hours.
+3. Order Processing Rules
+These rules define the conditions under which orders are processed and delivered.
+   * BR-020: An order can only be modified within 2 minutes after placement if not yet accepted by the restaurant.
+   * BR-021: Orders exceeding $100 require additional verification through SMS confirmation.
+   * BR-022: If an order is delayed by more than 30 minutes, customers receive an automatic 10% refund.
+4. Delivery Driver Rules
+These rules regulate driver behavior and eligibility criteria.
+   * BR-030: Drivers must complete a background check before being approved to deliver orders.
+   * BR-031: A driver who cancels more than 5 deliveries in a day will be temporarily suspended for 24 hours.
+   * BR-032: Drivers must maintain an average rating of 4.0 or above to remain active on the platform.
+5. Payment & Refund Rules
+These rules govern transactions and refund policies.
+   * BR-040: Payments must be processed securely through authorized payment gateways.
+   * BR-041: Refunds for canceled orders will be processed within 3-5 business days.
+   * BR-042: If a customer reports an incorrect or missing item, they must provide proof within 24 hours for a refund request.
+________________
+
+
+This structured approach ensures clarity while keeping the business logic independent of specific technological implementations. Would you like any modifications or additional rule categories?
+USER: can you make it more elaborative
+ChatGPT: Sure! Here’s a more detailed and structured Business Rules section for your UMAI food delivery app:
+________________
+
+
+Business Rules
+The Business Rules of the UMAI food delivery system define operational constraints, validation processes, and functional guidelines that govern how the platform operates. These rules ensure a seamless and secure experience for customers, restaurants, and delivery personnel.
+Each rule is categorized into relevant rule classes, which group related business concepts and processing logic.
+________________
+
+
+1. Customer Validation Rules
+These rules define the conditions under which a customer can register, place orders, and maintain an active account.
+   * BR-001 (Customer Registration Requirement):
+ A customer must provide a valid email address, phone number, and a secure password to register. Incomplete registration details will not be accepted.
+
+   * BR-002 (Email and Phone Verification):
+ Customers must verify their email and phone number via a One-Time Password (OTP) before placing their first order. If verification is not completed within 24 hours, the account remains inactive.
+
+   * BR-003 (Account Suspension for Frequent Cancellations):
+ If a customer cancels more than three orders within 30 days, they receive a warning. If the behavior continues, their account may be temporarily suspended for seven days.
+
+   * BR-004 (Loyalty Program Eligibility):
+ Customers who place at least five orders per month and maintain a rating of 4.5 stars or higher on delivered orders become eligible for discounts and special promotions.
+
+________________
+
+
+2. Restaurant Partner Rules
+These rules define the eligibility, operations, and responsibilities of restaurant partners.
+      * BR-010 (Business License Requirement):
+ A restaurant must provide a valid business license and food safety certification to be listed on UMAI. Failure to provide updated documentation annually will result in temporary deactivation.
+
+      * BR-011 (Menu and Availability Update):
+ Restaurants must update their menu and availability status at least once every 24 hours. Any restaurant with outdated menu items leading to frequent cancellations may face penalties.
+
+      * BR-012 (Order Fulfillment Policy):
+ A restaurant that cancels more than five orders in a day due to unavailability will be temporarily deactivated for 24 hours and flagged for review.
+
+      * BR-013 (Food Preparation Time Standardization):
+ Restaurants must set and adhere to an estimated food preparation time (e.g., 15-30 minutes per order). Orders exceeding the set preparation time may result in penalties, unless the delay is due to unforeseen circumstances.
+
+________________
+
+
+3. Order Processing Rules
+These rules define how orders are placed, modified, and delivered.
+         * BR-020 (Order Modification Window):
+ A customer can modify their order (e.g., change items, update quantity) within 2 minutes after placement if the restaurant has not yet accepted it.
+
+         * BR-021 (High-Value Order Verification):
+ Orders exceeding $100 require additional verification through SMS confirmation before processing to prevent fraudulent transactions.
+
+         * BR-022 (Late Delivery Compensation):
+ If an order is delayed by more than 30 minutes beyond the estimated delivery time, the customer will receive an automatic 10% refund as compensation.
+
+         * BR-023 (Multiple Orders from the Same Restaurant):
+ If a customer places multiple orders from the same restaurant within 5 minutes, the system will automatically merge them into a single order to optimize delivery time.
+
+________________
+
+
+4. Delivery Driver Rules
+These rules govern driver behavior, eligibility, and performance standards.
+            * BR-030 (Driver Background Check):
+ All drivers must pass a background check before being approved to deliver orders. Drivers with a history of traffic violations or customer complaints may be disqualified.
+
+            * BR-031 (Driver Availability and Cancellation Policy):
+ A driver who cancels more than five deliveries in a single day without a valid reason will be temporarily suspended for 24 hours and reviewed by the support team.
+
+            * BR-032 (Driver Performance Rating System):
+ Drivers must maintain an average rating of 4.0 or above based on customer reviews. If a driver’s rating falls below 3.5 for two consecutive weeks, they will be required to attend a training session or face suspension.
+
+            * BR-033 (Driver Compensation for Long Wait Times):
+ If a driver waits more than 15 minutes at a restaurant due to order delays, they will be eligible for additional compensation per minute of delay.
+
+________________
+
+
+5. Payment & Refund Rules
+These rules define the payment processing
+USER: <Rule class name> <Rule name and ID> [The description defines the rule. It can be made in natural language typically following a decision table or a pattern like: if [condition-list] then [action-list], example: If there are at least 3 items of the same type in the customer shopping cart and each item’s value is greater than $30 then give to the customer a voucher whose value is 10% of the cheapest item.] can you make like the structure above
+ChatGPT: Sure! Here’s a structured Business Rules section following your required format:
+________________
+
+
+Business Rules
+1. Customer Validation Rules
+Rule Name: Customer Registration Requirement
+Rule ID: BR-001
+ Description:
+ If a customer attempts to register, then they must provide a valid email address, phone number, and a secure password. Incomplete registration details will result in registration failure.
+________________
+
+
+Rule Name: Email and Phone Verification
+Rule ID: BR-002
+ Description:
+ If a customer registers successfully, then they must verify their email and phone number via a One-Time Password (OTP) before placing their first order. If verification is not completed within 24 hours, then the account remains inactive.
+________________
+
+
+Rule Name: Account Suspension for Frequent Cancellations
+Rule ID: BR-003
+ Description:
+ If a customer cancels more than three orders within 30 days, then they will receive a warning. If they continue canceling orders beyond this limit, then their account will be temporarily suspended for seven days.
+________________
+
+
+2. Restaurant Partner Rules
+Rule Name: Business License Requirement
+Rule ID: BR-010
+ Description:
+ If a restaurant applies to be listed on the platform, then they must provide a valid business license and food safety certification. If these documents are not verified, then the restaurant will not be approved for listing.
+________________
+
+
+Rule Name: Menu and Availability Update
+Rule ID: BR-011
+ Description:
+ If a restaurant is listed on the platform, then it must update its menu and availability at least once every 24 hours. If updates are not made, then customers may see outdated menu items, which can lead to order cancellations.
+________________
+
+
+Rule Name: Restaurant Suspension for Cancellations
+Rule ID: BR-012
+ Description:
+ If a restaurant cancels more than five orders in a single day, then it will be temporarily deactivated for 24 hours to maintain platform reliability.
+________________
+
+
+3. Order Processing Rules
+Rule Name: Order Modification Limit
+Rule ID: BR-020
+ Description:
+ If a customer places an order, then they may modify the order only within 2 minutes of placement, provided the restaurant has not yet accepted the order. If the modification time has passed, then changes will not be allowed.
+________________
+
+
+Rule Name: High-Value Order Verification
+Rule ID: BR-021
+ Description:
+ If an order's total value exceeds $100, then the system must send an additional verification request via SMS. If the customer does not confirm within 5 minutes, then the order will be automatically canceled.
+________________
+
+
+Rule Name: Automatic Refund for Delayed Orders
+Rule ID: BR-022
+ Description:
+ If an order is delayed by more than 30 minutes beyond the estimated delivery time, then the customer will automatically receive a 10% refund of the order value.
+________________
+
+
+4. Delivery Driver Rules
+Rule Name: Driver Background Check Requirement
+Rule ID: BR-030
+ Description:
+ If a person applies to become a delivery driver, then they must pass a background check before being approved for order deliveries. If the background check fails, then the driver application is rejected.
+________________
+
+
+Rule Name: Driver Suspension for Cancellations
+Rule ID: BR-031
+ Description:
+ If a driver cancels more than five deliveries within a single day, then they will be temporarily suspended for 24 hours and unable to accept new orders.
+________________
+
+
+Rule Name: Driver Rating Requirement
+Rule ID: BR-032
+ Description:
+ If a driver’s average rating falls below 4.0, then they will receive a warning. If the rating does not improve within one month, then they will be removed from the platform.
+________________
+
+
+5. Payment & Refund Rules
+Rule Name: Secure Payment Processing
+Rule ID: BR-040
+ Description:
+ If a customer makes a payment, then the transaction must be processed through an authorized payment gateway with encryption to ensure security. If the payment gateway is unavailable, then the transaction will not be completed.
+________________
+
+
+Rule Name: Refund Processing Time
+Rule ID: BR-041
+ Description:
+ If a customer requests a refund for a canceled order, then the system must process the refund within 3-5 business days.
+________________
+
+
+Rule Name: Missing or Incorrect Item Refund Policy
+Rule ID: BR-042
+ Description:
+ If a customer reports a missing or incorrect item, then they must provide proof (e.g., a photo) within 24 hours of order delivery. If the proof is validated, then a refund or replacement will be issued.
+________________
+
+
+This format ensures clarity and aligns with structured rule-based logic. Let me know if you need any modifications or additional rules! 🚀
+USER: can you add more rules
+ChatGPT: Sure! Here’s an expanded Business Rules section with additional rules to cover more aspects of the UMAI food delivery system.
+________________
+
+
+Business Rules
+1. Customer Validation Rules
+Rule Name: Customer Registration Requirement
+Rule ID: BR-001
+ Description:
+ If a customer attempts to register, then they must provide a valid email address, phone number, and a secure password. If any required field is missing, then the registration will not be completed.
+________________
+
+
+Rule Name: Email and Phone Verification
+Rule ID: BR-002
+ Description:
+ If a customer registers successfully, then they must verify their email and phone number via a One-Time Password (OTP) before placing their first order. If verification is not completed within 24 hours, then the account will remain inactive.
+________________
+
+
+Rule Name: Account Suspension for Frequent Cancellations
+Rule ID: BR-003
+ Description:
+ If a customer cancels more than three orders within 30 days, then they will receive a warning. If they exceed five cancellations within 30 days, then their account will be temporarily suspended for seven days.
+________________
+
+
+Rule Name: Customer Blacklist for Fraudulent Activity
+Rule ID: BR-004
+ Description:
+ If a customer is found to be engaging in fraudulent activities, such as multiple refund claims for false issues, then their account will be permanently blacklisted from the platform.
+________________
+
+
+Rule Name: Loyalty Program Eligibility
+Rule ID: BR-005
+ Description:
+ If a customer places at least five orders per month and maintains an average rating of 4.5 stars or higher, then they will be eligible for loyalty rewards, including discounts and priority support.
+________________
+
+
+2. Restaurant Partner Rules
+Rule Name: Business License Requirement
+Rule ID: BR-010
+ Description:
+ If a restaurant applies to be listed on the platform, then they must provide a valid business license and food safety certification. If the documents fail verification, then the restaurant will not be approved for listing.
+________________
+
+
+Rule Name: Menu and Availability Update
+Rule ID: BR-011
+ Description:
+ If a restaurant is listed on the platform, then it must update its menu and availability at least once every 24 hours. If the menu is not updated within 48 hours, then the restaurant's listing will be temporarily paused.
+________________
+
+
+Rule Name: Restaurant Suspension for Excessive Cancellations
+Rule ID: BR-012
+ Description:
+ If a restaurant cancels more than five orders in a single day, then it will be temporarily deactivated for 24 hours to maintain service reliability.
+________________
+
+
+Rule Name: Restaurant Rating Requirement
+Rule ID: BR-013
+ Description:
+ If a restaurant’s average customer rating falls below 3.5 stars, then it will receive a performance warning. If the rating does not improve within 30 days, then the restaurant may be removed from the platform.
+________________
+
+
+Rule Name: Restaurant Order Acceptance Time
+Rule ID: BR-014
+ Description:
+ If a restaurant receives an order, then they must accept or reject it within 2 minutes. If no action is taken within this time, then the order will be automatically reassigned to another restaurant.
+________________
+
+
+3. Order Processing Rules
+Rule Name: Order Modification Limit
+Rule ID: BR-020
+ Description:
+ If a customer places an order, then they may modify the order only within 2 minutes, provided the restaurant has not yet accepted it. If the restaurant has already accepted the order, then modifications will not be allowed.
+________________
+
+
+Rule Name: High-Value Order Verification
+Rule ID: BR-021
+ Description:
+ If an order’s total value exceeds $100, then the system must send an additional verification request via SMS. If the customer does not confirm within 5 minutes, then the order will be automatically canceled.
+________________
+
+
+Rule Name: Automatic Refund for Delayed Orders
+Rule ID: BR-022
+ Description:
+ If an order is delayed by more than 30 minutes beyond the estimated delivery time, then the customer will automatically receive a 10% refund of the order value.
+________________
+
+
+Rule Name: Minimum Order Amount
+Rule ID: BR-023
+ Description:
+ If a customer places an order, then the total order amount must be at least $5. If the amount is lower, then the customer will not be able to proceed with checkout.
+________________
+
+
+Rule Name: Maximum Simultaneous Orders per Customer
+Rule ID: BR-024
+ Description:
+ If a customer has three or more active orders, then they cannot place additional orders until at least one of the previous orders is delivered.
+________________
+
+
+4. Delivery Driver Rules
+Rule Name: Driver Background Check Requirement
+Rule ID: BR-030
+ Description:
+ If a person applies to become a delivery driver, then they must pass a background check before being approved for order deliveries. If the background check fails, then the driver application will be rejected.
+________________
+
+
+Rule Name: Driver Suspension for Excessive Cancellations
+Rule ID: BR-031
+ Description:
+ If a driver cancels more than five deliveries in a single day, then they will be temporarily suspended for 24 hours and unable to accept new orders.
+________________
+
+
+Rule Name: Driver Rating Requirement
+Rule ID: BR-032
+ Description:
+ If a driver’s average rating falls below 4.0 stars, then they will receive a warning. If the rating does not improve within 30 days, then they will be permanently removed from the platform.
+________________
+
+
+Rule Name: Maximum Order Distance for a Driver
+Rule ID: BR-033
+ Description:
+ If a driver is assigned an order, then the delivery distance must not exceed 10 miles from the restaurant location. If the distance exceeds this limit, then the order will be assigned to a different driver.
+________________
+
+
+5. Payment & Refund Rules
+Rule Name: Secure Payment Processing
+Rule ID: BR-040
+ Description:
+ If a customer makes a payment, then the transaction must be processed securely through an authorized payment gateway. If the payment gateway is unavailable, then the transaction will not be completed.
+________________
+
+
+Rule Name: Refund Processing Time
+Rule ID: BR-041
+ Description:
+ If a customer requests a refund for a canceled order, then the system must process the refund within 3-5 business days.
+________________
+
+
+Rule Name: Missing or Incorrect Item Refund Policy
+Rule ID: BR-042
+ Description:
+ If a customer reports a missing or incorrect item, then they must provide proof (e.g., a photo) within 24 hours of order delivery. If the proof is validated, then a refund or replacement will be issued.
+________________
+
+
+Rule Name: Cash on Delivery (COD) Limit
+Rule ID: BR-043
+ Description:
+ If a customer selects Cash on Delivery (COD), then the total order value must not exceed $50. If the order amount is higher, then online payment will be required.
+________________
+
+
+This version includes a more comprehensive set of rules covering customers, restaurants, orders, drivers, and payments. Let me know if you need additional modifications! 🚀
+USER: SIGNUP✔️, LOGİN✔️, LOGOUT✔️ RESET PASSWORD✔️ CHANGE PASSWORD✔️, KURYE Başvurusu, PARTNER(restorant) BAŞVURUSU ADMİN APPROVE PARTNER, ADMİN START İNDİRİM/KAMPANYA, ADMİN REMOVE/BAN USER, ADD Menu, REMOVE menu, ASSİGN TO KURYE, KURYE ACCEPT DELIVERY, u SEPETE EKLE, GİVE RATİNG u TİP, u CHANGE ADDRESS PAY, u EDİT MENU, SEARCH RESTAURANT, SEARCH FOOD, REMOVE FROM SEPET, KURYE REJECT DELİVERY u REFUND FOR DELİVERY these are our base use cases for the system. can you group them and produce business rules from them
+ChatGPT: Based on your base use cases, I have grouped them into categories and generated corresponding business rules for each category.
+________________
+
+
+Business Rules
+1. User Management Rules
+These rules govern user authentication, password management, and profile updates.
+Rule Name: User Authentication and Security
+Rule ID: BR-001
+ Description:
+ If a user signs up, they must provide a valid email, phone number, and password. If login attempts fail five times in a row, then the account will be temporarily locked for 15 minutes.
+________________
+
+
+Rule Name: Password Reset Security
+Rule ID: BR-002
+ Description:
+ If a user requests a password reset, then an OTP (One-Time Password) or reset link will be sent to their registered email/phone. The OTP expires in 10 minutes.
+________________
+
+
+Rule Name: Account Deactivation for Fraudulent Activity
+Rule ID: BR-003
+ Description:
+ If a user is found to violate platform policies (e.g., fraudulent transactions, fake reviews), then an admin can ban the user permanently.
+________________
+
+
+Rule Name: Address Change Restrictions
+Rule ID: BR-004
+ Description:
+ If a user wants to change their delivery address, they may only do so before an order is assigned to a courier. If the order is assigned, address modification is restricted.
+________________
+
+
+2. Restaurant Partner Management Rules
+These rules govern the process for restaurants to join the platform and manage their services.
+Rule Name: Restaurant Partner Registration Requirement
+Rule ID: BR-010
+ Description:
+ If a restaurant applies to join the platform, they must provide a business license, food safety certification, and banking details. If the documents are invalid, then their application will be rejected.
+________________
+
+
+Rule Name: Admin Approval for Restaurant Partners
+Rule ID: BR-011
+ Description:
+ If a restaurant submits an application, then an admin must review and approve it before the restaurant can start receiving orders.
+________________
+
+
+Rule Name: Menu Management by Restaurants
+Rule ID: BR-012
+ Description:
+ If a restaurant partner adds, edits, or removes a menu item, the changes must be reviewed and applied immediately on the platform.
+________________
+
+
+3. Admin Management Rules
+These rules define what actions admins can take in the system.
+Rule Name: Admin Control Over Promotions
+Rule ID: BR-020
+ Description:
+ If an admin starts a discount or campaign, then it must have a defined start and end date. If a campaign ends, then discounts should automatically revert to the original prices.
+________________
+
+
+Rule Name: Admin Authority to Ban Users
+Rule ID: BR-021
+ Description:
+ If a user is reported for fraudulent activities more than three times, then an admin has the right to ban or remove the user permanently.
+________________
+
+
+4. Order and Cart Management Rules
+These rules define how users place orders, modify their cart, and complete payments.
+Rule Name: Adding Items to Cart
+Rule ID: BR-030
+ Description:
+ If a user adds an item to the cart, then the item must be available in stock. If an item goes out of stock, it will automatically be removed from the cart.
+________________
+
+
+Rule Name: Removing Items from Cart
+Rule ID: BR-031
+ Description:
+ If a user removes an item from the cart, then the total order amount must remain above the minimum order value (e.g., $5).
+________________
+
+
+Rule Name: Payment Restrictions
+Rule ID: BR-032
+ Description:
+ If a user selects Cash on Delivery (COD), then the maximum order value cannot exceed $50. If the order is above $50, only online payment is allowed.
+________________
+
+
+Rule Name: Refund Processing
+Rule ID: BR-033
+ Description:
+ If a customer requests a refund due to a delivery issue (missing item, wrong item, cold food), they must provide proof within 24 hours. If the claim is valid, the refund will be processed within 3-5 business days.
+________________
+
+
+5. Delivery Management Rules
+These rules govern couriers and their interactions with orders.
+Rule Name: Courier Application Process
+Rule ID: BR-040
+ Description:
+ If a courier applies to join the platform, they must pass a background check and provide valid identification. If they fail the check, their application will be rejected.
+________________
+
+
+Rule Name: Assigning Orders to Couriers
+Rule ID: BR-041
+ Description:
+ If an order is ready for pickup, then it must be assigned to the nearest available courier. If no couriers are available within 5 minutes, then the system will reassign the order to another zone.
+________________
+
+
+Rule Name: Courier Acceptance and Rejection of Deliveries
+Rule ID: BR-042
+ Description:
+ If a courier is assigned an order, they must accept or reject it within 2 minutes. If the order is rejected, it will be reassigned to another courier.
+________________
+
+
+Rule Name: Customer Rating for Couriers and Restaurants
+Rule ID: BR-043
+ Description:
+ If a customer completes an order, they must be given an option to rate the restaurant and courier. If a courier's average rating falls below 4.0 stars, they will receive a performance warning.
+________________
+
+
+Rule Name: Courier Tips Distribution
+Rule ID: BR-044
+ Description:
+ If a customer provides a tip, the full amount must go to the courier without deductions from the platform.
+________________
+
+
+6. Search & Recommendation Rules
+These rules govern how users search for restaurants and food items.
+Rule Name: Search Restaurant by Location
+Rule ID: BR-050
+ Description:
+ If a user searches for a restaurant, then the system must prioritize restaurants within a 5-mile radius from the user’s location.
+________________
+
+
+Rule Name: Search Food by Category
+Rule ID: BR-051
+ Description:
+ If a user searches for a food item, then results must be filtered by category, price, and restaurant rating.
+________________
+
+
+This structured Business Rules section fully aligns with your use cases and ensures that all system interactions are well-defined. Let me know if you'd like any modifications or additions! 🚀
+USER: Use Case Number: 001 Use Case Code: UC-UMAI-001 Use Case Name: Depicter: Last Modificatory: Description Date: // Last Modification Date: // Actor(s): Short Definition: Pre-condition: Post-condition: Priority: Frequency of Occurrence: Main Path: All steps will be numbered as unique and each step will contain a simple behavior. 1. 2. 3. Alternative Path: Each step will be specified as alternative to which step in the main path and will be numbered as unique hangi adımda farklı bir yola girilirse o adımın ismi koyulacak. mesela 3. adımdaysa A.03. aynı adım için bir tane daha yazılacaksa B.03 A.xx A.yy Containing Use-Case(s) Other uses cases depending on the use-case with “include” or “extend” relationship Special Requirements: Identify non-functional requirements related to the workflow defined by the use case and constraints Assumptions: If there is an assumption about the definition, it will be written Note: we are develoing a food delivery system called UMAI. i need to create use cases definitions for the system. above is the template. can you help me to fill it for the following use cases: add menu, remove menu, edit menu, search restaurant, search food
+ChatGPT: Here are the use case definitions for the requested functionalities in the UMAI food delivery system. Let me know if you need any modifications or additional details.
+Use Case Number: 001
+Use Case Code: UC-UMAI-001
+Use Case Name: Add Menu
+Depicter:
+Last Modificatory:
+Description Date: //
+Last Modification Date: //
+Actor(s): Restaurant Owner, Admin
+Short Definition: Allows restaurant owners or admins to add a new menu to the system.
+Pre-condition:
+               * The restaurant must be registered in the system.
+
+               * The user must have the necessary permissions.
+
+Post-condition:
+                  * A new menu is successfully added and visible in the system.
+
+Priority: High
+Frequency of Occurrence: As needed
+Main Path:
+                     1. The restaurant owner/admin logs into the system.
+
+                     2. The user navigates to the menu management section.
+
+                     3. The user selects the option to add a new menu.
+
+                     4. The user fills in the required details (menu name, description, items, prices, etc.).
+
+                     5. The user submits the form.
+
+                     6. The system validates the input data.
+
+                     7. If validation is successful, the menu is saved to the database.
+
+                     8. A confirmation message is displayed.
+
+Alternative Path: A.06: If input validation fails, the system prompts the user to correct errors.
+Containing Use-Case(s):
+                        * None
+
+Special Requirements:
+                           * The system should provide an intuitive interface for menu management.
+
+                           * The system must validate input data before storing it.
+
+Assumptions:
+                              * The restaurant has at least one active location.
+
+Note:
+________________
+
+
+Use Case Number: 002
+Use Case Code: UC-UMAI-002
+Use Case Name: Remove Menu
+Actor(s): Restaurant Owner, Admin
+Short Definition: Allows restaurant owners or admins to remove an existing menu from the system.
+Pre-condition:
+                                 * The restaurant must be registered in the system.
+
+                                 * The user must have the necessary permissions.
+
+                                 * The menu must exist in the system.
+
+Post-condition:
+                                    * The selected menu is removed from the system.
+
+Priority: Medium
+Frequency of Occurrence: As needed
+Main Path:
+                                       1. The restaurant owner/admin logs into the system.
+
+                                       2. The user navigates to the menu management section.
+
+                                       3. The user selects an existing menu for removal.
+
+                                       4. The system asks for confirmation.
+
+                                       5. The user confirms the removal.
+
+                                       6. The system deletes the menu from the database.
+
+                                       7. A confirmation message is displayed.
+
+Alternative Path: A.04: If the user cancels the deletion, the menu remains unchanged.
+Containing Use-Case(s):
+                                          * None
+
+Special Requirements:
+                                             * The system should prevent accidental deletions by asking for confirmation.
+
+Assumptions:
+                                                * The menu does not have active orders associated with it.
+
+Note:
+________________
+
+
+Use Case Number: 003
+Use Case Code: UC-UMAI-003
+Use Case Name: Edit Menu
+Actor(s): Restaurant Owner, Admin
+Short Definition: Allows restaurant owners or admins to modify an existing menu.
+Pre-condition:
+                                                   * The restaurant must be registered in the system.
+
+                                                   * The user must have the necessary permissions.
+
+                                                   * The menu must exist in the system.
+
+Post-condition:
+                                                      * The menu is updated in the system.
+
+Priority: High
+Frequency of Occurrence: As needed
+Main Path:
+                                                         1. The restaurant owner/admin logs into the system.
+
+                                                         2. The user navigates to the menu management section.
+
+                                                         3. The user selects an existing menu for editing.
+
+                                                         4. The user modifies the required details.
+
+                                                         5. The user submits the updated menu.
+
+                                                         6. The system validates the updated information.
+
+                                                         7. If validation is successful, the menu is updated in the database.
+
+                                                         8. A confirmation message is displayed.
+
+Alternative Path: A.06: If input validation fails, the system prompts the user to correct errors.
+Containing Use-Case(s):
+                                                            * None
+
+Special Requirements:
+                                                               * The system should provide an easy-to-use editor for modifying menu details.
+
+Assumptions:
+                                                                  * The menu update does not impact ongoing orders.
+
+Note:
+________________
+
+
+Use Case Number: 004
+Use Case Code: UC-UMAI-004
+Use Case Name: Search Restaurant
+Actor(s): Customer
+Short Definition: Allows customers to search for restaurants within the system.
+Pre-condition:
+                                                                     * The customer must have access to the system.
+
+                                                                     * Restaurants must be registered in the system.
+
+Post-condition:
+                                                                        * The system displays a list of matching restaurants.
+
+Priority: High
+Frequency of Occurrence: Frequently
+Main Path:
+                                                                           1. The customer logs into the system.
+
+                                                                           2. The customer enters a search query (name, cuisine, location, etc.).
+
+                                                                           3. The system processes the query and retrieves matching results.
+
+                                                                           4. The system displays a list of relevant restaurants.
+
+                                                                           5. The customer selects a restaurant for more details.
+
+Alternative Path: A.04: If no results are found, the system displays an appropriate message.
+Containing Use-Case(s):
+                                                                              * None
+
+Special Requirements:
+                                                                                 * If no results are found, the system displays an appropriate message.
+
+Assumptions:
+                                                                                    * Restaurants have complete and accurate profiles.
+
+Note:
+________________
+
+
+Use Case Number: 005
+Use Case Code: UC-UMAI-005
+Use Case Name: Search Food
+Actor(s): Customer
+Short Definition: Allows customers to search for specific food items.
+Pre-condition:
+                                                                                       * The customer must have access to the system.
+
+                                                                                          * Food items must be listed in menus within the system.
+
+Post-condition:
+                                                                                             * The system displays a list of matching food items.
+
+Priority: High
+Frequency of Occurrence: Frequently
+Main Path:
+                                                                                                1. The customer logs into the system.
+
+                                                                                                2. The customer enters a search query (food name, category, ingredients, etc.).
+
+                                                                                                3. The system processes the query and retrieves matching results.
+
+                                                                                                4. The system displays a list of relevant food items.
+
+                                                                                                5. The customer selects a food item for more details.
+
+Alternative Path: A.04: If no results are found, the system displays an appropriate message.
+Containing Use-Case(s):
+                                                                                                   * None
+
+Special Requirements:
+                                                                                                      * The system should provide filters for refining search results.
+
+Assumptions:
+                                                                                                         * Food items are correctly categorized and described.
+
+Note:
+USER: can you also help me with creating test cases for the mentioned use cases above? template is below Test Case ID: Test Description: Test Name: Test Designed by: Use Case Tested : TC-UMAI-001 Test Designed Date: <dd/mm/yyyy> Test Priority (Low/Medium/High): Test Executed by: Module Name: Test Execution Date: <dd/mm/yyyy>
+Pre-conditions: Dependencies:
+Step Test Steps Test Data Expected Results Actual Results Notes Status P F 1
+2
+…
+Test Data Table
+1 2 3 4 …
+Post-conditions:
+ChatGPT: I've drafted test cases for all the requested use cases, following your template. Let me know if you need any modifications or additional test scenarios!
+Test Case ID: TC-UMAI-001
+Test Description: Verify that a restaurant owner/admin can successfully add a new menu.
+Test Name: Add Menu Test
+Test Designed by:
+Use Case Tested: UC-UMAI-001
+Test Designed Date: <dd/mm/yyyy>
+Test Priority: High
+Test Executed by:
+Module Name: Menu Management
+Test Execution Date: <dd/mm/yyyy>
+Pre-conditions:
+                                                                                                            * The user must be logged in as a restaurant owner or admin.
+
+                                                                                                            * The restaurant must be registered in the system.
+
+Dependencies:
+                                                                                                               * User authentication system must be functional.
+
+                                                                                                               * Database connection must be active.
+
+Step | Test Steps | Test Data | Expected Results | Actual Results | Notes | Status 1 | Navigate to the menu management section | - | Menu management page loads successfully | | | P/F 2 | Click "Add Menu" | - | Menu creation form is displayed | | | P/F 3 | Enter menu details | Menu Name: "Italian Special" | Details are accepted | | | P/F 4 | Click "Submit" | - | Menu is added to the system | | | P/F 5 | Verify menu appears in the list | - | Menu is listed correctly | | | P/F
+Test Data Table
+                                                                                                                  1. Menu Name: Italian Special
+
+                                                                                                                  2. Description: Italian cuisine menu
+
+                                                                                                                  3. Items: Pasta, Pizza
+
+                                                                                                                  4. Prices: $10, $12
+
+Post-conditions:
+                                                                                                                     * The menu should be available in the system for customers.
+
+________________
+
+
+Test Case ID: TC-UMAI-002
+Test Description: Verify that a restaurant owner/admin can successfully remove an existing menu.
+Test Name: Remove Menu Test
+Test Designed by:
+Use Case Tested: UC-UMAI-002
+Test Designed Date: <dd/mm/yyyy>
+Test Priority: Medium
+Test Executed by:
+Module Name: Menu Management
+Test Execution Date: <dd/mm/yyyy>
+Pre-conditions:
+                                                                                                                        * The user must be logged in as a restaurant owner or admin.
+
+                                                                                                                        * The menu must exist in the system.
+
+Dependencies:
+                                                                                                                           * Database connection must be active.
+
+Step | Test Steps | Test Data | Expected Results | Actual Results | Notes | Status 1 | Navigate to the menu management section | - | Menu list is displayed | | | P/F 2 | Select a menu to delete | Menu Name: "Italian Special" | Selected menu is highlighted | | | P/F 3 | Click "Delete" | - | Confirmation prompt appears | | | P/F 4 | Confirm deletion | - | Menu is removed from the system | | | P/F 5 | Verify menu is deleted | - | Menu no longer appears in the list | | | P/F
+Test Data Table
+                                                                                                                              1. Menu Name: Italian Special
+
+Post-conditions:
+                                                                                                                                 * The menu should no longer be accessible in the system.
+
+________________
+
+
+Test Case ID: TC-UMAI-003
+Test Description: Verify that a restaurant owner/admin can successfully edit an existing menu.
+Test Name: Edit Menu Test
+Test Designed by:
+Use Case Tested: UC-UMAI-003
+Test Designed Date: <dd/mm/yyyy>
+Test Priority: High
+Test Executed by:
+Module Name: Menu Management
+Test Execution Date: <dd/mm/yyyy>
+Pre-conditions:
+                                                                                                                                    * The user must be logged in as a restaurant owner or admin.
+
+                                                                                                                                    * The menu must exist in the system.
+
+Dependencies:
+                                                                                                                                       * Database connection must be active.
+
+Step | Test Steps | Test Data | Expected Results | Actual Results | Notes | Status 1 | Navigate to the menu management section | - | Menu list is displayed | | | P/F 2 | Select a menu to edit | Menu Name: "Italian Special" | Selected menu is highlighted | | | P/F 3 | Modify menu details | New Price: $15 | Changes are accepted | | | P/F 4 | Click "Save Changes" | - | Menu is updated successfully | | | P/F 5 | Verify menu update | - | New details appear correctly | | | P/F
+Test Data Table
+                                                                                                                                          1. Menu Name: Italian Special
+
+                                                                                                                                          2. Updated Price: $15
+
+Post-conditions:
+                                                                                                                                             * The menu should be updated in the system.
+
+________________
+
+
+Test Case ID: TC-UMAI-004
+Test Description: Verify that a customer can search for a restaurant.
+Test Name: Search Restaurant Test
+Test Designed by:
+Use Case Tested: UC-UMAI-004
+Test Designed Date: <dd/mm/yyyy>
+Test Priority: High
+Test Executed by:
+Module Name: Search
+Test Execution Date: <dd/mm/yyyy>
+Pre-conditions:
+                                                                                                                                                * The customer must be logged in.
+
+Dependencies:
+                                                                                                                                                   * Restaurant data must exist in the system.
+
+Step | Test Steps | Test Data | Expected Results | Actual Results | Notes | Status 1 | Navigate to the search page | - | Search interface is displayed | | | P/F 2 | Enter search keyword | "Italian" | Relevant restaurants are listed | | | P/F 3 | Select a restaurant | "Italian Bistro" | Restaurant details appear | | | P/F
+Test Data Table
+                                                                                                                                                      1. Keyword: Italian
+
+                                                                                                                                                      2. Expected Result: Italian Bistro
+
+Post-conditions:
+                                                                                                                                                         * The customer can view restaurant details.
+
+________________
+
+
+Test Case ID: TC-UMAI-005
+Test Description: Verify that a customer can search for food items.
+Test Name: Search Food Test
+Test Designed by:
+Use Case Tested: UC-UMAI-005
+Test Designed Date: <dd/mm/yyyy>
+Test Priority: High
+Test Executed by:
+Module Name: Search
+Test Execution Date: <dd/mm/yyyy>
+Pre-conditions:
+                                                                                                                                                            * The customer must be logged in.
+
+Dependencies:
+                                                                                                                                                               * Food items must be available in the system.
+
+Step | Test Steps | Test Data | Expected Results | Actual Results | Notes | Status 1 | Navigate to the search page | - | Search interface is displayed | | | P/F 2 | Enter food item keyword | "Pizza" | Relevant food items are listed | | | P/F 3 | Select a food item | "Margherita Pizza" | Food details appear | | | P/F
+Test Data Table
+                                                                                                                                                                  1. Keyword: Pizza
+
+                                                                                                                                                                  2. Expected Result: Margherita Pizza
+
+Post-conditions:
+                                                                                                                                                                     * The customer can view food details.
+
+
+User:Can you give examples of extend and include relationships specifically for a food ordering application?
+ChatGPT:
+Sure! In a food ordering application, we can identify extend and include relationships in the use case diagram as follows:
+1. Extend Relationship (Optional or Conditional Behavior)
+An extend relationship is used when a use case optionally extends another use case under certain conditions.
+Example: "Apply Discount" extends "Make Payment"
+                                                                                                                                                                     * Base Use Case: Make Payment
+
+                                                                                                                                                                     * Extending Use Case: Apply Discount
+
+                                                                                                                                                                     * Condition: If the user has a valid discount coupon, the system will apply the discount before finalizing the payment.
+
+📌 Explanation: The Make Payment use case normally does not require a discount, but if a discount is applicable, it extends the original process.
+________________
+
+
+2. Include Relationship (Mandatory or Reusable Functionality)
+An include relationship is used when a use case always requires another use case as part of its process.
+Example: "Place Order" includes "Select Payment Method"
+                                                                                                                                                                        * Base Use Case: Place Order
+
+                                                                                                                                                                        * Included Use Case: Select Payment Method
+
+📌 Explanation: Every time an order is placed, the user must choose a payment method, making Select Payment Method a necessary step in the process.
+________________
+
+
+Another Extend Example: "Track Order" extends "View Order Status"
+                                                                                                                                                                           * Base Use Case: View Order Status
+
+                                                                                                                                                                           * Extending Use Case: Track Order
+
+                                                                                                                                                                           * Condition: If the order is out for delivery, the system provides real-time tracking.
+
+📌 Explanation: Users can always view the order status, but they can only track the order when it is actively being delivered.
+________________
+
+
+Another Include Example: "Register Account" includes "Verify Email"
+                                                                                                                                                                              * Base Use Case: Register Account
+
+                                                                                                                                                                              * Included Use Case: Verify Email
+
+📌 Explanation: Every user must verify their email to complete the registration, making Verify Email an essential part of Register Account.
+________________
+
+
+These relationships help modularize and clarify the system's behavior in a food ordering application. Let me know if you need further clarification! 🚀
