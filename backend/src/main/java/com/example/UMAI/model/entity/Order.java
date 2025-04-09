@@ -38,5 +38,15 @@ public class Order {
     private Courier courier;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
-    private List<OrderItem> items;   
+    private List<OrderItem> items;
+
+    @Column(name = "total_price")
+    private double totalPrice; // Total price of the order
+
+
+    public void calculateTotalPrice() {
+        this.totalPrice = items.stream()
+                .mapToDouble(item -> item.getMenuItem().getPrice() * item.getQuantity())
+                .sum();
+    }
 }

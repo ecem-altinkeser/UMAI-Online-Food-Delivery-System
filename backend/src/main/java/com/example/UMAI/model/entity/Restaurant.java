@@ -18,7 +18,7 @@ public class Restaurant {
     private Long id;
 
     @Column(name = "restaurant_name")
-    private String restaurant_name;
+    private String restaurantName;
 
     @Column(name = "firstname", nullable = false)
     private String firstname;

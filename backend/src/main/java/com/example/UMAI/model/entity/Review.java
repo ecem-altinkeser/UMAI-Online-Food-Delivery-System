@@ -35,5 +35,12 @@ public class Review {
 
     @ManyToOne
     @JoinColumn(name = "order_id")
-    private Order order;    
+    private Order order;  
+    
+    @ManyToOne
+    @JoinColumn(name = "courier_id")
+    private Courier courier; // Optional, if the review is for a courier
+
+    @Column (name = "courier_rating")
+    private int courierRating; // 1 to 5, if the review is for a courier
 }

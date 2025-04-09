@@ -30,4 +30,7 @@ public class MenuItem {
     @ManyToOne
     @JoinColumn(name = "restaurant_id")
     private Restaurant restaurant;
+
+    @JoinColumn(name = "category_id")
+    private String category;
 }
