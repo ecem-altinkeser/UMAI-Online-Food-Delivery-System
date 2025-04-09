@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.example.UMAI.model.entity.Customer;
+import com.example.UMAI.model.entity.Order;
 
 public interface CustomerService {
     Customer saveCustomer(Customer customer);
@@ -11,4 +12,5 @@ public interface CustomerService {
     List<Customer> fetchAllCustomers();
     boolean emailExists(String email);
     Optional<Customer> loginCustomer(String email, String password);
+    List<Order> getCustomerOrders(Long customerId);
 }

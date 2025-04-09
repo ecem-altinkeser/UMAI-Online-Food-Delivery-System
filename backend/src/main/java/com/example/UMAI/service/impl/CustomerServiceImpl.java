@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 import com.example.UMAI.service.interfaces.CustomerService;
 import com.example.UMAI.model.entity.Customer;
+import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.repository.CustomerRepository;
 import lombok.RequiredArgsConstructor;
 
@@ -38,5 +39,11 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     public Optional<Customer> loginCustomer(String email, String password) {
         return customerRepository.checkCustomer(email, password);
+    }
+
+    @Override
+    public List<Order> getCustomerOrders(Long customerId) {
+        Customer customer = customerRepository.findById(customerId).orElse(null);
+        return customer.getOrders();
     }
 }

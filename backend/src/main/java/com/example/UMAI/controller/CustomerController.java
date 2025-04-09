@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.UMAI.model.dto.CustomerLoginDTO;
 import com.example.UMAI.model.entity.Customer;
+import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.service.interfaces.CustomerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -107,4 +108,9 @@ public class CustomerController {
         }
     }
 
+    @GetMapping("/{customerId}/orders")
+    public ResponseEntity<List<Order>> getCustomerOrders(@PathVariable Long customerId) {
+        List<Order> orders = customerService.getCustomerOrders(customerId);
+        return ResponseEntity.ok(orders);
+    }
 }
