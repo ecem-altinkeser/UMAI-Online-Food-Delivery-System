@@ -1,6 +1,7 @@
 package com.example.UMAI.service.impl;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 import com.example.UMAI.service.interfaces.CustomerService;
@@ -32,5 +33,10 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     public boolean emailExists(String email) {
         return customerRepository.checkEmail(email).isPresent();
+    }
+
+    @Override
+    public Optional<Customer> loginCustomer(String email, String password) {
+        return customerRepository.checkCustomer(email, password);
     }
 }

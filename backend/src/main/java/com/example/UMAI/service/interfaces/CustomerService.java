@@ -1,6 +1,8 @@
 package com.example.UMAI.service.interfaces;
 
 import java.util.List;
+import java.util.Optional;
+
 import com.example.UMAI.model.entity.Customer;
 
 public interface CustomerService {
@@ -8,4 +10,5 @@ public interface CustomerService {
     Customer findCustomer(Long id);
     List<Customer> fetchAllCustomers();
     boolean emailExists(String email);
+    Optional<Customer> loginCustomer(String email, String password);
 }

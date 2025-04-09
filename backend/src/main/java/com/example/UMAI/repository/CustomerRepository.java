@@ -9,4 +9,7 @@ import org.springframework.data.repository.query.Param;
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
     @Query("SELECT c FROM Customer c WHERE c.email = :email")
     Optional<Customer> checkEmail(@Param("email") String email);
+
+    @Query("SELECT c FROM Customer c WHERE c.email = :email AND c.password = :password")
+    Optional<Customer> checkCustomer(@Param("email") String email, @Param("password") String password);
 }
