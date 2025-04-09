@@ -21,11 +21,11 @@ public class Restaurant {
     @Column(name = "restaurant_name")
     private String restaurantName;
 
-    @Column(name = "firstname", nullable = false)
+    /*@Column(name = "firstname", nullable = false)
     private String firstname;
 
     @Column(name = "lastname", nullable = false)
-    private String lastname;
+    private String lastname;*/
 
     @Column(name = "address")
     private String address;
@@ -51,5 +51,5 @@ public class Restaurant {
     @JsonIgnore
     private List<Review> reviews;
 
-    public String getFullName() { return firstname + " " + lastname; }
+    //public String getFullName() { return firstname + " " + lastname; }
 }
