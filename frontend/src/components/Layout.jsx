@@ -32,6 +32,8 @@ const Layout = ({
   setIsLoggedIn,
   favouriteRestaurants,
   setFavouriteRestaurants,
+  cart,
+  setCart,
 }) => {
   const handleSearch = (query) => {
     // You can implement search logic here if needed
@@ -58,6 +60,8 @@ const Layout = ({
             setIsLoggedIn,
             favouriteRestaurants,
             setFavouriteRestaurants,
+            cart,
+            setCart,
           }}
         />
       </main>

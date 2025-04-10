@@ -1,17 +1,19 @@
 import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
-import LoginPage from "./pages/LoginPage";
+import Login from "./pages/Login";
+import SignUp from "./pages/SignUp";
 import Profile from "./pages/Profile";
 import Restaurant from "./pages/Restaurant";
 import Cart from "./pages/Cart";
 import Layout from "./components/Layout";
-import CreateProfilePage from "./pages/CreateProfilePage";
-import ChangePasswordPage from "./pages/ChangePasswordPage";
+import Payment from "./pages/Payment";
+import ChangePassword from "./pages/ChangePassword";
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [favouriteRestaurants, setFavouriteRestaurants] = useState([]);
+  const [cart, setCart] = useState([]); // Initialize cart state here
 
   return (
     <Router>
@@ -23,6 +25,8 @@ const App = () => {
               setIsLoggedIn={setIsLoggedIn}
               favouriteRestaurants={favouriteRestaurants}
               setFavouriteRestaurants={setFavouriteRestaurants}
+              cart={cart} // Pass cart and setCart here
+              setCart={setCart} // Make setCart available to children
             />
           }
         >
@@ -30,14 +34,15 @@ const App = () => {
           <Route path="/profile" element={<Profile />} />
           <Route path="/restaurant/:id" element={<Restaurant />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/payment" element={<Payment />} />
         </Route>
 
         <Route
           path="/login"
-          element={<LoginPage isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />}
+          element={<Login setIsLoggedIn={setIsLoggedIn} />}
         />
-        <Route path="/create-account" element={<CreateProfilePage />} />
-        <Route path="/change-password" element={<ChangePasswordPage />} />
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="/change-password" element={<ChangePassword />} />
       </Routes>
     </Router>
   );

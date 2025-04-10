@@ -1,0 +1,91 @@
+/* General container styling */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url('./src/assets/p-food2.png'); /* Add your background image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  /* The box that contains the form */
+  .login-box {
+    background-color: rgba(255, 255, 255, 0.9); /* White with slight transparency */
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    text-align: center;
+  }
+  
+  .login-box button:disabled {
+    color:white;
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+  
+  .login-box button:enabled {
+    color:white;
+    background-color: #45a049;
+  }
+  
+  
+  /* Header text style */
+  h2 {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  
+  /* Form input fields */
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+  
+  
+  /* Error and success message */
+  .message {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  
+  .message.error {
+    color: red;
+  }
+  
+  .message.success {
+    color: green;
+  }
+  
+  /* Style for the links at the bottom */
+  .links {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin-top: 20px;
+    display: flex;
+    gap: 15px; /* Add gap between the buttons */
+    justify-content: center; /* Center the buttons horizontally */
+  }
+  
+  .links a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff; /* Change the background color */
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 16px;
+    text-align: center;
+    transition: background-color 0.3s;
+  }
+  
+  .links a:hover {
+    background-color: #0056b3; /* Darker shade for hover effect */
+  }  

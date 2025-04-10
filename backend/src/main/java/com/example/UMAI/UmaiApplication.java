@@ -9,5 +9,4 @@ public class UmaiApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(UmaiApplication.class, args);
 	}
-
 }

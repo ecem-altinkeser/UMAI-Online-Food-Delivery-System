@@ -1,15 +1,14 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const updateUser = createAsyncThunk("user/update", async ({userName, currentPassword, newPassword}) => {
-    const response = await axios.put("http://localhost:8080/api/user/update", null, {
+const updateUser = createAsyncThunk("user/update", async ({email, password, newPassword}) => {
+    const response = await axios.put("http://localhost:8080/api/customer/change-password", null, {
         params: {
-            userName,
-            currentPassword,
+            email,
+            password,
             newPassword
         }
     });
-    localStorage.setItem("token", response.data.token);
     return response.data;
 });
 

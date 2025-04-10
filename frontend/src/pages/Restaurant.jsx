@@ -6,8 +6,13 @@ import "../css/Restaurant.css";
 const Restaurant = () => {
   const { id } = useParams(); // Get the restaurant ID from the URL
   const [restaurant, setRestaurant] = useState(null);
-  const { isLoggedIn, favouriteRestaurants, setFavouriteRestaurants } =
-    useOutletContext();
+  const {
+    isLoggedIn,
+    favouriteRestaurants,
+    setFavouriteRestaurants,
+    cart,
+    setCart,
+  } = useOutletContext();
 
   useEffect(() => {
     // Mock API call to get the restaurant details (replace with actual API call)
@@ -68,6 +73,29 @@ const Restaurant = () => {
     }
   };
 
+  const addToCart = () => {
+    if (!restaurant) return;
+
+    // Check if the restaurant is already in the cart
+    const existingRestaurantIndex = cart.findIndex(
+      (item) => item.id === restaurant.id
+    );
+
+    if (existingRestaurantIndex !== -1) {
+      // If it's already in the cart, increase the quantity
+      const updatedCart = [...cart];
+      updatedCart[existingRestaurantIndex].quantity =
+        updatedCart[existingRestaurantIndex].quantity + 1; // Increment quantity properly
+      setCart(updatedCart);
+    } else {
+      // If it's not in the cart, add it with quantity 1
+      setCart((prev) => [
+        ...prev,
+        { ...restaurant, quantity: 1, price: restaurant.price }, // Ensure quantity is initialized as 1
+      ]);
+    }
+  };
+
   if (!restaurant) {
     return <div>Loading...</div>;
   }
@@ -84,6 +112,7 @@ const Restaurant = () => {
       <button onClick={toggleFavourite}>
         {isFavourite ? "Remove from Favourites" : "Add to Favourites"}
       </button>
+      <button onClick={addToCart}>Add to Cart</button>
     </div>
   );
 };
