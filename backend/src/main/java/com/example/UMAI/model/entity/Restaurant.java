@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Data
@@ -20,11 +21,11 @@ public class Restaurant {
     @Column(name = "restaurant_name")
     private String restaurantName;
 
-    @Column(name = "firstname", nullable = false)
+    /*@Column(name = "firstname", nullable = false)
     private String firstname;
 
     @Column(name = "lastname", nullable = false)
-    private String lastname;
+    private String lastname;*/
 
     @Column(name = "address")
     private String address;
@@ -38,11 +39,17 @@ public class Restaurant {
     @Column(name = "password", nullable = false)
     private String password;
 
-    @OneToMany(mappedBy = "restaurant")
+    @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<MenuItem> menuItems;
 
-    @OneToMany(mappedBy = "restaurant")
+    @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Order> orders;
 
-    public String getFullName() { return firstname + " " + lastname; }
+    @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private List<Review> reviews;
+
+    //public String getFullName() { return firstname + " " + lastname; }
 }

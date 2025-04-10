@@ -1,0 +1,63 @@
+package com.example.UMAI.controller;
+
+import org.springframework.web.bind.annotation.RestController;
+import com.example.UMAI.model.dto.MenuItemDTO;
+import com.example.UMAI.model.entity.MenuItem;
+import com.example.UMAI.service.interfaces.MenuItemService;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+
+@RestController
+@RequestMapping("/api/menu-items")
+@RequiredArgsConstructor
+@CrossOrigin(origins = "http://localhost:3000")
+public class MenuItemController {
+   
+    @Autowired
+    private MenuItemService menuItemService;
+
+
+    @PostMapping("/add-menu-item")
+    public ResponseEntity<?> addMenuItem(@RequestBody MenuItemDTO menuItemDTO) {
+        MenuItem newMenuItem = menuItemService.addMenuItem(menuItemDTO);
+        return ResponseEntity.ok(newMenuItem);
+    }
+
+
+    @PutMapping("/update")
+    public ResponseEntity<?> updateMenuItem(@RequestBody MenuItem updatedItem) {
+        Optional<MenuItem> existingItem = menuItemService.findMenuItem(updatedItem.getId());
+
+        if (existingItem.isPresent()) {
+            MenuItem oldItem = existingItem.get();
+            if (updatedItem.getName() != null) {
+                oldItem.setName(updatedItem.getName());
+            }
+            if (updatedItem.getDescription() != null) {
+                oldItem.setDescription(updatedItem.getDescription());
+            }
+            if (updatedItem.getPrice() > 0) {
+                oldItem.setPrice(updatedItem.getPrice());
+            }
+            if (updatedItem.getCategory() != null) {
+                oldItem.setCategory(updatedItem.getCategory());
+            }
+
+            menuItemService.saveMenuItem(oldItem);
+            return ResponseEntity.ok(oldItem);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Menu item not found.");
+        }
+    }
+}

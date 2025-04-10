@@ -1,5 +1,7 @@
 package com.example.UMAI.model.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.util.List;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
 import lombok.AllArgsConstructor;
@@ -33,4 +35,8 @@ public class MenuItem {
 
     @JoinColumn(name = "category_id")
     private String category;
+
+    @OneToMany(mappedBy = "menuItem", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private List<OrderItem> orderItems;
 }
