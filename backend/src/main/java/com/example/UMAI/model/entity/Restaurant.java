@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.util.List;
+
+import com.example.UMAI.model.enums.Role;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
@@ -21,11 +23,11 @@ public class Restaurant {
     @Column(name = "restaurant_name")
     private String restaurantName;
 
-    /*@Column(name = "firstname", nullable = false)
+    @Column(name = "firstname", nullable = false)
     private String firstname;
 
     @Column(name = "lastname", nullable = false)
-    private String lastname;*/
+    private String lastname;
 
     @Column(name = "address")
     private String address;
@@ -51,5 +53,8 @@ public class Restaurant {
     @JsonIgnore
     private List<Review> reviews;
 
-    //public String getFullName() { return firstname + " " + lastname; }
+    @Enumerated(EnumType.STRING)
+    private Role role = Role.RESTAURANT;
+
+    public String getFullName() { return firstname + " " + lastname; }
 }
