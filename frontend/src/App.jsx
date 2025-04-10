@@ -1,13 +1,13 @@
-// src/App.jsx
 import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
-import Login from "./pages/LogIn";
-import SignUp from "./pages/SignUp";
+import LoginPage from "./pages/LoginPage";
 import Profile from "./pages/Profile";
 import Restaurant from "./pages/Restaurant";
 import Cart from "./pages/Cart";
 import Layout from "./components/Layout";
+import CreateProfilePage from "./pages/CreateProfilePage";
+import ChangePasswordPage from "./pages/ChangePasswordPage";
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -34,9 +34,10 @@ const App = () => {
 
         <Route
           path="/login"
-          element={<Login setIsLoggedIn={setIsLoggedIn} />}
+          element={<LoginPage isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />}
         />
-        <Route path="/signup" element={<SignUp />} />
+        <Route path="/create-account" element={<CreateProfilePage />} />
+        <Route path="/change-password" element={<ChangePasswordPage />} />
       </Routes>
     </Router>
   );
