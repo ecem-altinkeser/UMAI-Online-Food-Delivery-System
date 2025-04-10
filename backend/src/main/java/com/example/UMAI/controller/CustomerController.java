@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.UMAI.model.dto.CustomerLoginDTO;
+import com.example.UMAI.model.dto.UserLoginDTO;
 import com.example.UMAI.model.entity.Customer;
 import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.service.interfaces.CustomerService;
@@ -57,7 +57,7 @@ public class CustomerController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> loginCustomer(@RequestBody CustomerLoginDTO customerDto) {
+    public ResponseEntity<?> loginCustomer(@RequestBody UserLoginDTO customerDto) {
         Optional<Customer> customer = customerService.loginCustomer(customerDto.getEmail(), customerDto.getPassword());
         if (customer.isPresent()) {
             return ResponseEntity.ok(customer);
@@ -66,7 +66,7 @@ public class CustomerController {
     }    
 
     @PutMapping("/change-password")
-    public ResponseEntity<?> changeCustomerPassword(@RequestBody CustomerLoginDTO customer, @RequestParam String newPassword) {
+    public ResponseEntity<?> changeCustomerPassword(@RequestBody UserLoginDTO customer, @RequestParam String newPassword) {
         Optional<Customer> oldCustomer = customerService.loginCustomer(customer.getEmail(), customer.getPassword());
         if (oldCustomer.isPresent()) {
             Customer newCustomer = oldCustomer.get();

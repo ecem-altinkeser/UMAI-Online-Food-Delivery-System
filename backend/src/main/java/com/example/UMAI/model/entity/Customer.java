@@ -1,5 +1,6 @@
 package com.example.UMAI.model.entity;
 
+import com.example.UMAI.model.enums.Role;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
 import jakarta.persistence.*;
@@ -43,4 +44,11 @@ public class Customer {
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<Review> reviews;
+
+    @Enumerated(EnumType.STRING)
+    private Role role = Role.CUSTOMER;
+
+    public String getFullName() {
+        return firstname + " " + lastname;
+    }
 }
