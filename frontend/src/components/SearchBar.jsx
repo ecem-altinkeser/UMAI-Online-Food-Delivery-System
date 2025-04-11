@@ -18,7 +18,12 @@ const SearchBar = ({ placeholder, onSearch, isLoggedIn, setIsLoggedIn }) => {
   };
 
   const handleCartClick = () => {
-    navigate("/cart");
+    if (isLoggedIn) {
+      navigate("/cart");
+    }
+    //else {
+    //  alert("You must be logged in to view your cart.");
+    //}
   };
 
   const handleLogoutClick = () => {
