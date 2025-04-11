@@ -15,9 +15,17 @@ const SignUp = () => {
   const [confirmationPassword, setConfirmationPassword] = useState("");
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
-
+  const [vehicleType, setVehicleType] = useState("");
+  const [restaurantName, setRestaurantName] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  const handleRoleSelect = (role) => {
+    setSelectedRole(role);
+    setMessage(""); // clear any messages
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -31,18 +39,42 @@ const SignUp = () => {
       setMessageType("error");
       return;
     }
-    const response = await dispatch(registerUser({ 
-      role: selectedRole, firstname: firstName, lastname: lastName, address,
-      phoneNumber: pNumber, email, password }));
+    
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+    if (!passwordRegex.test(password)) {
+      setMessage("Password must be at least 8 characters long and include at least 1 number, 1 uppercase and 1 lowercase letter.");
+      setMessageType("error");
+      return;
+    }
+    
+    const userData = {
+      role: selectedRole,
+      firstname: firstName,
+      lastname: lastName,
+      phoneNumber: pNumber,
+      email,
+      password
+    };
 
-      if (response.type === "user/register/fulfilled") {
-        setMessageType('success');
-        setMessage("Acoount is created!");
-        navigate('/login');
-      } else {
-        setMessageType('error');
-        setMessage("An error occured. Please try again.");
-      }
+    if (selectedRole == "RESTAURANT") {
+      userData.restaurantName = restaurantName;
+      userData.address = address;
+    }
+
+    if (selectedRole == "COURIER") {
+      userData.vehicleType = vehicleType;
+    }
+
+    const response = await dispatch(registerUser(userData));
+
+    if (response.type === "user/register/fulfilled") {
+      setMessageType('success');
+      setMessage("Acoount is created!");
+      navigate('/login');
+    } else {
+      setMessageType('error');
+      setMessage("An error occured. Please try again.");
+    }
   };
 
   return (
@@ -53,22 +85,24 @@ const SignUp = () => {
 
       <div className="signup-box">
         <h2>Create Account</h2>
-
+        
         <div className="role-selection">
           {["CUSTOMER", "RESTAURANT", "COURIER"].map((role) => (
             <div
               key={role}
               className={`role-box ${selectedRole === role ? "selected" : ""}`}
-              onClick={() => setSelectedRole(role)}
+              onClick={() => handleRoleSelect(role)}
             >
               {role}
             </div>
           ))}
         </div>
 
+
         <form onSubmit={handleSubmit} className="signup-form">
           <input
             type="text"
+            name="firstName"
             placeholder="First Name"
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
@@ -76,6 +110,7 @@ const SignUp = () => {
           />
           <input
             type="text"
+            name="lastName"
             placeholder="Last Name"
             value={lastName}
             onChange={(e) => setLastName(e.target.value)}
@@ -83,16 +118,10 @@ const SignUp = () => {
           />
           <input
             type="email"
+            name="email"
             placeholder="E-mail"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <input
-            type="text"
-            placeholder="Address"
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
             required
           />
           <input
@@ -102,7 +131,40 @@ const SignUp = () => {
             onChange={(e) => setPNumber(e.target.value)}
             required
           />
-          <input
+          {selectedRole == "RESTAURANT" && (
+            <>
+              <input
+                type="text"
+                placeholder="Restaurant Name"
+                value={restaurantName}
+                onChange={(e) => setRestaurantName(e.target.value)}
+                required
+              />
+              <input
+                type="text"
+                placeholder="Address"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                required
+              />
+            </>
+          )}
+
+          {selectedRole == "COURIER" && (
+            <>
+              <select
+                value={vehicleType}
+                onChange={(e) => setVehicleType(e.target.value)}
+                required
+              >
+                <option value="">Select vehicle type</option>
+                <option value="Motorcycle">Motorcycle</option>
+                <option value="Automobile">Automobile</option>
+              </select>
+            </>
+          )}
+
+          {/* <input
             type="password"
             placeholder="Password"
             value={password}
@@ -115,24 +177,63 @@ const SignUp = () => {
             value={confirmationPassword}
             onChange={(e) => setConfirmationPassword(e.target.value)}
             required
-          />
+          /> */}
+
+          {/* Password Input with Toggle */}
+          <div className="password-wrapper">
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            <span
+              className="toggle-eye"
+              onClick={() => setShowPassword(!showPassword)}
+              title={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? "🙈" : "👁️"}
+            </span>
+          </div>
+
+          {/* Confirm Password Input with Toggle */}
+          <div className="password-wrapper">
+            <input
+              type={showConfirmPassword ? "text" : "password"}
+              placeholder="Confirm Password"
+              value={confirmationPassword}
+              onChange={(e) => setConfirmationPassword(e.target.value)}
+              required
+            />
+            <span
+              className="toggle-eye"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              title={showConfirmPassword ? "Hide password" : "Show password"}
+            >
+              {showConfirmPassword ? "🙈" : "👁️"}
+            </span>
+          </div>
+
           <button
             type="submit"
             disabled={
               !selectedRole ||
               !firstName ||
               !lastName ||
-              !address ||
               !pNumber ||
               !email ||
               !password ||
-              !confirmationPassword
+              !confirmationPassword ||
+              (selectedRole == "RESTAURANT" && ((!restaurantName || !address))) ||
+              (selectedRole == "COURIER" && !vehicleType)
             }
           >
             Create Account
           </button>
           {message && <p className={`message ${messageType}`}>{message}</p>}
         </form>
+
         <p className="login-link">
           Already have an account? <Link to="/">Login</Link>
         </p>
