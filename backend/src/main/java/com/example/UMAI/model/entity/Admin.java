@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import com.example.UMAI.model.enums.Role;
 
 @Entity
 @Data
@@ -27,4 +28,11 @@ public class Admin {
 
     @Column(name = "email", nullable = false, unique = true)
     private String email;
+
+    @Enumerated(EnumType.STRING)
+    private Role role = Role.ADMIN;
+
+    public String getFullName() {
+        return firstname + " " + lastname;
+    }
 }

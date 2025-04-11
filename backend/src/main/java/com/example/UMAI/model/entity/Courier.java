@@ -1,9 +1,8 @@
 package com.example.UMAI.model.entity;
 
 import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
-
+import com.example.UMAI.model.enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -49,8 +48,10 @@ public class Courier {
     @JsonIgnore
     private List<Review> reviews;
 
+    @Enumerated(EnumType.STRING)
+    private Role role = Role.COURIER;
+
     public String getFullName() {
         return firstname + " " + lastname;
     }
-
 }
