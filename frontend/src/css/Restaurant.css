@@ -1,6 +1,117 @@
-.restaurant-card p {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+.restaurant-container {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 50px;
+  background: #fefeff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+}
+
+.restaurant-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.restaurant-header h1 {
+  font-size: 36px;
   font-weight: bold;
-  margin: 0.5rem 0;
-  font-size: 1rem;
+  color: #333;
+}
+
+.restaurant-header p {
+  font-size: 18px;
+  color: #555;
+}
+
+.restaurant-header button {
+  padding: 10px 20px;
+  background-color: #a998ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.restaurant-header button:hover {
+  background-color: #927eff;
+}
+
+.menu-section {
+  margin-bottom: 40px;
+}
+
+.menu-section h2 {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.menu-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Flexible columns */
+  gap: 20px; /* Add gap between items */
+  margin-bottom: 16px;
+}
+
+/* Grid layout for menu items */
+.menu-items {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 items in a row */
+  gap: 50px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column; /* Align children vertically */
+  justify-content: space-between; /* Spread out the content */
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s;
+  background-color: #fff;
+  padding: 16px;
+  text-align: center;
+}
+
+.menu-item img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.menu-item h3 {
+  font-size: 20px;
+  color: #333;
+  margin: 10px 0;
+}
+
+.menu-item p {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 8px;
+}
+
+.menu-item button {
+  padding: 10px 15px;
+  background-color: #a998ff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.menu-item button:hover {
+  background-color: #927eff;
 }

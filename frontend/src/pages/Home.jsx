@@ -226,28 +226,29 @@ const Home = () => {
           ))}
         </div>
       </div>
-
+      <hr className="section-divider" /> {/* Add this line here */}
       {isLoggedIn && favouriteRestaurants.length > 0 && (
-        <div className="favourite-section">
-          <h3>❤️ Your Favourite Restaurants</h3>
-          <div className="restaurant-list">
-            {favouriteRestaurants.map((rest) => (
-              <RestaurantCard
-                key={rest.id}
-                id={rest.id}
-                name={rest.name}
-                image={rest.image}
-              />
-            ))}
+        <>
+          <div className="favourite-section">
+            <h3>❤️ Your Favourite Restaurants</h3>
+            <div className="restaurant-list">
+              {favouriteRestaurants.map((rest) => (
+                <RestaurantCard
+                  key={rest.id}
+                  id={rest.id}
+                  name={rest.name}
+                  image={rest.image}
+                />
+              ))}
+            </div>
           </div>
-        </div>
+          <hr className="section-divider" /> {/* Add this line here */}
+        </>
       )}
-
       <p className="restaurant-header">
         <strong>{selectedCuisine ? `${selectedCuisine} ` : "All "}</strong>
         Restaurants:
       </p>
-
       <div className="sort-buttons">
         <button
           onClick={() => handleSort("rating")}
@@ -298,7 +299,6 @@ const Home = () => {
           Sort Alphabetically
         </button>
       </div>
-
       {/* Restaurant list */}
       <div className="restaurant-list">
         {sortedRestaurants.map((rest) => (

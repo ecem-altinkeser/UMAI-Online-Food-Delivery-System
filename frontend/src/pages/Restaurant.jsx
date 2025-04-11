@@ -1,23 +1,19 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { useOutletContext } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { useParams, useOutletContext } from "react-router-dom";
 import "../css/Restaurant.css";
 
-const Restaurant = () => {
+const PublicRestaurant = () => {
   const { id } = useParams(); // Get the restaurant ID from the URL
   const [restaurant, setRestaurant] = useState(null);
-  const {
-    isLoggedIn,
-    favouriteRestaurants,
-    setFavouriteRestaurants,
-    cart,
-    setCart,
-  } = useOutletContext();
+  const [favourite, setFavourite] = useState(false);
+  const [cart, setCart] = useState([]);
+
+  const { isLoggedIn, favouriteRestaurants, setFavouriteRestaurants } =
+    useOutletContext();
 
   useEffect(() => {
     // Mock API call to get the restaurant details (replace with actual API call)
     const fetchRestaurantDetails = () => {
-      // Example data, you would replace this with an actual API call
       const restaurantData = [
         {
           id: 1,
@@ -52,7 +48,31 @@ const Restaurant = () => {
     };
 
     fetchRestaurantDetails();
-  }, [id]); // Re-run the effect when the restaurant id changes
+  }, [id]);
+
+  const menuItems = [
+    {
+      id: 1,
+      name: "Burger",
+      price: 5.99,
+      description: "Delicious beef burger",
+    },
+    {
+      id: 2,
+      name: "Pizza",
+      price: 8.99,
+      description: "Cheese and tomato pizza",
+    },
+    {
+      id: 3,
+      name: "Pasta",
+      price: 7.99,
+      description: "Pasta with tomato sauce",
+    },
+    { id: 4, name: "Salad", price: 3.99, description: "Fresh vegetable salad" },
+    { id: 5, name: "Donut", price: 3.99, description: "Sweat and Fun" },
+    { id: 6, name: "Chicken", price: 3.99, description: "Terbiyeli tavuk" },
+  ];
 
   const isFavourite = favouriteRestaurants.some(
     (fav) => fav.id === parseInt(id)
@@ -73,26 +93,22 @@ const Restaurant = () => {
     }
   };
 
-  const addToCart = () => {
-    if (!restaurant) return;
+  const handleAddToCart = (item) => {
+    if (!isLoggedIn) {
+      alert("You must be logged in to add to cart.");
+      return;
+    }
 
-    // Check if the restaurant is already in the cart
-    const existingRestaurantIndex = cart.findIndex(
-      (item) => item.id === restaurant.id
+    const existingItemIndex = cart.findIndex(
+      (cartItem) => cartItem.id === item.id
     );
 
-    if (existingRestaurantIndex !== -1) {
-      // If it's already in the cart, increase the quantity
+    if (existingItemIndex !== -1) {
       const updatedCart = [...cart];
-      updatedCart[existingRestaurantIndex].quantity =
-        updatedCart[existingRestaurantIndex].quantity + 1; // Increment quantity properly
+      updatedCart[existingItemIndex].quantity += 1;
       setCart(updatedCart);
     } else {
-      // If it's not in the cart, add it with quantity 1
-      setCart((prev) => [
-        ...prev,
-        { ...restaurant, quantity: 1, price: restaurant.price }, // Ensure quantity is initialized as 1
-      ]);
+      setCart((prev) => [...prev, { ...item, quantity: 1 }]);
     }
   };
 
@@ -101,20 +117,37 @@ const Restaurant = () => {
   }
 
   return (
-    <div style={{ padding: "2rem", textAlign: "center" }}>
-      <img
-        src={restaurant.image}
-        alt={restaurant.name}
-        style={{ width: "200px", height: "auto" }}
-      />
-      <h2>{restaurant.name}</h2>
-      <p>{restaurant.description}</p>
-      <button onClick={toggleFavourite}>
-        {isFavourite ? "Remove from Favourites" : "Add to Favourites"}
-      </button>
-      <button onClick={addToCart}>Add to Cart</button>
+    <div className="restaurant-container">
+      <div className="restaurant-header">
+        <img
+          src={restaurant.image}
+          alt={restaurant.name}
+          style={{ width: "200px", height: "auto" }}
+        />
+        <h1>{restaurant.name}</h1>
+        <p>{restaurant.description}</p>
+        {isLoggedIn && (
+          <button onClick={toggleFavourite}>
+            {isFavourite ? "Remove from Favourites" : "Add to Favourites"}
+          </button>
+        )}
+      </div>
+
+      <div className="menu-section">
+        <h2>Menu</h2>
+        <div className="menu-items">
+          {menuItems.map((item) => (
+            <div key={item.id} className="menu-item">
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+              <p>${item.price}</p>
+              <button onClick={() => handleAddToCart(item)}>Add to Cart</button>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };
 
-export default Restaurant;
+export default PublicRestaurant;
