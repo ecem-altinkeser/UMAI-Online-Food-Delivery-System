@@ -1,13 +1,8 @@
 package com.example.UMAI.model.entity;
 
 import java.util.List;
-<<<<<<< HEAD
-=======
-
 import com.example.UMAI.model.enums.Role;
->>>>>>> 9ecadcbf3dd5ea9f0fac7c1266863d3c0bef1a61
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.example.UMAI.model.enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
