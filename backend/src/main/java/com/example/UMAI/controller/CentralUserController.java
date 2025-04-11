@@ -22,10 +22,10 @@ import com.example.UMAI.service.interfaces.CourierService;
 
 
 @RestController
-@RequestMapping("/api/userregister")
+@RequestMapping("/api/central-user")
 @RequiredArgsConstructor
 @CrossOrigin(origins = {"http://localhost:5174", "http://localhost:5173"})
-public class UserRegisterController {
+public class CentralUserController {
     private final CustomerService customerService;
     private final RestaurantService restaurantService;
     private final CourierService courierService;
@@ -88,6 +88,7 @@ public class UserRegisterController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody UserLoginDTO userDTO) {
+        System.out.println("Here for login operation");
         if (userDTO.getEmail() == null || userDTO.getEmail().isEmpty()) {
             return ResponseEntity.badRequest().body("Email is required.");
         }
@@ -130,6 +131,7 @@ public class UserRegisterController {
         @RequestParam String password,
         @RequestParam String newPassword
     ) {
+        System.out.println("Here for change-password operation");
         if (email == null || email.isEmpty()) {
             return ResponseEntity.badRequest().body("Email is required.");
         }
