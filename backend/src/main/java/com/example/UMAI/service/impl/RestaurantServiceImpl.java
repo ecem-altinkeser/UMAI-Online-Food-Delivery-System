@@ -2,7 +2,7 @@ package com.example.UMAI.service.impl;
 
 import org.springframework.stereotype.Service;
 import java.util.List;
-
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import com.example.UMAI.service.interfaces.RestaurantService;
 import com.example.UMAI.repository.RestaurantRepository;
@@ -31,5 +31,10 @@ public class RestaurantServiceImpl implements RestaurantService {
     @Override
     public boolean emailExists(String email) {
         return restaurantRepository.checkEmail(email).isPresent();
+    }
+
+    @Override
+    public Optional<Restaurant> loginRestaurant(String email, String password) {
+        return restaurantRepository.checkRestaurant(email, password);
     }
 }

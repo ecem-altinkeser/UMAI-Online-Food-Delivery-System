@@ -1,5 +1,9 @@
 package com.example.UMAI.controller;
 
+import java.util.Optional;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -7,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.example.UMAI.model.dto.RegisterDTO;
+import com.example.UMAI.model.dto.UserLoginDTO;
 import com.example.UMAI.model.entity.Courier;
 import com.example.UMAI.model.entity.Customer;
 import com.example.UMAI.model.entity.Restaurant;
@@ -19,7 +24,7 @@ import com.example.UMAI.service.interfaces.CourierService;
 @RestController
 @RequestMapping("/api/userregister")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:5174")
+@CrossOrigin(origins = {"http://localhost:5174", "http://localhost:5173"})
 public class UserRegisterController {
     private final CustomerService customerService;
     private final RestaurantService restaurantService;
@@ -28,7 +33,10 @@ public class UserRegisterController {
     @PostMapping("/register")
     public ResponseEntity<?> createCustomer(@RequestBody RegisterDTO registerDTO) {
         System.out.println("Received registration request for customer: " + registerDTO.getRole() + " " + registerDTO.getLastname());
-        if (customerService.emailExists(registerDTO.getEmail()) || restaurantService.emailExists(registerDTO.getEmail())) {
+        if (
+            customerService.emailExists(registerDTO.getEmail()) || 
+            restaurantService.emailExists(registerDTO.getEmail()) ||
+            courierService.emailExists(registerDTO.getEmail())) {
             return ResponseEntity.badRequest().body("Email is already registered.");
         }
 
@@ -77,4 +85,103 @@ public class UserRegisterController {
                 return ResponseEntity.badRequest().body("Invalid role specified.");
         }
     }
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody UserLoginDTO userDTO) {
+        if (userDTO.getEmail() == null || userDTO.getEmail().isEmpty()) {
+            return ResponseEntity.badRequest().body("Email is required.");
+        }
+
+        if (userDTO.getPassword() == null || userDTO.getPassword().isEmpty()) {
+            return ResponseEntity.badRequest().body("Password is required.");
+        }
+
+        // Try logging in as Customer
+        if (customerService.emailExists(userDTO.getEmail())) {
+            Optional<Customer> customer = customerService.loginCustomer(userDTO.getEmail(), userDTO.getPassword());
+            return customer.isPresent()
+                ? ResponseEntity.ok(customer.get())
+                : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for customer.");
+        }
+
+        // Try logging in as Restaurant
+        if (restaurantService.emailExists(userDTO.getEmail())) {
+            Optional<Restaurant> restaurant = restaurantService.loginRestaurant(userDTO.getEmail(), userDTO.getPassword());
+            return restaurant.isPresent()
+                ? ResponseEntity.ok(restaurant.get())
+                : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for restaurant.");
+        }
+
+        // Try logging in as Courier
+        if (courierService.emailExists(userDTO.getEmail())) {
+            Optional<Courier> courier = courierService.loginCourier(userDTO.getEmail(), userDTO.getPassword());
+            return courier.isPresent()
+                ? ResponseEntity.ok(courier.get())
+                : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for courier.");
+        }
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No account found with this email.");
+    }
+
+
+    @PutMapping("/change-password")
+    public ResponseEntity<?> changePassword(
+        @RequestParam String email,
+        @RequestParam String password,
+        @RequestParam String newPassword
+    ) {
+        if (email == null || email.isEmpty()) {
+            return ResponseEntity.badRequest().body("Email is required.");
+        }
+
+        if (password == null || password.isEmpty()) {
+            return ResponseEntity.badRequest().body("Current password is required.");
+        }
+
+        if (newPassword == null || newPassword.isEmpty()) {
+            return ResponseEntity.badRequest().body("New password is required.");
+        }
+
+        // Try as Customer
+        if (customerService.emailExists(email)) {
+            Optional<Customer> customer = customerService.loginCustomer(email, password);
+            if (customer.isPresent()) {
+                Customer updatedCustomer = customer.get();
+                updatedCustomer.setPassword(newPassword);
+                customerService.saveCustomer(updatedCustomer);
+                return ResponseEntity.ok("Password changed successfully for customer.");
+            } else {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid customer credentials.");
+            }
+        }
+
+        // Try as Restaurant
+        if (restaurantService.emailExists(email)) {
+            Optional<Restaurant> restaurant = restaurantService.loginRestaurant(email, password);
+            if (restaurant.isPresent()) {
+                Restaurant updatedRestaurant = restaurant.get();
+                updatedRestaurant.setPassword(newPassword);
+                restaurantService.saveRestaurant(updatedRestaurant);
+                return ResponseEntity.ok("Password changed successfully for restaurant.");
+            } else {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid restaurant credentials.");
+            }
+        }
+
+        // Try as Courier
+        if (courierService.emailExists(email)) {
+            Optional<Courier> courier = courierService.loginCourier(email, password);
+            if (courier.isPresent()) {
+                Courier updatedCourier = courier.get();
+                updatedCourier.setPassword(newPassword);
+                courierService.saveCourier(updatedCourier);
+                return ResponseEntity.ok("Password changed successfully for courier.");
+            } else {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid courier credentials.");
+            }
+        }
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No account found with this email.");
+    }
+
 }

@@ -1,5 +1,7 @@
 package com.example.UMAI.service.impl;
 import java.util.List;
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 import com.example.UMAI.service.interfaces.CourierService;
@@ -31,4 +33,8 @@ public class CourierServiceImpl implements CourierService {
         return courierRepository.checkEmail(email).isPresent();
     }
     
+    @Override
+    public Optional<Courier> loginCourier(String email, String password) {
+        return courierRepository.checkCourier(email, password);
+    }
 }

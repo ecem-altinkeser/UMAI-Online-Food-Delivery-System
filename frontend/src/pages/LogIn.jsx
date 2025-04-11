@@ -15,7 +15,7 @@ const Login = ({ setIsLoggedIn }) => {
 
   const handleLogin = async (event) => {
 	event.preventDefault();
-	const response = await dispatch(fetchUser({ email, password, role: "CUSTOMER" }));
+	const response = await dispatch(fetchUser({ email, password }));
     if (response.type === "user/fetch/fulfilled") {
       setMessage("Success!");
       setMessageType("success");
