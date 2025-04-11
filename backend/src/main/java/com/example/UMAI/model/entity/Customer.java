@@ -1,5 +1,6 @@
 package com.example.UMAI.model.entity;
 
+import com.example.UMAI.model.enums.Role;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
 import jakarta.persistence.*;

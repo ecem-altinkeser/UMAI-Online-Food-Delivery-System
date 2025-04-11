@@ -1,5 +1,7 @@
 package com.example.UMAI.model.entity;
 
+import com.example.UMAI.model.enums.Role;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
