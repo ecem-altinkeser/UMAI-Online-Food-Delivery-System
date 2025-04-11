@@ -12,7 +12,7 @@ const registerUser = createAsyncThunk("user/register", async (user) => {
     //   const response = await axios.post("http://localhost:8080/api/couries/register", user); 
     // }
     
-    const response = await axios.post("http://localhost:8080/api/userregister/register", user);
+    const response = await axios.post("http://localhost:8080/api/central-user/register", user);
     
     return response.data;
 });

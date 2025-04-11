@@ -17,5 +17,4 @@ public class RegisterDTO {
     private String role;
     private String restaurantName;
     private String vehicleType;
-
 }

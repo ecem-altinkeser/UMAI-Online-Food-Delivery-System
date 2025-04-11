@@ -1,7 +1,7 @@
 package com.example.UMAI.service.interfaces;
 
 import java.util.List;
-
+import java.util.Optional;
 import com.example.UMAI.model.entity.Restaurant;
 
 public interface RestaurantService {
@@ -9,5 +9,5 @@ public interface RestaurantService {
     Restaurant findRestaurant(Long id);
     List<Restaurant> fetchAllRestaurants();
     boolean emailExists(String email);
-
+    Optional<Restaurant> loginRestaurant(String email, String password);
 }
