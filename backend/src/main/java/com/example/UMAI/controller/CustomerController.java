@@ -2,7 +2,6 @@ package com.example.UMAI.controller;
 
 import java.util.List;
 import java.util.Optional;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -13,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.example.UMAI.model.dto.UserLoginDTO;
 import com.example.UMAI.model.entity.Customer;
 import com.example.UMAI.model.entity.Order;
@@ -57,8 +55,8 @@ public class CustomerController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> loginCustomer(@RequestBody UserLoginDTO customerDto) {
-        Optional<Customer> customer = customerService.loginCustomer(customerDto.getEmail(), customerDto.getPassword());
+    public ResponseEntity<?> loginCustomer(@RequestBody UserLoginDTO userDTO) {
+        Optional<Customer> customer = customerService.loginCustomer(userDTO.getEmail(), userDTO.getPassword());
         if (customer.isPresent()) {
             return ResponseEntity.ok(customer);
         }
@@ -66,8 +64,12 @@ public class CustomerController {
     }    
 
     @PutMapping("/change-password")
-    public ResponseEntity<?> changeCustomerPassword(@RequestBody UserLoginDTO customer, @RequestParam String newPassword) {
-        Optional<Customer> oldCustomer = customerService.loginCustomer(customer.getEmail(), customer.getPassword());
+    public ResponseEntity<?> changeCustomerPassword(
+        @RequestParam String email, 
+        @RequestParam String password, 
+        @RequestParam String newPassword
+    ) {
+        Optional<Customer> oldCustomer = customerService.loginCustomer(email, password);
         if (oldCustomer.isPresent()) {
             Customer newCustomer = oldCustomer.get();
             newCustomer.setPassword(newPassword);

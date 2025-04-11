@@ -1,7 +1,6 @@
 package com.example.UMAI.model.dto;
 
-import javax.management.relation.Role;
-
+import com.example.UMAI.model.enums.Role;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

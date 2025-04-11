@@ -8,6 +8,7 @@ import java.util.List;
 
 import com.example.UMAI.model.enums.Role;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.example.UMAI.model.enums.Role;
 
 @Entity
 @Data
