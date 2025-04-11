@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 @RestController
 @RequestMapping("/api/customer")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "http://localhost:5174")
 public class CustomerController {
 
     private final CustomerService customerService;
@@ -43,15 +43,6 @@ public class CustomerController {
         } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
-    }
-
-    @PostMapping("/register")
-    public ResponseEntity<?> createCustomer(@RequestBody Customer customer) {
-        if (customerService.emailExists(customer.getEmail())) {
-            return ResponseEntity.badRequest().body("Email is already registered.");
-        }
-        Customer registeredCustomer = customerService.saveCustomer(customer);
-        return ResponseEntity.ok(registeredCustomer);
     }
 
     @PostMapping("/login")
