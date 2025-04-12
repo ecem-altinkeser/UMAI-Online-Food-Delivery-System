@@ -1,7 +1,8 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../css/CustomerProfile.css";
 
-const Profile = () => {
+const CustomerProfile = ({ setIsLoggedIn }) => {
   const [name, setName] = useState("John");
   const [surname, setSurname] = useState("Doe");
   const [email, setEmail] = useState("john@example.com");
@@ -12,6 +13,9 @@ const Profile = () => {
   const [addresses, setAddresses] = useState(["123 Main St"]);
   const [newAddress, setNewAddress] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -35,6 +39,13 @@ const Profile = () => {
     const updated = [...addresses];
     updated[index] = value;
     setAddresses(updated);
+  };
+
+  const handleConfirmDelete = () => {
+    // Clear login state here if needed
+    // Example: setLoggedIn(false); (if using context or state)
+    navigate("/", { replace: true });
+    setIsLoggedIn(false);
   };
 
   return (
@@ -73,59 +84,101 @@ const Profile = () => {
           placeholder="+90 555 555 5555"
         />
 
-        <label>New Password</label>
-        <div className="password-wrapper">
-          <input
-            type={showPassword ? "text" : "password"}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
-          />
-          <button
-            type="button"
-            className="show-password-btn"
-            onClick={() => setShowPassword((prev) => !prev)}
-          >
-            {showPassword ? "Hide" : "Show"}
-          </button>
-        </div>
+        <label>Address</label>
 
-        <label>Confirm Password</label>
-        <input
-          type={showPassword ? "text" : "password"}
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          placeholder="••••••••"
-        />
-
-        <label>Addresses</label>
-        {addresses.map((addr, index) => (
-          <input
-            key={index}
-            type="text"
-            value={addr}
-            onChange={(e) => handleAddressChange(index, e.target.value)}
-            placeholder={`Address ${index + 1}`}
-          />
-        ))}
-        <div className="add-address-section">
+        {newAddress !== null && (
           <input
             type="text"
             value={newAddress}
             onChange={(e) => setNewAddress(e.target.value)}
-            placeholder="Add new address"
+            placeholder="Enter your address"
+            className="new-address-input"
           />
-          <button type="button" onClick={handleAddAddress}>
-            ＋ Add Address
+        )}
+
+        <div className="add-address-section">
+          <button
+            type="button"
+            onClick={() => {
+              if (newAddress === null) {
+                setNewAddress(addresses[0] || "");
+              } else {
+                setNewAddress(null);
+              }
+            }}
+          >
+            {newAddress === null
+              ? addresses[0]
+                ? "✎ Edit Address"
+                : "＋ Add Address"
+              : "－ Cancel"}
           </button>
+
+          {/* Show Remove Address button only when there is a saved address */}
+          {addresses[0] &&
+            addresses[0].trim() !== "" &&
+            newAddress === null && (
+              <button
+                type="button"
+                onClick={() => {
+                  setAddresses([]); // Remove the saved address
+                }}
+                className="remove-address-btn"
+              >
+                Remove Address
+              </button>
+            )}
+
+          {newAddress !== null && (
+            <button
+              type="button"
+              onClick={() => {
+                if (newAddress.trim()) {
+                  setAddresses([newAddress.trim()]); // Save the new address
+                }
+                setNewAddress(null);
+              }}
+            >
+              Save Address
+            </button>
+          )}
         </div>
+
+        {addresses[0] && addresses[0].trim() !== "" && newAddress === null && (
+          <div className="saved-address">
+            <strong>Saved:</strong> {addresses[0]}
+          </div>
+        )}
 
         <button type="submit">Save Changes</button>
 
         {successMsg && <div className="success-msg">{successMsg}</div>}
       </form>
+
+      {/* Delete Account Confirmation Section */}
+      {confirmDelete ? (
+        <div className="confirm-delete">
+          <p>Are you sure you want to delete your account?</p>
+          <button className="yes-btn" onClick={handleConfirmDelete}>
+            Yes
+          </button>
+          <button
+            className="cancel-btn"
+            onClick={() => setConfirmDelete(false)}
+          >
+            Cancel
+          </button>
+        </div>
+      ) : (
+        <button
+          className="delete-account-btn"
+          onClick={() => setConfirmDelete(true)}
+        >
+          Delete Account
+        </button>
+      )}
     </div>
   );
 };
 
-export default Profile;
+export default CustomerProfile;
