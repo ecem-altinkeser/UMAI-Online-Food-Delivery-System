@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useOutletContext } from "react-router-dom";
 import RestaurantCard from "../components/RestaurantCard";
+import { useGetAllRestaurantsQuery } from "../store";
 import "../css/Home.css";
 
 const cuisines = [
@@ -11,6 +12,7 @@ const cuisines = [
   { name: "Mexican", image: "/src/assets/mexican-cuisine.png" },
 ];
 
+/*
 const restaurants = [
   {
     id: 1,
@@ -102,7 +104,7 @@ const restaurants = [
     price: 15,
     calorie: 850,
   },
-];
+];*/
 
 const Home = () => {
   // 🔐 Simulate login state
@@ -110,8 +112,10 @@ const Home = () => {
   const { isLoggedIn, favouriteRestaurants, setFavouriteRestaurants } =
     useOutletContext();
 
+  const { data: restaurants, error, isLoading } = useGetAllRestaurantsQuery();
+  console.log(restaurants);
   const [selectedCuisine, setSelectedCuisine] = useState(""); // Cuisine state
-  const [sortedRestaurants, setSortedRestaurants] = useState(restaurants);
+  const [sortedRestaurants, setSortedRestaurants] = useState([]);
   const [activeSort, setActiveSort] = useState(null); // Define activeSort
   const [sortState, setSortState] = useState({
     rating: 0,
@@ -119,6 +123,17 @@ const Home = () => {
     calorie: 0,
     alphabetical: 0,
   });
+
+  const getRandomCuisineIndex = () => {
+    return Math.floor(Math.random() * 5); // 0 to 4 inclusive
+  };
+  
+
+  useEffect(() => {
+    if (restaurants) {
+      setSortedRestaurants(restaurants);
+    }
+  }, [restaurants]);
 
   // Function to handle adding/removing from favourites
   const handleFavouriteToggle = (restaurant) => {
@@ -205,7 +220,7 @@ const Home = () => {
       setSortedRestaurants(filteredRestaurants);
     }
   };
-
+  console.log(sortedRestaurants);
   return (
     <div className="home-container">
       {/* Cuisine filter buttons */}
@@ -236,7 +251,7 @@ const Home = () => {
                 <RestaurantCard
                   key={rest.id}
                   id={rest.id}
-                  name={rest.name}
+                  name={rest.restaurantName}
                   image={rest.image}
                 />
               ))}
@@ -305,8 +320,8 @@ const Home = () => {
           <RestaurantCard
             key={rest.id}
             id={rest.id}
-            name={rest.name}
-            image={rest.image}
+            name={rest.restaurantName}
+            image={cuisines[getRandomCuisineIndex()].image}
           />
         ))}
       </div>

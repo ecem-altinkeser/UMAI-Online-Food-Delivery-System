@@ -1,14 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../css/RestaurantProfile.css";
-
-const initialMenu = [
-  { id: 1, name: "Food #1", price: 6, category: "Main", description: "Delicious beef burger" },
-  { id: 2, name: "Food #2", price: 6, category: "Main", description: "Cheese pizza" },
-  { id: 3, name: "Food #3", price: 6, category: "Dessert", description: "Chocolate cake" },
-];
+import { useGetMenuItemsByRestaurantIdQuery } from "../store"; // Assuming this hook is defined
 
 const RestaurantProfile = () => {
-  const [menu, setMenu] = useState(initialMenu);
+  const [menu, setMenu] = useState([]);
   const [editingId, setEditingId] = useState(null);
   const [editName, setEditName] = useState("");
   const [editPrice, setEditPrice] = useState("");
@@ -20,6 +15,20 @@ const RestaurantProfile = () => {
   const [newCategory, setNewCategory] = useState("");
   const [newDescription, setNewDescription] = useState("");
 
+  // Retrieve the user ID from localStorage
+  const userId = localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")).id : null;
+
+  // Only call the API if the userId is available
+  const { data: initialMenu, isLoading: menuLoading, isError } = userId
+    ? useGetMenuItemsByRestaurantIdQuery(userId)
+    : { data: [], isLoading: false, isError: false };
+
+  useEffect(() => {
+    // Fetch the menu items from the API when the component mounts and userId is available
+    if (initialMenu && !menuLoading && !isError) {
+      setMenu(initialMenu);
+    }
+  }, [initialMenu, menuLoading, isError]);
   const handleAdd = () => {
     setAdding(true);
     setNewName("");
