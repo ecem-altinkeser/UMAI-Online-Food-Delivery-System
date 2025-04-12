@@ -17,8 +17,11 @@ const SearchBar = ({ placeholder, onSearch, isLoggedIn, setIsLoggedIn }) => {
     navigate("/profile");
   };
 
+  const user = JSON.parse(localStorage.getItem("user"));
+  const userRole = user?.role;
+
   const handleCartClick = () => {
-    if (isLoggedIn) {
+    if (isLoggedIn && userRole === "CUSTOMER") {
       navigate("/cart");
     }
     //else {
@@ -27,6 +30,7 @@ const SearchBar = ({ placeholder, onSearch, isLoggedIn, setIsLoggedIn }) => {
   };
 
   const handleLogoutClick = () => {
+    localStorage.removeItem("user");
     setIsLoggedIn(false); // Log out the user
     navigate("/"); // Redirect to main page
   };

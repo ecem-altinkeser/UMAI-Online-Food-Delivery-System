@@ -16,9 +16,19 @@ const Layout = ({
     console.log("Search query:", query);
   };
 
+  const user = JSON.parse(localStorage.getItem("user"));
+  const userRole = user?.role;
+
+  const handleUMAIClick = () => {
+    if (!isLoggedIn || userRole === "CUSTOMER") {
+      navigate("/"); // Go to main page
+    }
+    // Do nothing if logged in as RESTAURANT, COURIER, or ADMIN
+  };
+
   return (
     <div>
-      <Link to="/" className="header-text">
+      <Link to="/" className="header-text" onClick={handleUMAIClick}>
         umai
       </Link>
       <SearchBar
