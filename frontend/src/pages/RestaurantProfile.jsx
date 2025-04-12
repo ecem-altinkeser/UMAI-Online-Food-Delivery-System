@@ -1,80 +1,86 @@
 import React, { useState } from "react";
-import "../css/Profile.css";
+import "../css/RestaurantProfile.css";
 
 const initialMenu = [
-  { id: 1, name: "Food #1", price: 6 },
-  { id: 2, name: "Food #2", price: 6 },
-  { id: 3, name: "Food #3", price: 6 },
-  { id: 4, name: "Food #4", price: 6 },
-  { id: 5, name: "Food #5", price: 6 },
-  { id: 6, name: "Food #6", price: 6 },
+  { id: 1, name: "Food #1", price: 6, category: "Main", description: "Delicious beef burger" },
+  { id: 2, name: "Food #2", price: 6, category: "Main", description: "Cheese pizza" },
+  { id: 3, name: "Food #3", price: 6, category: "Dessert", description: "Chocolate cake" },
 ];
 
-const Profile = () => {
+const RestaurantProfile = () => {
   const [menu, setMenu] = useState(initialMenu);
-  const [searchTerm, setSearchTerm] = useState("");
   const [editingId, setEditingId] = useState(null);
   const [editName, setEditName] = useState("");
   const [editPrice, setEditPrice] = useState("");
+  const [editCategory, setEditCategory] = useState("");
+  const [editDescription, setEditDescription] = useState("");
   const [adding, setAdding] = useState(false);
   const [newName, setNewName] = useState("");
   const [newPrice, setNewPrice] = useState("");
+  const [newCategory, setNewCategory] = useState("");
+  const [newDescription, setNewDescription] = useState("");
 
-  const handleDelete = (id) => {
-    setMenu(menu.filter((item) => item.id !== id));
+  const handleAdd = () => {
+    setAdding(true);
+    setNewName("");
+    setNewPrice("");
+    setNewCategory("");
+    setNewDescription("");
+  };
+
+  const handleAddConfirm = () => {
+    if (!newName || !newPrice || !newCategory || !newDescription) return;
+    setMenu([
+      ...menu,
+      {
+        id: Date.now(),
+        name: newName,
+        price: newPrice,
+        category: newCategory,
+        description: newDescription,
+      },
+    ]);
+    setAdding(false);
   };
 
   const handleEdit = (item) => {
     setEditingId(item.id);
     setEditName(item.name);
     setEditPrice(item.price);
+    setEditCategory(item.category);
+    setEditDescription(item.description);
   };
 
   const handleSave = (id) => {
     setMenu(
       menu.map((item) =>
-        item.id === id ? { ...item, name: editName, price: editPrice } : item
+        item.id === id
+          ? { ...item, name: editName, price: editPrice, category: editCategory, description: editDescription }
+          : item
       )
     );
     setEditingId(null);
     setEditName("");
     setEditPrice("");
+    setEditCategory("");
+    setEditDescription("");
   };
 
-  const handleAdd = () => {
-    setAdding(true);
-    setNewName("");
-    setNewPrice("");
+  const handleDelete = (id) => {
+    setMenu(menu.filter((item) => item.id !== id));
   };
-
-  const handleAddConfirm = () => {
-    if (!newName || !newPrice) return;
-    setMenu([...menu, { id: Date.now(), name: newName, price: newPrice }]);
-    setAdding(false);
-  };
-
-  const filteredMenu = menu.filter((item) =>
-    item.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
   return (
     <div className="restaurant-profile">
       <header className="restaurant-header">
-        <h1>User Profile</h1>
+        <h1>Restaurant Profile</h1>
         <div className="comments">💬 Show 1312 Comments</div>
       </header>
 
       <div className="content-wrapper">
         <div className="search-bar">
-          <input
-            type="text"
-            placeholder="Search menu..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-          <button className="add-btn" onClick={handleAdd}>
-            ＋
-          </button>
+          <input type="text" placeholder="Search menu..." />
+          <button className="add-btn" onClick={handleAdd}>＋</button>
         </div>
 
         {adding && (
@@ -94,6 +100,18 @@ const Profile = () => {
                   value={newPrice}
                   onChange={(e) => setNewPrice(e.target.value)}
                 />
+                <input
+                  type="text"
+                  placeholder="Category"
+                  value={newCategory}
+                  onChange={(e) => setNewCategory(e.target.value)}
+                />
+                <input
+                  type="text"
+                  placeholder="Description"
+                  value={newDescription}
+                  onChange={(e) => setNewDescription(e.target.value)}
+                />
               </div>
             </div>
             <div className="menu-actions">
@@ -103,7 +121,7 @@ const Profile = () => {
         )}
 
         <div className="menu-list">
-          {filteredMenu.map((item) => (
+          {menu.map((item) => (
             <div key={item.id} className="menu-item">
               <div className="menu-info">
                 <div className="avatar centered-icon">🍽️</div>
@@ -120,11 +138,23 @@ const Profile = () => {
                         value={editPrice}
                         onChange={(e) => setEditPrice(e.target.value)}
                       />
+                      <input
+                        type="text"
+                        value={editCategory}
+                        onChange={(e) => setEditCategory(e.target.value)}
+                      />
+                      <input
+                        type="text"
+                        value={editDescription}
+                        onChange={(e) => setEditDescription(e.target.value)}
+                      />
                     </>
                   ) : (
                     <>
                       <div className="food-name">{item.name}</div>
-                      <div className="food-price">Price: {item.price}</div>
+                      <div className="food-price">Price: ₺{item.price}</div>
+                      <div className="food-category">Category: {item.category}</div>
+                      <div className="food-description">{item.description}</div>
                     </>
                   )}
                 </div>
@@ -147,4 +177,4 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+export default RestaurantProfile;

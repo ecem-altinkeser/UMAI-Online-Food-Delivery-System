@@ -1,76 +1,43 @@
+// src/pages/Restaurant.jsx
 import React, { useState, useEffect } from "react";
-import { useParams, useOutletContext } from "react-router-dom";
+import { useParams, useOutletContext, useNavigate } from "react-router-dom";
 import "../css/Restaurant.css";
 
 const PublicRestaurant = () => {
-  const { id } = useParams(); // Get the restaurant ID from the URL
+  const { id } = useParams(); // Restaurant ID'sini URL'den al
   const [restaurant, setRestaurant] = useState(null);
   const [favourite, setFavourite] = useState(false);
-  const [cart, setCart] = useState([]);
 
-  const { isLoggedIn, favouriteRestaurants, setFavouriteRestaurants } =
-    useOutletContext();
+  // Artık local cart state yerine context üzerinden alıyoruz.
+  const {
+    isLoggedIn,
+    favouriteRestaurants,
+    setFavouriteRestaurants,
+    cart,
+    setCart,
+  } = useOutletContext();
+
+  // Opsiyonel: Ürün ekledikten sonra kullanıcıyı sepete yönlendirmek için navigate kullanımı.
+  const navigate = useNavigate();
 
   useEffect(() => {
-    // Mock API call to get the restaurant details (replace with actual API call)
-    const fetchRestaurantDetails = () => {
-      const restaurantData = [
-        {
-          id: 1,
-          name: "Burger King",
-          image: "/src/assets/burger-king.png",
-          description: "Famous for burgers.",
-        },
-        {
-          id: 2,
-          name: "McDonald's",
-          image: "/src/assets/mcdonalds.png",
-          description: "The home of the Big Mac.",
-        },
-        {
-          id: 3,
-          name: "Popeyes",
-          image: "/src/assets/popeyes.png",
-          description: "Fried chicken at its finest.",
-        },
-        {
-          id: 4,
-          name: "Domino's",
-          image: "/src/assets/dominos.png",
-          description: "Pizza delivery, your way.",
-        },
-      ];
-
-      const foundRestaurant = restaurantData.find(
-        (rest) => rest.id === parseInt(id)
-      );
-      setRestaurant(foundRestaurant);
-    };
-
-    fetchRestaurantDetails();
+    // Mock API çağrısı (gerçek API çağrısıyla değiştirebilirsin)
+    const restaurantData = [
+      { id: 1, name: "Burger King", image: "/src/assets/burger-king.png", description: "Famous for burgers." },
+      { id: 2, name: "McDonald's", image: "/src/assets/mcdonalds.png", description: "The home of the Big Mac." },
+      { id: 3, name: "Popeyes", image: "/src/assets/popeyes.png", description: "Fried chicken at its finest." },
+      { id: 4, name: "Domino's", image: "/src/assets/dominos.png", description: "Pizza delivery, your way." },
+    ];
+    const foundRestaurant = restaurantData.find((rest) => rest.id === parseInt(id));
+    setRestaurant(foundRestaurant);
   }, [id]);
 
   const menuItems = [
-    {
-      id: 1,
-      name: "Burger",
-      price: 5.99,
-      description: "Delicious beef burger",
-    },
-    {
-      id: 2,
-      name: "Pizza",
-      price: 8.99,
-      description: "Cheese and tomato pizza",
-    },
-    {
-      id: 3,
-      name: "Pasta",
-      price: 7.99,
-      description: "Pasta with tomato sauce",
-    },
+    { id: 1, name: "Burger", price: 5.99, description: "Delicious beef burger" },
+    { id: 2, name: "Pizza", price: 8.99, description: "Cheese and tomato pizza" },
+    { id: 3, name: "Pasta", price: 7.99, description: "Pasta with tomato sauce" },
     { id: 4, name: "Salad", price: 3.99, description: "Fresh vegetable salad" },
-    { id: 5, name: "Donut", price: 3.99, description: "Sweat and Fun" },
+    { id: 5, name: "Donut", price: 3.99, description: "Sweet and Fun" },
     { id: 6, name: "Chicken", price: 3.99, description: "Terbiyeli tavuk" },
   ];
 
@@ -83,7 +50,6 @@ const PublicRestaurant = () => {
       alert("You must be logged in to add favourites.");
       return;
     }
-
     if (isFavourite) {
       setFavouriteRestaurants((prev) =>
         prev.filter((rest) => rest.id !== parseInt(id))
@@ -98,18 +64,21 @@ const PublicRestaurant = () => {
       alert("You must be logged in to add to cart.");
       return;
     }
-
-    const existingItemIndex = cart.findIndex(
-      (cartItem) => cartItem.id === item.id
-    );
-
-    if (existingItemIndex !== -1) {
-      const updatedCart = [...cart];
-      updatedCart[existingItemIndex].quantity += 1;
-      setCart(updatedCart);
+    // Sepetinizde aynı ürün var mı kontrol et
+    const existingItem = cart.find((cartItem) => cartItem.id === item.id);
+    if (existingItem) {
+      setCart(
+        cart.map((cartItem) =>
+          cartItem.id === item.id
+            ? { ...cartItem, quantity: cartItem.quantity + 1 }
+            : cartItem
+        )
+      );
     } else {
-      setCart((prev) => [...prev, { ...item, quantity: 1 }]);
+      setCart([...cart, { ...item, quantity: 1 }]);
     }
+    // İsteğe bağlı: Ürünü ekledikten sonra otomatik sepete yönlendir.
+    // navigate("/cart");
   };
 
   if (!restaurant) {
@@ -119,11 +88,7 @@ const PublicRestaurant = () => {
   return (
     <div className="restaurant-container">
       <div className="restaurant-header">
-        <img
-          src={restaurant.image}
-          alt={restaurant.name}
-          style={{ width: "200px", height: "auto" }}
-        />
+        <img src={restaurant.image} alt={restaurant.name} style={{ width: "200px", height: "auto" }} />
         <h1>{restaurant.name}</h1>
         <p>{restaurant.description}</p>
         {isLoggedIn && (

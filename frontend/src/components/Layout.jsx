@@ -2,7 +2,7 @@
 import React from "react";
 import { Outlet, Link } from "react-router-dom";
 import SearchBar from "./SearchBar";
-import "../css/App.css"; // for .header-text styling
+import "../css/App.css";
 
 const Layout = ({
   isLoggedIn,
@@ -13,7 +13,6 @@ const Layout = ({
   setCart,
 }) => {
   const handleSearch = (query) => {
-    // You can implement search logic here if needed
     console.log("Search query:", query);
   };
 
