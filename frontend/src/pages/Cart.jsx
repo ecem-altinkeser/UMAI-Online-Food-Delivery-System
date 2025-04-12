@@ -1,11 +1,17 @@
-import React from "react";
+// src/pages/Cart.jsx
+import React, { useEffect } from "react";
 import { useOutletContext } from "react-router-dom";
-import "../css/Cart.css"; // Import the CSS file
+import "../css/Cart.css";
 
 const Cart = () => {
   const { cart, setCart } = useOutletContext();
 
-  // Function to increase the quantity of an item
+  // Debug için: Cart yüklendiğinde güncel veriyi logla.
+  useEffect(() => {
+    console.log("Current Cart:", cart);
+  }, [cart]);
+
+  // Ürün sayısını artırma fonksiyonu
   const increaseQuantity = (id) => {
     const updatedCart = cart.map((item) =>
       item.id === id ? { ...item, quantity: item.quantity + 1 } : item
@@ -13,7 +19,7 @@ const Cart = () => {
     setCart(updatedCart);
   };
 
-  // Function to decrease the quantity of an item
+  // Ürün sayısını azaltma fonksiyonu
   const decreaseQuantity = (id) => {
     const updatedCart = cart.map((item) =>
       item.id === id && item.quantity > 1
@@ -23,13 +29,13 @@ const Cart = () => {
     setCart(updatedCart);
   };
 
-  // Function to remove an item from the cart
+  // Sepetten ürünü kaldırma fonksiyonu
   const removeFromCart = (id) => {
     const updatedCart = cart.filter((item) => item.id !== id);
     setCart(updatedCart);
   };
 
-  // Calculate total price
+  // Toplam fiyat hesabı
   const totalPrice = cart.reduce(
     (acc, item) => acc + item.price * item.quantity,
     0
@@ -63,11 +69,9 @@ const Cart = () => {
           ))}
         </ul>
       )}
-
       <div className="total-price">
         <p>Total Price: ${totalPrice.toFixed(2)}</p>
       </div>
-
       <button
         className="pay-btn"
         onClick={() => (window.location.href = "/payment")}

@@ -53,15 +53,18 @@
 
 .menu-items {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Flexible columns */
-  gap: 20px; /* Add gap between items */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  /* Flexible columns */
+  gap: 20px;
+  /* Add gap between items */
   margin-bottom: 16px;
 }
 
 /* Grid layout for menu items */
 .menu-items {
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* 5 items in a row */
+  grid-template-columns: repeat(5, 1fr);
+  /* 5 items in a row */
   gap: 50px;
   justify-content: space-between;
   margin-bottom: 16px;
@@ -69,8 +72,10 @@
 
 .menu-item {
   display: flex;
-  flex-direction: column; /* Align children vertically */
-  justify-content: space-between; /* Spread out the content */
+  flex-direction: column;
+  /* Align children vertically */
+  justify-content: space-between;
+  /* Spread out the content */
   width: 100%;
   border-radius: 12px;
   overflow: hidden;

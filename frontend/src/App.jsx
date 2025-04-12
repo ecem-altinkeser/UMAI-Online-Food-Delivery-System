@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+// src/App.jsx
+import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -9,22 +10,29 @@ import Cart from "./pages/Cart";
 import Layout from "./components/Layout";
 import Payment from "./pages/Payment";
 import ChangePassword from "./pages/ChangePassword";
-
 import RestaurantProfile from "./pages/RestaurantProfile";
 import CourierProfile from "./pages/CourierProfile";
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [favouriteRestaurants, setFavouriteRestaurants] = useState([]);
-  const [cart, setCart] = useState([]); // Initialize cart state here
+
+  // Cart state'ini localStorage'dan yükle (başlangıçta varsa)
+  const [cart, setCart] = useState(() => {
+    const storedCart = localStorage.getItem("cart");
+    return storedCart ? JSON.parse(storedCart) : [];
+  });
+
+  // Her cart değişikliğinde localStorage'ı güncelle
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
 
   const user = JSON.parse(localStorage.getItem("user"));
-  console.log(user);
   const userRole = user?.role;
 
   const getDashboardRoute = () => {
     if (!isLoggedIn) return <Navigate to="/login" />;
-
     switch (userRole) {
       case "COURIER":
         return <Navigate to="/courier-profile" />;
@@ -47,8 +55,8 @@ const App = () => {
               setIsLoggedIn={setIsLoggedIn}
               favouriteRestaurants={favouriteRestaurants}
               setFavouriteRestaurants={setFavouriteRestaurants}
-              cart={cart} // Pass cart and setCart here
-              setCart={setCart} // Make setCart available to children
+              cart={cart}
+              setCart={setCart}
             />
           }
         >
@@ -77,10 +85,8 @@ const App = () => {
         <Route path="/login" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/change-password" element={<ChangePassword />} />
-
         <Route path="/courier-profile" element={<CourierProfile />} />
         <Route path="/restaurant-profile" element={<RestaurantProfile />} />
-
       </Routes>
     </Router>
   );
