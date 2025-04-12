@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
-import Login from "./pages/Login";
+import Login from "./pages/LogIn";
 import SignUp from "./pages/SignUp";
 import Profile from "./pages/Profile";
 import Restaurant from "./pages/Restaurant";
@@ -31,7 +31,10 @@ const App = () => {
           }
         >
           <Route path="/" element={<Home />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route
+            path="/profile"
+            element={<Profile setIsLoggedIn={setIsLoggedIn} />}
+          />
           <Route path="/restaurant/:id" element={<Restaurant />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/payment" element={<Payment />} />
