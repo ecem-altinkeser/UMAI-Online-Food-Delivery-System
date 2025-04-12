@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useOutletContext, useNavigate } from "react-router-dom";
 import "../css/Restaurant.css";
 
-const PublicRestaurant = () => {
+const Restaurant = () => {
   const { id } = useParams(); // Restaurant ID'sini URL'den al
   const [restaurant, setRestaurant] = useState(null);
   const [favourite, setFavourite] = useState(false);
@@ -23,19 +23,56 @@ const PublicRestaurant = () => {
   useEffect(() => {
     // Mock API çağrısı (gerçek API çağrısıyla değiştirebilirsin)
     const restaurantData = [
-      { id: 1, name: "Burger King", image: "/src/assets/burger-king.png", description: "Famous for burgers." },
-      { id: 2, name: "McDonald's", image: "/src/assets/mcdonalds.png", description: "The home of the Big Mac." },
-      { id: 3, name: "Popeyes", image: "/src/assets/popeyes.png", description: "Fried chicken at its finest." },
-      { id: 4, name: "Domino's", image: "/src/assets/dominos.png", description: "Pizza delivery, your way." },
+      {
+        id: 1,
+        name: "Burger King",
+        image: "/src/assets/burger-king.png",
+        description: "Famous for burgers.",
+      },
+      {
+        id: 2,
+        name: "McDonald's",
+        image: "/src/assets/mcdonalds.png",
+        description: "The home of the Big Mac.",
+      },
+      {
+        id: 3,
+        name: "Popeyes",
+        image: "/src/assets/popeyes.png",
+        description: "Fried chicken at its finest.",
+      },
+      {
+        id: 4,
+        name: "Domino's",
+        image: "/src/assets/dominos.png",
+        description: "Pizza delivery, your way.",
+      },
     ];
-    const foundRestaurant = restaurantData.find((rest) => rest.id === parseInt(id));
+    const foundRestaurant = restaurantData.find(
+      (rest) => rest.id === parseInt(id)
+    );
     setRestaurant(foundRestaurant);
   }, [id]);
 
   const menuItems = [
-    { id: 1, name: "Burger", price: 5.99, description: "Delicious beef burger" },
-    { id: 2, name: "Pizza", price: 8.99, description: "Cheese and tomato pizza" },
-    { id: 3, name: "Pasta", price: 7.99, description: "Pasta with tomato sauce" },
+    {
+      id: 1,
+      name: "Burger",
+      price: 5.99,
+      description: "Delicious beef burger",
+    },
+    {
+      id: 2,
+      name: "Pizza",
+      price: 8.99,
+      description: "Cheese and tomato pizza",
+    },
+    {
+      id: 3,
+      name: "Pasta",
+      price: 7.99,
+      description: "Pasta with tomato sauce",
+    },
     { id: 4, name: "Salad", price: 3.99, description: "Fresh vegetable salad" },
     { id: 5, name: "Donut", price: 3.99, description: "Sweet and Fun" },
     { id: 6, name: "Chicken", price: 3.99, description: "Terbiyeli tavuk" },
@@ -88,7 +125,11 @@ const PublicRestaurant = () => {
   return (
     <div className="restaurant-container">
       <div className="restaurant-header">
-        <img src={restaurant.image} alt={restaurant.name} style={{ width: "200px", height: "auto" }} />
+        <img
+          src={restaurant.image}
+          alt={restaurant.name}
+          style={{ width: "200px", height: "auto" }}
+        />
         <h1>{restaurant.name}</h1>
         <p>{restaurant.description}</p>
         {isLoggedIn && (
@@ -115,4 +156,4 @@ const PublicRestaurant = () => {
   );
 };
 
-export default PublicRestaurant;
+export default Restaurant;

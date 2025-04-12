@@ -19,10 +19,7 @@ import CourierProfile from "./pages/CourierProfile";
 import CustomerProfile from "./pages/CustomerProfile";
 
 const App = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(() => {
-    const user = localStorage.getItem("user");
-    return !!user;
-  });
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [favouriteRestaurants, setFavouriteRestaurants] = useState([]);
 
   // Cart state'ini localStorage'dan yükle (başlangıçta varsa)
@@ -68,7 +65,22 @@ const App = () => {
             />
           }
         >
-          <Route path="/" element={<Home />} />
+          <Route
+            path="/"
+            element={
+              !isLoggedIn ? (
+                <Home />
+              ) : userRole === "CUSTOMER" ? (
+                <Home />
+              ) : userRole === "COURIER" ? (
+                <Navigate to="/courier-profile" replace />
+              ) : userRole === "RESTAURANT" ? (
+                <RestaurantProfile />
+              ) : (
+                <Home />
+              )
+            }
+          />
           <Route path="/profile" element={getDashboardRoute()} />
           <Route path="/restaurant/:id" element={<Restaurant />} />
           <Route path="/cart" element={<Cart />} />
