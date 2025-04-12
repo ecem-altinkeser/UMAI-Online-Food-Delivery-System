@@ -52,7 +52,22 @@ const App = () => {
             />
           }
         >
-          <Route path="/" element={<Home />} />
+          <Route
+            path="/"
+            element={
+              !isLoggedIn ? (
+                <Home />
+              ) : userRole === "CUSTOMER" ? (
+                <Home />
+              ) : userRole === "COURIER" ? (
+                <Navigate to="/courier-profile" replace />
+              ) : userRole === "RESTAURANT" ? (
+                <Navigate to="/restaurant-profile" replace />
+              ) : (
+                <Home />
+              )
+            }
+          />
           <Route path="/profile" element={getDashboardRoute()} />
           <Route path="/restaurant/:id" element={<Restaurant />} />
           <Route path="/cart" element={<Cart />} />
