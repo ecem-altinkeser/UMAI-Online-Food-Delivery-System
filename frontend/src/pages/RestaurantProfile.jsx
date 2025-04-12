@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from "react";
+import axios from "axios";
 import "../css/RestaurantProfile.css";
-import { useGetMenuItemsByRestaurantIdQuery } from "../store"; // Assuming this hook is defined
+
+// Backend URL'lerinizi belirleyin, artık Menü işlemleri için
+const API_BASE_URL = "http://localhost:8080/api/menu-items";
+// Sabit restaurantId; dinamik hale getirmek isterseniz uygun şekilde düzenleyin.
+const RESTAURANT_ID = 1;
 
 const RestaurantProfile = () => {
   const [menu, setMenu] = useState([]);
@@ -9,49 +14,52 @@ const RestaurantProfile = () => {
   const [editPrice, setEditPrice] = useState("");
   const [editCategory, setEditCategory] = useState("");
   const [editDescription, setEditDescription] = useState("");
+
   const [adding, setAdding] = useState(false);
   const [newName, setNewName] = useState("");
   const [newPrice, setNewPrice] = useState("");
   const [newCategory, setNewCategory] = useState("");
   const [newDescription, setNewDescription] = useState("");
 
-  // Retrieve the user ID from localStorage
-  const userId = localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")).id : null;
-
-  // Only call the API if the userId is available
-  const { data: initialMenu, isLoading: menuLoading, isError } = userId
-    ? useGetMenuItemsByRestaurantIdQuery(userId)
-    : { data: [], isLoading: false, isError: false };
-
+  // Sayfa yüklendiğinde ilgili restoranın menü öğelerini veritabanından çekelim
   useEffect(() => {
-    // Fetch the menu items from the API when the component mounts and userId is available
-    if (initialMenu && !menuLoading && !isError) {
-      setMenu(initialMenu);
-    }
-  }, [initialMenu, menuLoading, isError]);
-  const handleAdd = () => {
-    setAdding(true);
-    setNewName("");
-    setNewPrice("");
-    setNewCategory("");
-    setNewDescription("");
-  };
+    axios
+      .get(`${API_BASE_URL}/list?restaurantId=${RESTAURANT_ID}`)
+      .then((response) => {
+        setMenu(response.data);
+      })
+      .catch((error) => {
+        console.error("Menü verileri alınırken hata oluştu:", error);
+      });
+  }, []);
 
+  // Yeni menü eklemek için POST isteği (endpoint: /add-menu-item)
   const handleAddConfirm = () => {
     if (!newName || !newPrice || !newCategory || !newDescription) return;
-    setMenu([
-      ...menu,
-      {
-        id: Date.now(),
+
+    axios
+      .post(`${API_BASE_URL}/add-menu-item`, {
         name: newName,
-        price: newPrice,
+        price: parseFloat(newPrice),
         category: newCategory,
         description: newDescription,
-      },
-    ]);
-    setAdding(false);
+        restaurantId: RESTAURANT_ID,
+      })
+      .then((response) => {
+        setMenu([...menu, response.data]);
+        setAdding(false);
+        // Gerekirse form alanlarını temizleyin
+        setNewName("");
+        setNewPrice("");
+        setNewCategory("");
+        setNewDescription("");
+      })
+      .catch((error) => {
+        console.error("Menü eklenemedi:", error);
+      });
   };
 
+  // Düzenleme moduna geçmek için ilgili menü öğesini state'e aktarır.
   const handleEdit = (item) => {
     setEditingId(item.id);
     setEditName(item.name);
@@ -60,23 +68,40 @@ const RestaurantProfile = () => {
     setEditDescription(item.description);
   };
 
+  // Düzenlenen menü öğesini backend'e PUT isteği ile gönderir.
   const handleSave = (id) => {
-    setMenu(
-      menu.map((item) =>
-        item.id === id
-          ? { ...item, name: editName, price: editPrice, category: editCategory, description: editDescription }
-          : item
-      )
-    );
-    setEditingId(null);
-    setEditName("");
-    setEditPrice("");
-    setEditCategory("");
-    setEditDescription("");
+    axios
+      .put(`${API_BASE_URL}/update`, {
+        id: id,
+        name: editName,
+        price: parseFloat(editPrice),
+        category: editCategory,
+        description: editDescription,
+      })
+      .then((response) => {
+        const updatedItem = response.data;
+        setMenu(menu.map((item) => (item.id === id ? updatedItem : item)));
+        setEditingId(null);
+        setEditName("");
+        setEditPrice("");
+        setEditCategory("");
+        setEditDescription("");
+      })
+      .catch((error) => {
+        console.error("Güncelleme yapılamadı:", error);
+      });
   };
 
+  // Menü öğesini backend'den silmek için DELETE isteği (endpoint: /delete/{id})
   const handleDelete = (id) => {
-    setMenu(menu.filter((item) => item.id !== id));
+    axios
+      .delete(`${API_BASE_URL}/delete/${id}`)
+      .then(() => {
+        setMenu(menu.filter((item) => item.id !== id));
+      })
+      .catch((error) => {
+        console.error("Silme hatası:", error);
+      });
   };
 
   return (
@@ -89,7 +114,9 @@ const RestaurantProfile = () => {
       <div className="content-wrapper">
         <div className="search-bar">
           <input type="text" placeholder="Search menu..." />
-          <button className="add-btn" onClick={handleAdd}>＋</button>
+          <button className="add-btn" onClick={() => setAdding(true)}>
+            ＋
+          </button>
         </div>
 
         {adding && (

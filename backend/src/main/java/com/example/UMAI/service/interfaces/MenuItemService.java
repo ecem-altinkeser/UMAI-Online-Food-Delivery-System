@@ -7,7 +7,14 @@ import com.example.UMAI.model.entity.MenuItem;
 
 public interface MenuItemService {
     MenuItem addMenuItem(MenuItemDTO menuItemDTO);
+
     Optional<MenuItem> findMenuItem(Long id);
+
     MenuItem saveMenuItem(MenuItem menuItem);
+
     List<MenuItem> findByRestaurant(Long id);
+
+    List<MenuItem> findMenuItemsByRestaurantId(Long restaurantId);
+
+    void deleteMenuItem(Long id);
 }

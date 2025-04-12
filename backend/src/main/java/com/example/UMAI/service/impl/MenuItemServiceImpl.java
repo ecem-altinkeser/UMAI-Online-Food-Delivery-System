@@ -17,14 +17,13 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class MenuItemServiceImpl implements MenuItemService{
+public class MenuItemServiceImpl implements MenuItemService {
 
     @Autowired
     private MenuItemRepository menuItemRepository;
 
     @Autowired
     private RestaurantRepository restaurantRepository;
-
 
     @Override
     public MenuItem addMenuItem(MenuItemDTO menuItemDTO) {
@@ -53,5 +52,17 @@ public class MenuItemServiceImpl implements MenuItemService{
     @Override
     public List<MenuItem> findByRestaurant(Long id) {
         return menuItemRepository.findByRestaurantId(id);
+    }
+
+    // Eklenen method: Belirtilen ID'ye sahip menü öğesini siler.
+    @Override
+    public void deleteMenuItem(Long id) {
+        menuItemRepository.deleteById(id);
+    }
+
+    // Eklenen method: Belirli bir restorana ait menü öğelerini getirir.
+    @Override
+    public List<MenuItem> findMenuItemsByRestaurantId(Long restaurantId) {
+        return menuItemRepository.findByRestaurantId(restaurantId);
     }
 }
