@@ -2,7 +2,7 @@ package com.example.UMAI.service.impl;
 
 import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.repository.OrderRepository;
-import com.example.UMAI.repository.OrderItemRepository;
+//import com.example.UMAI.repository.OrderItemRepository;
 import com.example.UMAI.service.interfaces.OrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,7 +15,7 @@ import java.util.Optional;
 public class OrderServiceImpl implements OrderService {
 
     private final OrderRepository orderRepository;
-    private final OrderItemRepository orderItemRepository;
+    //private final OrderItemRepository orderItemRepository;
 
     @Override
     public List<Order> getAllOrders() {

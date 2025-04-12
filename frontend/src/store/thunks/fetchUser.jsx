@@ -8,6 +8,7 @@ const fetchUser = createAsyncThunk("user/fetch", async ({ email, password }) => 
         }
     );
     localStorage.setItem("user", JSON.stringify(response.data));
+    console.log(localStorage.getItem("user"));
     return response.data;
 });
 

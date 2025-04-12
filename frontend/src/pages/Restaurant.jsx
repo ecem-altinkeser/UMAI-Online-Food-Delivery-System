@@ -1,14 +1,25 @@
-// src/pages/Restaurant.jsx
 import React, { useState, useEffect } from "react";
 import { useParams, useOutletContext, useNavigate } from "react-router-dom";
 import "../css/Restaurant.css";
+import { useGetRestaurantByIdQuery } from "../store";
+import { useGetMenuItemsByRestaurantIdQuery } from "../store";
 
-const Restaurant = () => {
+const cuisines = [
+  { name: "Hamburger", image: "/src/assets/hamburger-cuisine.png" },
+  { name: "Chicken", image: "/src/assets/chicken-cuisine.png" },
+  { name: "Pizza", image: "/src/assets/pizza-cuisine.png" },
+  { name: "Dessert", image: "/src/assets/dessert-cuisine.png" },
+  { name: "Mexican", image: "/src/assets/mexican-cuisine.png" },
+];
+
+const PublicRestaurant = () => {
   const { id } = useParams(); // Restaurant ID'sini URL'den al
+  const { data: Restaurant, isLoading: restaurantLoading } = useGetRestaurantByIdQuery(id);
+  const { data: menuItems, isLoading: menuLoading } = useGetMenuItemsByRestaurantIdQuery(id);
   const [restaurant, setRestaurant] = useState(null);
+  const [name, setName] = useState("");
   const [favourite, setFavourite] = useState(false);
 
-  // Artık local cart state yerine context üzerinden alıyoruz.
   const {
     isLoggedIn,
     favouriteRestaurants,
@@ -17,66 +28,18 @@ const Restaurant = () => {
     setCart,
   } = useOutletContext();
 
-  // Opsiyonel: Ürün ekledikten sonra kullanıcıyı sepete yönlendirmek için navigate kullanımı.
-  const navigate = useNavigate();
+  const getRandomCuisineIndex = () => {
+    return Math.floor(Math.random() * 5); // 0 to 4 inclusive
+  };
 
   useEffect(() => {
-    // Mock API çağrısı (gerçek API çağrısıyla değiştirebilirsin)
-    const restaurantData = [
-      {
-        id: 1,
-        name: "Burger King",
-        image: "/src/assets/burger-king.png",
-        description: "Famous for burgers.",
-      },
-      {
-        id: 2,
-        name: "McDonald's",
-        image: "/src/assets/mcdonalds.png",
-        description: "The home of the Big Mac.",
-      },
-      {
-        id: 3,
-        name: "Popeyes",
-        image: "/src/assets/popeyes.png",
-        description: "Fried chicken at its finest.",
-      },
-      {
-        id: 4,
-        name: "Domino's",
-        image: "/src/assets/dominos.png",
-        description: "Pizza delivery, your way.",
-      },
-    ];
-    const foundRestaurant = restaurantData.find(
-      (rest) => rest.id === parseInt(id)
-    );
-    setRestaurant(foundRestaurant);
-  }, [id]);
-
-  const menuItems = [
-    {
-      id: 1,
-      name: "Burger",
-      price: 5.99,
-      description: "Delicious beef burger",
-    },
-    {
-      id: 2,
-      name: "Pizza",
-      price: 8.99,
-      description: "Cheese and tomato pizza",
-    },
-    {
-      id: 3,
-      name: "Pasta",
-      price: 7.99,
-      description: "Pasta with tomato sauce",
-    },
-    { id: 4, name: "Salad", price: 3.99, description: "Fresh vegetable salad" },
-    { id: 5, name: "Donut", price: 3.99, description: "Sweet and Fun" },
-    { id: 6, name: "Chicken", price: 3.99, description: "Terbiyeli tavuk" },
-  ];
+    if (Restaurant) {
+      setRestaurant(Restaurant);
+      setName(Restaurant.restaurantName);
+      console.log("here");
+      console.log(Restaurant);
+    }
+  }, [Restaurant]);
 
   const isFavourite = favouriteRestaurants.some(
     (fav) => fav.id === parseInt(id)
@@ -118,7 +81,7 @@ const Restaurant = () => {
     // navigate("/cart");
   };
 
-  if (!restaurant) {
+  if (restaurantLoading || menuLoading) {
     return <div>Loading...</div>;
   }
 
@@ -126,12 +89,12 @@ const Restaurant = () => {
     <div className="restaurant-container">
       <div className="restaurant-header">
         <img
-          src={restaurant.image}
-          alt={restaurant.name}
+          src={cuisines[getRandomCuisineIndex()].image}
+          alt={Restaurant.restaurantName}
           style={{ width: "200px", height: "auto" }}
         />
-        <h1>{restaurant.name}</h1>
-        <p>{restaurant.description}</p>
+        <h1>{name}</h1>
+        <p>{Restaurant.description}</p>
         {isLoggedIn && (
           <button onClick={toggleFavourite}>
             {isFavourite ? "Remove from Favourites" : "Add to Favourites"}
@@ -142,18 +105,23 @@ const Restaurant = () => {
       <div className="menu-section">
         <h2>Menu</h2>
         <div className="menu-items">
-          {menuItems.map((item) => (
-            <div key={item.id} className="menu-item">
-              <h3>{item.name}</h3>
-              <p>{item.description}</p>
-              <p>${item.price}</p>
-              <button onClick={() => handleAddToCart(item)}>Add to Cart</button>
-            </div>
-          ))}
+          {/* Check if menuItems is available, if not display "No items available" */}
+          {menuItems && menuItems.length > 0 ? (
+            menuItems.map((item) => (
+              <div key={item.id} className="menu-item">
+                <h3>{item.name}</h3>
+                <p>{item.description}</p>
+                <p>${item.price}</p>
+                <button onClick={() => handleAddToCart(item)}>Add to Cart</button>
+              </div>
+            ))
+          ) : (
+            <p>No items available for this restaurant.</p>
+          )}
         </div>
       </div>
     </div>
   );
 };
 
-export default Restaurant;
+export default PublicRestaurant;

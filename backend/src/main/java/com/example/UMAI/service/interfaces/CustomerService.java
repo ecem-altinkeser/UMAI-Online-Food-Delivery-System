@@ -13,4 +13,5 @@ public interface CustomerService {
     boolean emailExists(String email);
     Optional<Customer> loginCustomer(String email, String password);
     List<Order> getCustomerOrders(Long customerId);
+    void deleteCustomer(Long id);
 }
