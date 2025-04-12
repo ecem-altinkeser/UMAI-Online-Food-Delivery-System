@@ -1,26 +1,3 @@
-/*// src/components/Layout.jsx
-import React from "react";
-import { Outlet } from "react-router-dom"; // <-- import this
-import SearchBar from "./SearchBar";
-import "../App.css"; // for .header-text styling
-import { Link } from "react-router-dom"; // 👈 Add at the top
-
-const Layout = ({ children }) => {
-  return (
-    <div>
-      <Link to="/" className="header-text">
-        umai
-      </Link>
-      <SearchBar />
-      <main>
-        <Outlet /> {}
-      </main>
-    </div>
-  );
-};
-
-export default Layout;
-*/
 // src/components/Layout.jsx
 import React from "react";
 import { Outlet, Link } from "react-router-dom";

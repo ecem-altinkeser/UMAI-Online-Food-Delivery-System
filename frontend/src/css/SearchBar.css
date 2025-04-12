@@ -33,7 +33,7 @@
 
 .buttons {
   position: absolute; /* Position the buttons at the top right corner */
-  top: 16px; /* Adjust vertical position */
+  top: 25px; /* Adjust vertical position */
   right: 10px; /* Adjust horizontal position */
   display: flex;
   gap: 1rem;

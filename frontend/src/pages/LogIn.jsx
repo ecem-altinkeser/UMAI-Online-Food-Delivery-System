@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useDispatch } from 'react-redux';
+import { useDispatch } from "react-redux";
 import "../css/LogIn.css";
 import { fetchUser } from "../store";
 
@@ -14,8 +14,8 @@ const Login = ({ setIsLoggedIn }) => {
   const navigate = useNavigate();
 
   const handleLogin = async (event) => {
-	event.preventDefault();
-	const response = await dispatch(fetchUser({ email, password }));
+    event.preventDefault();
+    const response = await dispatch(fetchUser({ email, password }));
     if (response.type === "user/fetch/fulfilled") {
       setMessage("Success!");
       setMessageType("success");
