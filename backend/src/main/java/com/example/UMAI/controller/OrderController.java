@@ -33,7 +33,7 @@ import com.example.UMAI.service.interfaces.RestaurantService;
 @RestController
 @RequestMapping("/api/order")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = { "http://localhost:5174", "http://localhost:5173" } )
 public class OrderController {
 
     private final OrderService orderService;
@@ -67,15 +67,10 @@ public class OrderController {
     public ResponseEntity<?> createOrder(@RequestBody OrderRequestDTO orderRequestDTO) {
         System.out.println("Request geldi: " + orderRequestDTO);
         Customer customer = customerService.findCustomer(orderRequestDTO.getCustomerId());
-        //GEREKLİLİĞİ VE SERVİCEDEN OPTİONAL DÖNMEYİŞİNİ SOR
-        /*if (customerOpt.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The customer cannot be found.");
-        }*/
+        
 
         Restaurant restaurant = restaurantService.findRestaurant(orderRequestDTO.getRestaurantId());
-        /*if (restaurantOpt.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The restaurant cannot be found.");
-        }*/
+        
 
         if (orderRequestDTO.getItems() == null || orderRequestDTO.getItems().isEmpty()) {
             return ResponseEntity.badRequest().body("Cart is empty");
