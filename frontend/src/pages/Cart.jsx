@@ -1,15 +1,29 @@
-// src/pages/Cart.jsx
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useOutletContext } from "react-router-dom";
 import "../css/Cart.css";
 
 const Cart = () => {
   const { cart, setCart } = useOutletContext();
+  const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
 
-  // Debug için: Cart yüklendiğinde güncel veriyi logla.
+  const user = JSON.parse(localStorage.getItem("user")); // Kullanıcıyı localStorage'dan al
+  const customerId = user?.id;
+  const cartRestaurantId = cart.length > 0 ? cart[0].restaurantId : null;
+  console.log("User:", user);
+  console.log("Customer ID:", customerId);
+  
   useEffect(() => {
+    // Eğer kullanıcı giriş yapmamışsa, login sayfasına yönlendir
+    if (!user) {
+      alert("Please log in to view your cart.");
+      navigate("/login"); // Login sayfasına yönlendir
+    }
+
+    // Debug için: Cart yüklendiğinde güncel veriyi logla.
     console.log("Current Cart:", cart);
-  }, [cart]);
+  }, [cart, user, navigate]); // user ve cart değiştiğinde effect yeniden çalışacak
 
   // Ürün sayısını artırma fonksiyonu
   const increaseQuantity = (id) => {
@@ -40,6 +54,66 @@ const Cart = () => {
     (acc, item) => acc + item.price * item.quantity,
     0
   );
+
+  // Checkout handler using fetch
+  const handleCheckout = async () => {
+    if (!user) {
+      alert("Please log in to proceed with the checkout.");
+      navigate("/login");
+      return;
+    }
+
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    try {
+      
+
+      if (!cart.every(item => item.restaurantId === cartRestaurantId)) {
+        alert("All items must be from the same restaurant");
+        return;
+      }
+
+      const orderData = {
+        customerId: customerId,
+        restaurantId: cartRestaurantId,
+        items: cart.map(item => ({
+          menuItemId: item.id,
+          quantity: item.quantity
+          
+        }))
+      };
+      console.log("customerId type:", typeof customerId);  // Veri tipi kontrolü
+      console.log("restaurantId type:", typeof restaurantId);
+
+      setIsLoading(true);
+
+      const response = await fetch('http://localhost:8080/api/order/create', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(orderData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Server responded with an error');
+      }
+
+      const data = await response.json();
+      console.log("Order created:", data);
+
+      setCart([]);
+      window.location.href = "/payment";
+    } catch (error) {
+      console.error("Error creating order:", error);
+      alert("Failed to create order. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <div className="cart-container">
@@ -74,9 +148,10 @@ const Cart = () => {
       </div>
       <button
         className="pay-btn"
-        onClick={() => (window.location.href = "/payment")}
+        onClick={handleCheckout}
+        disabled={isLoading}
       >
-        Check out
+        {isLoading ? "Processing..." : "Check out"}
       </button>
     </div>
   );

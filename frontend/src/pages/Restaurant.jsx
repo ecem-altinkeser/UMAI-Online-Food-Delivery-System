@@ -64,8 +64,15 @@ const PublicRestaurant = () => {
       alert("You must be logged in to add to cart.");
       return;
     }
-    // Sepetinizde aynı ürün var mı kontrol et
+  
+    const itemWithRestaurant = {
+      ...item,
+      quantity: 1,
+      restaurantId: restaurant.id, // restaurant objesinden alınan ID
+    };
+  
     const existingItem = cart.find((cartItem) => cartItem.id === item.id);
+  
     if (existingItem) {
       setCart(
         cart.map((cartItem) =>
@@ -75,11 +82,10 @@ const PublicRestaurant = () => {
         )
       );
     } else {
-      setCart([...cart, { ...item, quantity: 1 }]);
+      setCart([...cart, itemWithRestaurant]);
     }
-    // İsteğe bağlı: Ürünü ekledikten sonra otomatik sepete yönlendir.
-    // navigate("/cart");
   };
+  
 
   if (restaurantLoading || menuLoading) {
     return <div>Loading...</div>;
