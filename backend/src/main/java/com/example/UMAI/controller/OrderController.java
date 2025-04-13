@@ -33,7 +33,7 @@ import com.example.UMAI.service.interfaces.RestaurantService;
 @RestController
 @RequestMapping("/api/order")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:5174", "http://localhost:5173", "http://localhost:3000"})
 public class OrderController {
 
     private final OrderService orderService;
