@@ -106,7 +106,7 @@ const Cart = () => {
       console.log("Order created:", data);
 
       setCart([]);
-      window.location.href = "/payment";
+      navigate("/payment");
     } catch (error) {
       console.error("Error creating order:", error);
       alert("Failed to create order. Please try again.");
