@@ -5,7 +5,7 @@ import "../css/RestaurantProfile.css";
 // Backend URL'lerinizi belirleyin, artık Menü işlemleri için
 const API_BASE_URL = "http://localhost:8080/api/menu-items";
 // Sabit restaurantId; dinamik hale getirmek isterseniz uygun şekilde düzenleyin.
-const RESTAURANT_ID = 1;
+const RESTAURANT_ID = JSON.parse(localStorage.getItem("user"))?.id;
 
 const RestaurantProfile = () => {
   const [menu, setMenu] = useState([]);
