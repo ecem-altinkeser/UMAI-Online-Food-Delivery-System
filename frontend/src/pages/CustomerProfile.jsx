@@ -17,7 +17,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
 
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
@@ -31,7 +31,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
         address,
       };
 
-      const response = updateUser({
+      const response = await updateUser({
         id: userInfo.id,
         data: updatedUser,
       }).unwrap();
