@@ -1,56 +1,62 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../css/CustomerProfile.css";
+import { useDeleteUserMutation, useUpdateUserMutation } from "../store";
 
 const CustomerProfile = ({ setIsLoggedIn }) => {
-  const [name, setName] = useState("John");
-  const [surname, setSurname] = useState("Doe");
-  const [email, setEmail] = useState("john@example.com");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [phone, setPhone] = useState("+90 555 555 5555");
-  const [addresses, setAddresses] = useState(["123 Main St"]);
-  const [newAddress, setNewAddress] = useState("");
+  const userInfo = JSON.parse(localStorage.getItem("user"));
+  const [name, setName] = useState(userInfo.firstname);
+  const [surname, setSurname] = useState(userInfo.lastname);
+  const [email, setEmail] = useState(userInfo.email);
+  const [phone, setPhone] = useState(userInfo.phoneNumber);
+  const [address, setAddress] = useState(userInfo.address || "");
   const [successMsg, setSuccessMsg] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleteUser] = useDeleteUserMutation();
+  const [updateUser, { isLoading, error }] = useUpdateUserMutation();
 
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (password !== confirmPassword) {
-      setSuccessMsg("Passwords do not match ❌");
-      setTimeout(() => setSuccessMsg(""), 3000);
-      return;
+
+    try {
+      const updatedUser = {
+        id: userInfo.id,
+        firstname: name,
+        lastname: surname,
+        email,
+        password: userInfo.password,
+        phoneNumber: phone,
+        address,
+      };
+
+      const response = updateUser({
+        id: userInfo.id,
+        data: updatedUser,
+      }).unwrap();
+      console.log(response);
+
+      localStorage.setItem("user", JSON.stringify(response));
+      setSuccessMsg("Profile updated successfully ✅");
+    } catch (err) {
+      setSuccessMsg("Error updating profile ❌");
     }
-    setSuccessMsg("Profile updated successfully ✅");
+
     setTimeout(() => setSuccessMsg(""), 3000);
   };
 
-  const handleAddAddress = () => {
-    if (newAddress.trim() !== "") {
-      setAddresses([...addresses, newAddress]);
-      setNewAddress("");
-    }
-  };
-
-  const handleAddressChange = (index, value) => {
-    const updated = [...addresses];
-    updated[index] = value;
-    setAddresses(updated);
-  };
-
   const handleConfirmDelete = () => {
-    // Clear login state here if needed
-    // Example: setLoggedIn(false); (if using context or state)
+    deleteUser(userInfo.id);
+    localStorage.removeItem("user");
     navigate("/", { replace: true });
-    setIsLoggedIn(false);
+    // setIsLoggedIn(false); // Uncomment if using state management
   };
 
   return (
     <div className="user-profile-container">
       <h1 className="profile-title">My Profile</h1>
+
       <form className="profile-form" onSubmit={handleSubmit}>
         <label>First Name</label>
         <input
@@ -85,77 +91,21 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
         />
 
         <label>Address</label>
+        <input
+          type="text"
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+          placeholder="Enter your address"
+        />
 
-        {newAddress !== null && (
-          <input
-            type="text"
-            value={newAddress}
-            onChange={(e) => setNewAddress(e.target.value)}
-            placeholder="Enter your address"
-            className="new-address-input"
-          />
-        )}
-
-        <div className="add-address-section">
-          <button
-            type="button"
-            onClick={() => {
-              if (newAddress === null) {
-                setNewAddress(addresses[0] || "");
-              } else {
-                setNewAddress(null);
-              }
-            }}
-          >
-            {newAddress === null
-              ? addresses[0]
-                ? "✎ Edit Address"
-                : "＋ Add Address"
-              : "－ Cancel"}
-          </button>
-
-          {/* Show Remove Address button only when there is a saved address */}
-          {addresses[0] &&
-            addresses[0].trim() !== "" &&
-            newAddress === null && (
-              <button
-                type="button"
-                onClick={() => {
-                  setAddresses([]); // Remove the saved address
-                }}
-                className="remove-address-btn"
-              >
-                Remove Address
-              </button>
-            )}
-
-          {newAddress !== null && (
-            <button
-              type="button"
-              onClick={() => {
-                if (newAddress.trim()) {
-                  setAddresses([newAddress.trim()]); // Save the new address
-                }
-                setNewAddress(null);
-              }}
-            >
-              Save Address
-            </button>
-          )}
-        </div>
-
-        {addresses[0] && addresses[0].trim() !== "" && newAddress === null && (
-          <div className="saved-address">
-            <strong>Saved:</strong> {addresses[0]}
-          </div>
-        )}
-
-        <button type="submit">Save Changes</button>
+        <button type="submit" disabled={isLoading}>
+          {isLoading ? "Saving..." : "Save Changes"}
+        </button>
 
         {successMsg && <div className="success-msg">{successMsg}</div>}
       </form>
 
-      {/* Delete Account Confirmation Section */}
+      {/* Delete Account Section */}
       {confirmDelete ? (
         <div className="confirm-delete">
           <p>Are you sure you want to delete your account?</p>

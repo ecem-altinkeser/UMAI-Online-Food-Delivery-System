@@ -127,7 +127,6 @@ const Home = () => {
   const getRandomCuisineIndex = () => {
     return Math.floor(Math.random() * 5); // 0 to 4 inclusive
   };
-  
 
   useEffect(() => {
     if (restaurants) {
@@ -165,11 +164,15 @@ const Home = () => {
 
     setSortState(newSortState);
 
-    const sortedData = [...restaurants];
+    const sortedData = [...sortedRestaurants]; // 🔧 FIXED HERE
 
     if (newSortState[criteria] === 0) {
       setActiveSort(null);
-      setSortedRestaurants(restaurants);
+      setSortedRestaurants(
+        selectedCuisine
+          ? restaurants.filter((r) => r.cuisine === selectedCuisine)
+          : restaurants
+      );
     } else {
       setActiveSort(criteria);
 
@@ -196,8 +199,8 @@ const Home = () => {
         case "alphabetical":
           sortedData.sort((a, b) =>
             newSortState[criteria] === 1
-              ? a.name.localeCompare(b.name)
-              : b.name.localeCompare(a.name)
+              ? a.restaurant_name.localeCompare(b.restaurant_name)
+              : b.restaurant_name.localeCompare(a.restaurant_name)
           );
           break;
         default:
