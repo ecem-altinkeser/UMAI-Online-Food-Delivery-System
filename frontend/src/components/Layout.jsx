@@ -21,11 +21,20 @@ const Layout = ({
       setFilteredRestaurants([]); // Clear filter if empty
       return;
     }
-
-    const filtered = restaurants.filter((restaurant) =>
-      restaurant.restaurantName.toLowerCase().includes(query.toLowerCase())
-    );
-
+  
+    const lowerQuery = query.toLowerCase();
+  
+    const filtered = restaurants.filter((restaurant) => {
+      const nameMatch = restaurant.restaurantName.toLowerCase().includes(lowerQuery);
+  
+      // If cuisine is an array like: ['Japanese', 'Sushi']
+      const cuisineMatch = restaurant.cuisines?.some((cuisine) =>
+        cuisine.name.toLowerCase().includes(lowerQuery)
+      );
+  
+      return nameMatch || cuisineMatch;
+    });
+  
     setFilteredRestaurants(filtered);
     console.log(filtered);
   };

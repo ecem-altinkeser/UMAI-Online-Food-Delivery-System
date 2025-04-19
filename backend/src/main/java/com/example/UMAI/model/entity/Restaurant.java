@@ -40,6 +40,9 @@ public class Restaurant {
     @Column(name = "password", nullable = false)
     private String password;
 
+    @Column(name = "rating", nullable = false)
+    private double rating;
+
     @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<MenuItem> menuItems;
@@ -54,6 +57,15 @@ public class Restaurant {
 
     @Enumerated(EnumType.STRING)
     private Role role = Role.RESTAURANT;
+    
+    @ManyToMany
+    @JoinTable(
+        name = "restaurant_cuisine",
+        joinColumns = @JoinColumn(name = "restaurant_id"),
+        inverseJoinColumns = @JoinColumn(name = "cuisine_id")
+    )
+    private List<Cuisine> cuisines;
+
 
     public String getFullName() { return firstname + " " + lastname; }
 }

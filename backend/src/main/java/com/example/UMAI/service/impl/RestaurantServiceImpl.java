@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import com.example.UMAI.service.interfaces.RestaurantService;
 import com.example.UMAI.repository.RestaurantRepository;
 import com.example.UMAI.model.entity.Restaurant;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 @RequiredArgsConstructor
@@ -15,7 +16,10 @@ public class RestaurantServiceImpl implements RestaurantService {
 
     @Override
     public Restaurant saveRestaurant(Restaurant restaurant) {
-        return restaurantRepository.save(restaurant);
+        Restaurant newRestaurant = restaurantRepository.save(restaurant);
+        double rating = ThreadLocalRandom.current().nextInt(30, 51) / 10.0;
+        newRestaurant.setRating(rating);
+        return restaurantRepository.save(newRestaurant);
     }
 
     @Override
