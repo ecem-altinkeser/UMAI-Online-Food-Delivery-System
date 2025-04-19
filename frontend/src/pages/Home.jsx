@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useOutletContext } from "react-router-dom";
 import RestaurantCard from "../components/RestaurantCard";
-import { useGetAllRestaurantsQuery } from "../store";
 import "../css/Home.css";
 
 const cuisines = [
@@ -12,108 +11,13 @@ const cuisines = [
   { name: "Mexican", image: "/src/assets/mexican-cuisine.png" },
 ];
 
-/*
-const restaurants = [
-  {
-    id: 1,
-    name: "Burger King",
-    image: "/src/assets/burger-king.png",
-    cuisine: "Hamburger",
-    rating: 4.2,
-    price: 10,
-    calorie: 800,
-  },
-  {
-    id: 2,
-    name: "McDonald's",
-    image: "/src/assets/mcdonalds.png",
-    cuisine: "Hamburger",
-    rating: 4.9,
-    price: 9,
-    calorie: 750,
-  },
-  {
-    id: 3,
-    name: "Popeyes",
-    image: "/src/assets/popeyes.png",
-    cuisine: "Chicken",
-    rating: 4.5,
-    price: 12,
-    calorie: 900,
-  },
-  {
-    id: 4,
-    name: "Domino's",
-    image: "/src/assets/dominos.png",
-    cuisine: "Pizza",
-    rating: 3.6,
-    price: 3,
-    calorie: 700,
-  },
-  {
-    id: 5,
-    name: "Best State",
-    image: "/src/assets/best-state.png",
-    cuisine: "Chicken",
-    rating: 3.5,
-    price: 4,
-    calorie: 600,
-  },
-  {
-    id: 6,
-    name: "Desen Food",
-    image: "/src/assets/desen-food.png",
-    cuisine: "Dessert",
-    rating: 4.0,
-    price: 5,
-    calorie: 500,
-  },
-  {
-    id: 7,
-    name: "Fresh Food",
-    image: "/src/assets/fresh-food.png",
-    cuisine: "Pizza",
-    rating: 4.5,
-    price: 7,
-    calorie: 400,
-  },
-  {
-    id: 8,
-    name: "Taco Bell",
-    image: "/src/assets/taco-bell.png",
-    cuisine: "Mexican",
-    rating: 4.4,
-    price: 8,
-    calorie: 550,
-  },
-  {
-    id: 9,
-    name: "Chili Food",
-    image: "/src/assets/chili-food.png",
-    cuisine: "Chicken",
-    rating: 1.5,
-    price: 13,
-    calorie: 650,
-  },
-  {
-    id: 10,
-    name: "Tasty Bites",
-    image: "/src/assets/tasty-bites.png",
-    cuisine: "Dessert",
-    rating: 3.7,
-    price: 15,
-    calorie: 850,
-  },
-];*/
-
 const Home = () => {
   // 🔐 Simulate login state
   //const isLoggedIn = false; // Change to false to simulate logout
-  const { isLoggedIn, favouriteRestaurants, setFavouriteRestaurants } =
+  const { isLoggedIn, favouriteRestaurants, setFavouriteRestaurants, restaurants, filteredRestaurants } =
     useOutletContext();
 
-  const { data: restaurants, error, isLoading } = useGetAllRestaurantsQuery();
-  console.log(restaurants);
+  //const { data: restaurants, error, isLoading } = useGetAllRestaurantsQuery();
   const [selectedCuisine, setSelectedCuisine] = useState(""); // Cuisine state
   const [sortedRestaurants, setSortedRestaurants] = useState([]);
   const [activeSort, setActiveSort] = useState(null); // Define activeSort
@@ -130,9 +34,14 @@ const Home = () => {
 
   useEffect(() => {
     if (restaurants) {
-      setSortedRestaurants(restaurants);
+      if (filteredRestaurants.length != 0) {
+        setSortedRestaurants(filteredRestaurants);
+      }
+      else {
+        setSortedRestaurants(restaurants);
+      }
     }
-  }, [restaurants]);
+  }, [restaurants, filteredRestaurants]);
 
   // Function to handle adding/removing from favourites
   const handleFavouriteToggle = (restaurant) => {
@@ -199,8 +108,8 @@ const Home = () => {
         case "alphabetical":
           sortedData.sort((a, b) =>
             newSortState[criteria] === 1
-              ? a.restaurant_name.localeCompare(b.restaurant_name)
-              : b.restaurant_name.localeCompare(a.restaurant_name)
+              ? a.restaurantName.localeCompare(b.restaurantName)
+              : b.restaurantName.localeCompare(a.restaurantName)
           );
           break;
         default:
@@ -223,7 +132,6 @@ const Home = () => {
       setSortedRestaurants(filteredRestaurants);
     }
   };
-  console.log(sortedRestaurants);
   return (
     <div className="home-container">
       {/* Cuisine filter buttons */}

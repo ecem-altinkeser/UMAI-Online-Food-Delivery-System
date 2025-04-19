@@ -1,8 +1,9 @@
 // src/components/Layout.jsx
-import React from "react";
+import React, { useState } from "react";
 import { Outlet, Link } from "react-router-dom";
 import SearchBar from "./SearchBar";
 import "../css/App.css";
+import { useGetAllRestaurantsQuery } from "../store";
 
 const Layout = ({
   isLoggedIn,
@@ -12,9 +13,23 @@ const Layout = ({
   cart,
   setCart,
 }) => {
+  const { data: restaurants, error, isLoading } = useGetAllRestaurantsQuery();
+  const [filteredRestaurants, setFilteredRestaurants] = useState([]);
+
   const handleSearch = (query) => {
-    console.log("Search query:", query);
+    if (!query || !restaurants) {
+      setFilteredRestaurants([]); // Clear filter if empty
+      return;
+    }
+
+    const filtered = restaurants.filter((restaurant) =>
+      restaurant.restaurantName.toLowerCase().includes(query.toLowerCase())
+    );
+
+    setFilteredRestaurants(filtered);
+    console.log(filtered);
   };
+  
 
   return (
     <div>
@@ -22,10 +37,9 @@ const Layout = ({
         umai
       </Link>
       <SearchBar
-        placeholder="Search..."
-        onSearch={handleSearch}
         isLoggedIn={isLoggedIn}
         setIsLoggedIn={setIsLoggedIn}
+        handleSearch={handleSearch}
         favouriteRestaurants={favouriteRestaurants}
         setFavouriteRestaurants={setFavouriteRestaurants}
       />
@@ -38,6 +52,8 @@ const Layout = ({
             setFavouriteRestaurants,
             cart,
             setCart,
+            restaurants,
+            filteredRestaurants
           }}
         />
       </main>
