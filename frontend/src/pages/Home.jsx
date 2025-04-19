@@ -93,7 +93,7 @@ const Home = () => {
               : b.rating - a.rating
           );
           break;
-        case "price":
+        /*case "price":
           sortedData.sort((a, b) =>
             newSortState[criteria] === 1 ? a.price - b.price : b.price - a.price
           );
@@ -104,7 +104,7 @@ const Home = () => {
               ? a.calorie - b.calorie
               : b.calorie - a.calorie
           );
-          break;
+          break;*/
         case "alphabetical":
           sortedData.sort((a, b) =>
             newSortState[criteria] === 1
@@ -126,10 +126,12 @@ const Home = () => {
       setSortedRestaurants(restaurants); // Show all restaurants
     } else {
       setSelectedCuisine(cuisine); // Apply filter
-      const filteredRestaurants = restaurants.filter(
-        (restaurant) => restaurant.cuisine === cuisine
+      console.log(restaurants);
+      const cuisineRestaurants = restaurants.filter((restaurant) =>
+        restaurant.cuisines.some((c) => c.name === cuisine)
       );
-      setSortedRestaurants(filteredRestaurants);
+      console.log(cuisineRestaurants);
+      setSortedRestaurants(cuisineRestaurants);
     }
   };
   return (
