@@ -5,15 +5,20 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.example.UMAI.model.entity.Courier;
 import com.example.UMAI.model.entity.Customer;
+import com.example.UMAI.model.entity.Discount;
 import com.example.UMAI.model.entity.Restaurant;
 import com.example.UMAI.service.interfaces.CourierService;
 import com.example.UMAI.service.interfaces.CustomerService;
+import com.example.UMAI.service.interfaces.DiscountService;
 import com.example.UMAI.service.interfaces.RestaurantService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,6 +33,7 @@ public class AdminController {
     private final RestaurantService restaurantService;
     private final CourierService courierService;
     private final CustomerService customerService;
+    private final DiscountService discountService;
 
     @GetMapping("/customers/all")
     public ResponseEntity<?> getCustomers() {
@@ -139,5 +145,30 @@ public class AdminController {
         courier.setIsBanned(false);
         courierService.saveCourier(courier);
         return ResponseEntity.ok("Courier is unbanned!");
+    }
+
+    @GetMapping("/get-discounts")
+    public ResponseEntity<?> getDiscounts() {
+        return new ResponseEntity<>(discountService.fetchAllDiscounts(), HttpStatus.OK);
+    }
+    
+    @PostMapping("/create-discount")
+    public ResponseEntity<?> createDiscount(@RequestBody Discount discount) {
+        return ResponseEntity.ok(discountService.saveDiscount(discount));
+    }
+
+    @PutMapping("/discounts/{id}/activate")
+    public ResponseEntity<?> activateDiscount(@PathVariable Long id) {
+        return ResponseEntity.ok(discountService.activateDiscount(id));
+    }
+
+    @PutMapping("/discounts/{id}/deactivate")
+    public ResponseEntity<?> deactivateDiscount(@PathVariable Long id) {
+        return ResponseEntity.ok(discountService.deactivateDiscount(id));
+    }
+
+    @DeleteMapping("/discounts/{id}")
+    public void deleteDiscount(@PathVariable Long id) {
+        discountService.deleteDiscount(id);
     }
 }

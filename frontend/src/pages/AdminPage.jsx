@@ -8,11 +8,13 @@ const AdminPage = () => {
 	const [allRestaurants, setAllRestaurants] = useState([]);
 	const [allCouriers, setAllCouriers] = useState([]);
 	const [allCustomers, setAllCustomers] = useState([]);
-
+	const [discounts, setDiscounts] = useState([]);
+	const [newDiscount, setNewDiscount] = useState("");
 
 	useEffect(() => {
 		fetchPendingData();
 		fetchAllUsers();
+		fetchDiscounts();
 	}, []);
 
 	const handleBanToggle = async (type, id, action) => {
@@ -121,7 +123,45 @@ const AdminPage = () => {
 			</div>
 		</div>
 	);
-  
+	
+	const fetchDiscounts = async () => {
+		try {
+		  const res = await axios.get("http://localhost:8080/api/admin/get-discounts");
+		  setDiscounts(res.data);
+		} catch (error) {
+		  console.error("Error fetching discounts:", error);
+		}
+	  };
+	
+	  const handleCreatePromotion = async () => {
+		try {
+		  await axios.post("http://localhost:8080/api/admin/create-discount", {
+			discountPercentage: newDiscount,
+		  });
+		  setNewDiscount("");
+		  fetchDiscounts();
+		} catch (error) {
+		  console.error("Error creating promotion:", error);
+		}
+	  };
+	
+	  const handlePromoAction = async (id, action) => {
+		try {
+		  await axios.put(`http://localhost:8080/api/admin/discounts/${id}/${action}`);
+		  fetchDiscounts();
+		} catch (error) {
+		  console.error(`Error trying to ${action} promotion`, error);
+		}
+	  };
+	
+	  const handleDeletePromotion = async (id) => {
+		try {
+		  await axios.delete(`http://localhost:8080/api/admin/discounts/${id}`);
+		  fetchDiscounts();
+		} catch (error) {
+		  console.error("Error deleting promotion:", error);
+		}
+	  };
 
 	return (
 		<div className="admin-page">
@@ -168,6 +208,53 @@ const AdminPage = () => {
 					<p>No customers found.</p>
 				) : (
 					allCustomers.map((cu) => renderUserListCard(cu, "customer"))
+				)}
+			</div>
+
+			{/* discounts Section */}
+			<div className="admin-section">
+				<h3>Discounts</h3>
+
+				<div className="promotion-create">
+				<input
+					type="number"
+					min="1"
+					max="100"
+					value={newDiscount}
+					onChange={(e) => setNewDiscount(e.target.value)}
+					placeholder="Discount %"
+				/>
+				<button onClick={handleCreatePromotion}>Create Promotion</button>
+				</div>
+
+				{discounts.length === 0 ? (
+				<p>No discounts available.</p>
+				) : (
+				discounts.map((promo) => (
+					<div key={promo.id} className="admin-card">
+					<p><strong>Discount:</strong> {promo.discountPercentage}%</p>
+					<p><strong>Status:</strong> {promo.active ? "Active" : "Inactive"}</p>
+					<div className="admin-card-buttons">
+						<button
+						onClick={() => handlePromoAction(promo.id, "activate")}
+						disabled={promo.active}
+						className="approve-btn"
+						>
+						Activate
+						</button>
+						<button
+						onClick={() => handlePromoAction(promo.id, "deactivate")}
+						disabled={!promo.active}
+						className="reject-btn"
+						>
+						Deactivate
+						</button>
+						<button onClick={() => handleDeletePromotion(promo.id)} className="reject-btn">
+						Delete
+						</button>
+					</div>
+					</div>
+				))
 				)}
 			</div>
 		</div>

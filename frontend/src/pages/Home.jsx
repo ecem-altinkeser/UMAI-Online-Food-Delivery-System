@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import axios from "axios";
 import { useOutletContext } from "react-router-dom";
 import RestaurantCard from "../components/RestaurantCard";
 import "../css/Home.css";
@@ -27,6 +28,28 @@ const Home = () => {
     calorie: 0,
     alphabetical: 0,
   });
+  const [discount, setDiscount] = useState(null);
+
+  useEffect(() => {
+    fetchActiveDiscount();
+  }, []);
+
+  const fetchActiveDiscount = async () => {
+    try {
+      const res = await axios.get("http://localhost:8080/api/discount/active-discount");
+      if (res.data) {
+        setDiscount(res.data);
+      }
+    } catch (error) {
+      console.error("Failed to fetch active discount:", error);
+    }
+  };
+
+  useEffect(() => {
+    if (discount) {
+      alert(`🎉 There is a ${discount.discountPercentage}% discount on all menus!`);
+    }
+  }, [discount]);
 
   const getRandomCuisineIndex = () => {
     return Math.floor(Math.random() * 5); // 0 to 4 inclusive
@@ -189,30 +212,6 @@ const Home = () => {
           }
         >
           Sort by Rating
-        </button>
-        <button
-          onClick={() => handleSort("price")}
-          className={
-            activeSort === "price"
-              ? sortState.price === 1
-                ? "active-asc"
-                : "active-desc"
-              : ""
-          }
-        >
-          Sort by Price
-        </button>
-        <button
-          onClick={() => handleSort("calorie")}
-          className={
-            activeSort === "calorie"
-              ? sortState.calorie === 1
-                ? "active-asc"
-                : "active-desc"
-              : ""
-          }
-        >
-          Sort by Calorie
         </button>
         <button
           onClick={() => handleSort("alphabetical")}

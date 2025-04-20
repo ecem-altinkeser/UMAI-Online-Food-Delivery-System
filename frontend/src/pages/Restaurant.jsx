@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useOutletContext, useNavigate } from "react-router-dom";
+import axios from "axios";
 import "../css/Restaurant.css";
 import { useGetRestaurantByIdQuery } from "../store";
 import { useGetMenuItemsByRestaurantIdQuery } from "../store";
@@ -19,7 +20,24 @@ const PublicRestaurant = () => {
   const [restaurant, setRestaurant] = useState(null);
   const [name, setName] = useState("");
   const [favourite, setFavourite] = useState(false);
+  const [discount, setDiscount] = useState(null);
 
+  useEffect(() => {
+    fetchActiveDiscount();
+  }, []);
+
+  const fetchActiveDiscount = async () => {
+    try {
+      const res = await axios.get("http://localhost:8080/api/discount/active-discount");
+      if (res.data) {
+        setDiscount(res.data);
+        console.log(discount);
+      }
+    } catch (error) {
+      console.error("Failed to fetch active discount:", error);
+    }
+  };
+  
   const {
     isLoggedIn,
     favouriteRestaurants,
@@ -113,14 +131,29 @@ const PublicRestaurant = () => {
         <div className="menu-items">
           {/* Check if menuItems is available, if not display "No items available" */}
           {menuItems && menuItems.length > 0 ? (
-            menuItems.map((item) => (
-              <div key={item.id} className="menu-item">
-                <h3>{item.name}</h3>
-                <p>{item.description}</p>
-                <p>${item.price}</p>
-                <button onClick={() => handleAddToCart(item)}>Add to Cart</button>
-              </div>
-            ))
+            menuItems.map((item) => {
+              const discountedPrice = discount
+                ? (item.price * (1 - discount.discountPercentage / 100)).toFixed(2)
+                : item.price;
+            
+              return (
+                <div key={item.id} className="menu-item">
+                  <h3>{item.name}</h3>
+                  <p>{item.description}</p>
+                  {discount ? (
+                    <p>
+                      <span style={{ textDecoration: "line-through", color: "gray", marginRight: "8px" }}>
+                        ${item.price}
+                      </span>
+                      <span style={{ fontWeight: "bold", color: "green" }}>${discountedPrice}</span>
+                    </p>
+                  ) : (
+                    <p>${item.price}</p>
+                  )}
+                  <button onClick={() => handleAddToCart(item)}>Add to Cart</button>
+                </div>
+              );
+            })
           ) : (
             <p>No items available for this restaurant.</p>
           )}
