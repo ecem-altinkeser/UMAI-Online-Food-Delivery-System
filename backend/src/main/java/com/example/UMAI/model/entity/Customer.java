@@ -37,6 +37,9 @@ public class Customer {
     @Column(name = "address")
     private String address;
 
+    @Column(name = "isBanned", nullable = false)
+    private Boolean isBanned;
+
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<Order> orders;

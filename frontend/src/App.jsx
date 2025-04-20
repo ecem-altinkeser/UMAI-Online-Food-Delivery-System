@@ -17,6 +17,7 @@ import ChangePassword from "./pages/ChangePassword";
 import RestaurantProfile from "./pages/RestaurantProfile";
 import CourierProfile from "./pages/CourierProfile";
 import CustomerProfile from "./pages/CustomerProfile";
+import AdminPage from "./pages/AdminPage";
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -45,6 +46,9 @@ const App = () => {
         return <RestaurantProfile />;
       case "CUSTOMER":
         return <CustomerProfile />;
+      case "ADMIN":
+        console.log("adminsldnf");
+        return <Navigate to="/admin-profile" />;
       default:
         return <Navigate to="/" />;
     }
@@ -76,6 +80,8 @@ const App = () => {
                 <Navigate to="/courier-profile" replace />
               ) : userRole === "RESTAURANT" ? (
                 <RestaurantProfile />
+              ) : userRole === "ADMIN" ? (
+                <Navigate to="/admin-profile" replace />
               ) : (
                 <Home />
               )
@@ -95,6 +101,7 @@ const App = () => {
         <Route path="/change-password" element={<ChangePassword />} />
         <Route path="/courier-profile" element={<CourierProfile />} />
         <Route path="/restaurant-profile" element={<RestaurantProfile />} />
+        <Route path="/admin-profile" element={<AdminPage />} />
       </Routes>
     </Router>
   );

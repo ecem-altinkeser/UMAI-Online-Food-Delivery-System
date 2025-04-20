@@ -46,6 +46,9 @@ public class Restaurant {
     @Column(name = "status", nullable = false)
     private String status;
 
+    @Column(name = "isBanned", nullable = false)
+    private Boolean isBanned;
+
     @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<MenuItem> menuItems;
