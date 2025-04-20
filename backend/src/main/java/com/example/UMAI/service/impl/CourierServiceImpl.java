@@ -15,6 +15,7 @@ public class CourierServiceImpl implements CourierService {
 
     @Override
     public Courier saveCourier(Courier courier) {
+        courier.setStatus("pending");
         return courierRepository.save(courier);
     }
 
@@ -36,5 +37,12 @@ public class CourierServiceImpl implements CourierService {
     @Override
     public Optional<Courier> loginCourier(String email, String password) {
         return courierRepository.checkCourier(email, password);
+    }
+
+    @Override
+    public void updateStatus(Long id, String status) {
+        Courier courier = this.findCourier(id);
+        courier.setStatus(status);
+        courierRepository.save(courier);
     }
 }

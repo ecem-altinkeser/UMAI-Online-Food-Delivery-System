@@ -43,6 +43,9 @@ public class Restaurant {
     @Column(name = "rating", nullable = false)
     private double rating;
 
+    @Column(name = "status", nullable = false)
+    private String status;
+
     @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<MenuItem> menuItems;

@@ -9,4 +9,5 @@ public interface CourierService {
     List<Courier> fetchAllCouriers();
     boolean emailExists(String email);
     Optional<Courier> loginCourier(String email, String password);
+    void updateStatus(Long id, String status);
 }

@@ -16,10 +16,10 @@ public class RestaurantServiceImpl implements RestaurantService {
 
     @Override
     public Restaurant saveRestaurant(Restaurant restaurant) {
-        Restaurant newRestaurant = restaurantRepository.save(restaurant);
+        restaurant.setStatus("pending");
         double rating = ThreadLocalRandom.current().nextInt(30, 51) / 10.0;
-        newRestaurant.setRating(rating);
-        return restaurantRepository.save(newRestaurant);
+        restaurant.setRating(rating);
+        return restaurantRepository.save(restaurant);
     }
 
     @Override
@@ -40,5 +40,12 @@ public class RestaurantServiceImpl implements RestaurantService {
     @Override
     public Optional<Restaurant> loginRestaurant(String email, String password) {
         return restaurantRepository.checkRestaurant(email, password);
+    }
+
+    @Override
+    public void updateStatus(Long id, String status) {
+        Restaurant restaurant = this.findRestaurant(id);
+        restaurant.setStatus(status);
+        restaurantRepository.save(restaurant);
     }
 }

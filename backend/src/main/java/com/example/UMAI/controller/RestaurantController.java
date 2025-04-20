@@ -5,6 +5,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.example.UMAI.service.interfaces.RestaurantService;
+
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,7 +24,13 @@ public class RestaurantController {
     @GetMapping("/all")
     public ResponseEntity<List<Restaurant>> getRestaurants() {
         List<Restaurant> restaurants = restaurantService.fetchAllRestaurants();
-        return new ResponseEntity<>(restaurants, HttpStatus.OK);
+        List<Restaurant> registeredRestaurants = new ArrayList<>();
+        for (Restaurant rest : restaurants) {
+            if (rest.getStatus().equals("registered")) {
+                registeredRestaurants.add(rest);
+            }
+        }
+        return new ResponseEntity<>(registeredRestaurants, HttpStatus.OK);
     }
 
     @GetMapping("/all/{id}")

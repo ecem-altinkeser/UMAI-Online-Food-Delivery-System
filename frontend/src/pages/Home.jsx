@@ -235,6 +235,7 @@ const Home = () => {
             id={rest.id}
             name={rest.restaurantName}
             image={cuisines[getRandomCuisineIndex()].image}
+            rating={rest.rating}
           />
         ))}
       </div>
