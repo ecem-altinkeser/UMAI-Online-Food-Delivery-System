@@ -1,5 +1,6 @@
 package com.example.UMAI.service.impl;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -13,7 +14,7 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class CustomerServiceImpl implements CustomerService {
-    
+
     private final CustomerRepository customerRepository;
 
     @Override
@@ -51,4 +52,27 @@ public class CustomerServiceImpl implements CustomerService {
     public void deleteCustomer(Long id) {
         customerRepository.deleteById(id);
     }
+
+    @Override
+    public void createPasswordResetToken(String email, String token, Instant expiresAt) {
+        Customer c = customerRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("No customer"));
+        c.setResetPasswordToken(token);
+        c.setResetPasswordExpiresAt(expiresAt);
+        customerRepository.save(c);
+    }
+
+    @Override
+    public Optional<Customer> getByResetToken(String token) {
+        return customerRepository.findByResetPasswordToken(token)
+                .filter(c -> c.getResetPasswordExpiresAt().isAfter(Instant.now()));
+    }
+
+    @Override
+    public void clearPasswordResetToken(Customer c) {
+        c.setResetPasswordToken(null);
+        c.setResetPasswordExpiresAt(null);
+        customerRepository.save(c);
+    }
+
 }

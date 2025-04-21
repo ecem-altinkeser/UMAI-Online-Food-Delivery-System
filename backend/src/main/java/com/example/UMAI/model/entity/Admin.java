@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import com.example.UMAI.model.enums.Role;
+import java.time.Instant;
 
 @Entity
 @Data
@@ -31,6 +32,12 @@ public class Admin {
 
     @Enumerated(EnumType.STRING)
     private Role role = Role.ADMIN;
+
+    @Column(name = "reset_password_token", unique = true)
+    private String resetPasswordToken;
+
+    @Column(name = "reset_password_expires_at")
+    private Instant resetPasswordExpiresAt;
 
     public String getFullName() {
         return firstname + " " + lastname;

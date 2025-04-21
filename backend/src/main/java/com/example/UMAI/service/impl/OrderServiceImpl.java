@@ -15,7 +15,7 @@ import java.util.Optional;
 public class OrderServiceImpl implements OrderService {
 
     private final OrderRepository orderRepository;
-    //private final OrderItemRepository orderItemRepository;
+    // private final OrderItemRepository orderItemRepository;
 
     @Override
     public List<Order> getAllOrders() {
@@ -35,12 +35,22 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public Order saveOrder(Order order) {
-    if (order == null) {
-        throw new IllegalArgumentException("Order cannot be null");
+        if (order == null) {
+            throw new IllegalArgumentException("Order cannot be null");
+        }
+
+        // order.getItems().forEach(orderItemRepository::save);
+        return orderRepository.save(order);
     }
 
-    //order.getItems().forEach(orderItemRepository::save);
-    return orderRepository.save(order);
-}
+    @Override
+    public List<Order> getOrdersForCourier(Long courierId) {
+        return orderRepository.findByCourierId(courierId);
+    }
+
+    @Override
+    public Optional<Order> getById(Long orderId) {
+        return orderRepository.findById(orderId);
+    }
 
 }

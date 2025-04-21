@@ -50,7 +50,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
     deleteUser(userInfo.id);
     localStorage.removeItem("user");
     navigate("/", { replace: true });
-    // setIsLoggedIn(false); // Uncomment if using state management
+    setIsLoggedIn(false);     // Uncomment if using state management
   };
 
   return (

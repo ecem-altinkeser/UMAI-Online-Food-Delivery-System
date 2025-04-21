@@ -88,4 +88,38 @@
   
   .links a:hover {
     background-color: #0056b3; /* Darker shade for hover effect */
-  }  
+  }
+  
+/* Ensure inputs size themselves including padding */
+input,
+.password-field input {
+  box-sizing: border-box;
+}
+
+/* Password wrapper stays full width */
+.password-field {
+  position: relative;
+  width: 100%;
+}
+
+/* Input now exactly 100% of container, padding won’t overflow */
+.password-field input {
+  width: 100%;
+  padding-right: 2.5rem; /* room for the eye icon */
+}
+
+/* Eye icon at the very end of the field */
+.toggle-eye {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.toggle-eye:hover {
+  color: #000;
+}

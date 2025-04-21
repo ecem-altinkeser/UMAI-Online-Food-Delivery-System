@@ -1,6 +1,8 @@
 package com.example.UMAI.service.impl;
 
 import org.springframework.stereotype.Service;
+
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -48,4 +50,27 @@ public class RestaurantServiceImpl implements RestaurantService {
         restaurant.setStatus(status);
         restaurantRepository.save(restaurant);
     }
+
+    @Override
+    public void createPasswordResetToken(String email, String token, Instant expiresAt) {
+        Restaurant c = restaurantRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("No restaurant"));
+        c.setResetPasswordToken(token);
+        c.setResetPasswordExpiresAt(expiresAt);
+        restaurantRepository.save(c);
+    }
+
+    @Override
+    public Optional<Restaurant> getByResetToken(String token) {
+        return restaurantRepository.findByResetPasswordToken(token)
+                .filter(c -> c.getResetPasswordExpiresAt().isAfter(Instant.now()));
+    }
+
+    @Override
+    public void clearPasswordResetToken(Restaurant c) {
+        c.setResetPasswordToken(null);
+        c.setResetPasswordExpiresAt(null);
+        restaurantRepository.save(c);
+    }
+
 }

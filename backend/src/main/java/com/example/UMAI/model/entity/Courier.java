@@ -1,5 +1,6 @@
 package com.example.UMAI.model.entity;
 
+import java.time.Instant;
 import java.util.List;
 import com.example.UMAI.model.enums.Role;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -53,6 +54,12 @@ public class Courier {
     @OneToMany(mappedBy = "courier", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<Review> reviews;
+
+    @Column(name = "reset_password_token", unique = true)
+    private String resetPasswordToken;
+
+    @Column(name = "reset_password_expires_at")
+    private Instant resetPasswordExpiresAt;
 
     @Enumerated(EnumType.STRING)
     private Role role = Role.COURIER;

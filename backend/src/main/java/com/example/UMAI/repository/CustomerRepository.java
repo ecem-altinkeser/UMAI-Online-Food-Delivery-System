@@ -12,4 +12,10 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
 
     @Query("SELECT c FROM Customer c WHERE c.email = :email AND c.password = :password")
     Optional<Customer> checkCustomer(@Param("email") String email, @Param("password") String password);
+
+    @Query("SELECT c FROM Customer c WHERE c.resetPasswordToken = :token")
+    Optional<Customer> findByResetPasswordToken(@Param("token") String token);
+
+    @Query("SELECT c FROM Customer c WHERE c.email = :email")
+    Optional<Customer> findByEmail(@Param("email") String email);
 }

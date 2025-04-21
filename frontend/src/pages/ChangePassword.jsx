@@ -6,8 +6,6 @@ import { updateUser } from "../store";
 
 const ChangePassword = () => {
   const [email, setEmail] = useState("");
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
 
@@ -16,30 +14,37 @@ const ChangePassword = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email || !currentPassword || !newPassword) {
+    if (!email) {
       setMessage("Please fill in all fields!");
       setMessageType("error");
       return;
     }
-    if (currentPassword === newPassword) {
-      setMessage("New password cannot be the same as the old one!");
+
+    if(!/\S+@\S+\.\S+/.test(email)) {
+      setMessage("Please enter a valid email address!");
       setMessageType("error");
       return;
     }
-    const response = await dispatch(updateUser({
-      email,
-      password: currentPassword,
-      newPassword
-    }));
-    if (response.type === "user/update/fulfilled") {
-      setMessage("Password has been changed.");
-      setMessageType("success");
-      navigate('/login');
-    } else {
-      setMessage("Wrong password or email!");
-      setMessageType("error");
-  }
+    try {
+      const response = await fetch(
+        `http://localhost:8080/api/central-user/forgot-password?email=${encodeURIComponent(
+          email
+        )}`,
+        { method: "POST" }
+      );
 
+      if (response.ok ) {
+        setMessage("If that email exists, you’ll receive a reset link shortly.");
+        setMessageType("success");
+      } else {
+        const text = await resp.text();
+        setMessage(text || "Something went wrong.");
+        setMessageType("error");
+      }
+    } catch (err) {
+      setMessage("Network error. Please try again.");
+      setMessageType("error");
+    }
   };
 
   return (
@@ -59,23 +64,9 @@ const ChangePassword = () => {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          <input
-            type="password"
-            placeholder="Current Password"
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-            required
-          />
-          <input
-            type="password"
-            placeholder="New Password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            required
-          />
           <button
             type="submit"
-            disabled={!email || !currentPassword || !newPassword}
+            disabled={!email}
           >
             Change Password
           </button>
