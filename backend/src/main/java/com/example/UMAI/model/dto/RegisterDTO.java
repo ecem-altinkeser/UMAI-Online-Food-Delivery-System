@@ -17,4 +17,6 @@ public class RegisterDTO {
     private String role;
     private String restaurantName;
     private String vehicleType;
+    private String isBanned;
+    private String status;
 }

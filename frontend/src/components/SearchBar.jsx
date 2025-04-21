@@ -1,9 +1,10 @@
-import React from "react";
+import React, {useState} from "react";
 import { useNavigate } from "react-router-dom";
 import "../css/SearchBar.css";
 
-const SearchBar = ({ placeholder, onSearch, isLoggedIn, setIsLoggedIn }) => {
+const SearchBar = ({ isLoggedIn, setIsLoggedIn, handleSearch, favouriteRestaurants, setFavouriteRestaurants}) => {
   const navigate = useNavigate();
+  const [query, setQuery] = useState("");
 
   const handleLoginClick = () => {
     navigate("/login");
@@ -35,13 +36,22 @@ const SearchBar = ({ placeholder, onSearch, isLoggedIn, setIsLoggedIn }) => {
     navigate("/"); // Redirect to main page
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      handleSearch(query.trim());
+      navigate("/");
+    }
+  };
+
+
   return (
     <div className="search-bar-container">
       <div className="search-bar">
         <input
           type="text"
-          placeholder={placeholder || "Search food..."}
-          onChange={(e) => onSearch(e.target.value)}
+          placeholder={"Search..."}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={handleKeyDown}
         />
       </div>
       <div className="buttons">

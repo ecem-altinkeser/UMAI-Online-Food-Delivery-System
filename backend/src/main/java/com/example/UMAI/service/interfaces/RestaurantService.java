@@ -10,4 +10,5 @@ public interface RestaurantService {
     List<Restaurant> fetchAllRestaurants();
     boolean emailExists(String email);
     Optional<Restaurant> loginRestaurant(String email, String password);
+    void updateStatus(Long id, String status);
 }

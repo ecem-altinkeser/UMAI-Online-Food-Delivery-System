@@ -12,12 +12,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.example.UMAI.model.dto.RegisterDTO;
 import com.example.UMAI.model.dto.UserLoginDTO;
+import com.example.UMAI.model.entity.Admin;
 import com.example.UMAI.model.entity.Courier;
 import com.example.UMAI.model.entity.Customer;
 import com.example.UMAI.model.entity.Restaurant;
 import com.example.UMAI.service.interfaces.CustomerService;
 import lombok.RequiredArgsConstructor;
 import com.example.UMAI.service.interfaces.RestaurantService;
+import com.example.UMAI.service.interfaces.AdminService;
 import com.example.UMAI.service.interfaces.CourierService;
 
 
@@ -29,6 +31,7 @@ public class CentralUserController {
     private final CustomerService customerService;
     private final RestaurantService restaurantService;
     private final CourierService courierService;
+    private final AdminService adminService;
 
     @PostMapping("/register")
     public ResponseEntity<?> createCustomer(@RequestBody RegisterDTO registerDTO) {
@@ -58,6 +61,7 @@ public class CentralUserController {
                 customer.setEmail(registerDTO.getEmail());
                 customer.setPassword(registerDTO.getPassword());
                 customer.setPhoneNumber(registerDTO.getPhoneNumber());
+                customer.setIsBanned(false);
                 Customer registeredCustomer = customerService.saveCustomer(customer);
                 return ResponseEntity.ok(registeredCustomer);
             case "RESTAURANT":
@@ -69,6 +73,7 @@ public class CentralUserController {
                 restaurant.setAddress(registerDTO.getAddress());
                 restaurant.setFirstname(registerDTO.getFirstname());
                 restaurant.setLastname(registerDTO.getLastname());
+                restaurant.setIsBanned(false);
                 Restaurant registeredRestaurant = restaurantService.saveRestaurant(restaurant);
                 return ResponseEntity.ok(registeredRestaurant);
             case "COURIER":
@@ -79,6 +84,7 @@ public class CentralUserController {
                 courier.setPassword(registerDTO.getPassword());
                 courier.setPhoneNumber(registerDTO.getPhoneNumber());
                 courier.setVehicleType(registerDTO.getVehicleType());
+                courier.setIsBanned(false);
                 Courier registeredCourier = courierService.saveCourier(courier);
                 return ResponseEntity.ok(registeredCourier);
             default:
@@ -100,6 +106,11 @@ public class CentralUserController {
         // Try logging in as Customer
         if (customerService.emailExists(userDTO.getEmail())) {
             Optional<Customer> customer = customerService.loginCustomer(userDTO.getEmail(), userDTO.getPassword());
+            if (customer.isPresent()) {
+                if (customer.get().getIsBanned()) {
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Customer is banned. Contact admin!");
+                } 
+            }
             return customer.isPresent()
                 ? ResponseEntity.ok(customer.get())
                 : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for customer.");
@@ -108,6 +119,13 @@ public class CentralUserController {
         // Try logging in as Restaurant
         if (restaurantService.emailExists(userDTO.getEmail())) {
             Optional<Restaurant> restaurant = restaurantService.loginRestaurant(userDTO.getEmail(), userDTO.getPassword());
+            if (restaurant.isPresent()) {
+                if (restaurant.get().getIsBanned()) {
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Restaurant is banned. Contact admin!");
+                } else if (!restaurant.get().getStatus().equals("registered")) {
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Admin did not approve registration yet.");
+                }
+            }
             return restaurant.isPresent()
                 ? ResponseEntity.ok(restaurant.get())
                 : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for restaurant.");
@@ -116,11 +134,25 @@ public class CentralUserController {
         // Try logging in as Courier
         if (courierService.emailExists(userDTO.getEmail())) {
             Optional<Courier> courier = courierService.loginCourier(userDTO.getEmail(), userDTO.getPassword());
+            if (courier.isPresent()) {
+                if (courier.get().getIsBanned()) {
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Courier is banned. Contact admin!");
+                } else if (!courier.get().getStatus().equals("registered")) {
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Admin did not approve registration yet.");
+                }
+            }
             return courier.isPresent()
                 ? ResponseEntity.ok(courier.get())
                 : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for courier.");
         }
 
+        if (adminService.emailExists(userDTO.getEmail())) {
+            Optional<Admin> admin = adminService.loginAdmin(userDTO.getEmail(), userDTO.getPassword());
+            return admin.isPresent()
+                ? ResponseEntity.ok(admin.get())
+                : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for courier.");
+        }
+    
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No account found with this email.");
     }
 
@@ -182,6 +214,19 @@ public class CentralUserController {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid courier credentials.");
             }
         }
+
+        if (adminService.emailExists(email)) {
+            Optional<Admin> admin = adminService.loginAdmin(email, password);
+            if (admin.isPresent()) {
+                Admin updatedAdmin = admin.get();
+                updatedAdmin.setPassword(newPassword);
+                adminService.saveAdmin(updatedAdmin);
+                return ResponseEntity.ok("Password changed successfully for courier.");
+            } else {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid courier credentials.");
+            }
+        }
+
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No account found with this email.");
     }

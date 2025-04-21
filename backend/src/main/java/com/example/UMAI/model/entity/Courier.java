@@ -40,6 +40,12 @@ public class Courier {
     @Column(name = "available", nullable = false)
     private boolean available = false;
 
+    @Column(name = "status", nullable = false)
+    private String status;
+    
+    @Column(name = "isBanned", nullable = false)
+    private Boolean isBanned;
+
     @OneToMany(mappedBy = "courier", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<Order> orders;
