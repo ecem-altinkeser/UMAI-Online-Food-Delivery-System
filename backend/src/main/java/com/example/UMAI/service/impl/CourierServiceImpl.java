@@ -1,4 +1,5 @@
 package com.example.UMAI.service.impl;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -44,5 +45,27 @@ public class CourierServiceImpl implements CourierService {
         Courier courier = this.findCourier(id);
         courier.setStatus(status);
         courierRepository.save(courier);
+    }
+
+    @Override
+    public void createPasswordResetToken(String email, String token, Instant expiresAt) {
+        Courier c = courierRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("No restaurant"));
+        c.setResetPasswordToken(token);
+        c.setResetPasswordExpiresAt(expiresAt);
+        courierRepository.save(c);
+    }
+
+    @Override
+    public Optional<Courier> getByResetToken(String token) {
+        return courierRepository.findByResetPasswordToken(token)
+                .filter(c -> c.getResetPasswordExpiresAt().isAfter(Instant.now()));
+    }
+
+    @Override
+    public void clearPasswordResetToken(Courier c) {
+        c.setResetPasswordToken(null);
+        c.setResetPasswordExpiresAt(null);
+        courierRepository.save(c);
     }
 }

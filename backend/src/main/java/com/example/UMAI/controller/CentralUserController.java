@@ -1,11 +1,16 @@
 package com.example.UMAI.controller;
 
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Optional;
+import java.util.UUID;
+import java.util.stream.Stream;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,30 +26,33 @@ import lombok.RequiredArgsConstructor;
 import com.example.UMAI.service.interfaces.RestaurantService;
 import com.example.UMAI.service.interfaces.AdminService;
 import com.example.UMAI.service.interfaces.CourierService;
-
+import com.example.UMAI.service.interfaces.EmailService;
 
 @RestController
 @RequestMapping("/api/central-user")
 @RequiredArgsConstructor
-@CrossOrigin(origins = {"http://localhost:5174", "http://localhost:5173"})
+@CrossOrigin(origins = { "http://localhost:5174", "http://localhost:5173" })
 public class CentralUserController {
     private final CustomerService customerService;
     private final RestaurantService restaurantService;
-    private final CourierService courierService;
     private final AdminService adminService;
+    private final EmailService emailService;
+    private final CourierService courierService;
 
     @PostMapping("/register")
     public ResponseEntity<?> createCustomer(@RequestBody RegisterDTO registerDTO) {
-        System.out.println("Received registration request for customer: " + registerDTO.getRole() + " " + registerDTO.getLastname());
-        if (
-            customerService.emailExists(registerDTO.getEmail()) || 
-            restaurantService.emailExists(registerDTO.getEmail()) ||
-            courierService.emailExists(registerDTO.getEmail())) {
+        System.out.println("Received registration request for customer: " + registerDTO.getRole() + " "
+                + registerDTO.getLastname());
+        if (customerService.emailExists(registerDTO.getEmail()) ||
+                restaurantService.emailExists(registerDTO.getEmail()) ||
+                courierService.emailExists(registerDTO.getEmail())) {
             return ResponseEntity.badRequest().body("Email is already registered.");
         }
 
         // if (!isPasswordValid(registerDTO.getPassword())) {
-        //     return ResponseEntity.badRequest().body("Password must be at least 8 characters long, contain one uppercase letter, one lowercase letter, and one number.");
+        // return ResponseEntity.badRequest().body("Password must be at least 8
+        // characters long, contain one uppercase letter, one lowercase letter, and one
+        // number.");
         // }
         if (registerDTO.getRole() == null || registerDTO.getRole().isEmpty()) {
             return ResponseEntity.badRequest().body("Role is required.");
@@ -53,7 +61,7 @@ public class CentralUserController {
             return ResponseEntity.badRequest().body("First name is required.");
         }
 
-        switch(registerDTO.getRole()) {
+        switch (registerDTO.getRole()) {
             case "CUSTOMER":
                 Customer customer = new Customer();
                 customer.setFirstname(registerDTO.getFirstname());
@@ -109,26 +117,28 @@ public class CentralUserController {
             if (customer.isPresent()) {
                 if (customer.get().getIsBanned()) {
                     return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Customer is banned. Contact admin!");
-                } 
+                }
             }
             return customer.isPresent()
-                ? ResponseEntity.ok(customer.get())
-                : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for customer.");
+                    ? ResponseEntity.ok(customer.get())
+                    : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for customer.");
         }
 
         // Try logging in as Restaurant
         if (restaurantService.emailExists(userDTO.getEmail())) {
-            Optional<Restaurant> restaurant = restaurantService.loginRestaurant(userDTO.getEmail(), userDTO.getPassword());
+            Optional<Restaurant> restaurant = restaurantService.loginRestaurant(userDTO.getEmail(),
+                    userDTO.getPassword());
             if (restaurant.isPresent()) {
                 if (restaurant.get().getIsBanned()) {
                     return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Restaurant is banned. Contact admin!");
                 } else if (!restaurant.get().getStatus().equals("registered")) {
-                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Admin did not approve registration yet.");
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                            .body("Admin did not approve registration yet.");
                 }
             }
             return restaurant.isPresent()
-                ? ResponseEntity.ok(restaurant.get())
-                : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for restaurant.");
+                    ? ResponseEntity.ok(restaurant.get())
+                    : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for restaurant.");
         }
 
         // Try logging in as Courier
@@ -138,31 +148,30 @@ public class CentralUserController {
                 if (courier.get().getIsBanned()) {
                     return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Courier is banned. Contact admin!");
                 } else if (!courier.get().getStatus().equals("registered")) {
-                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Admin did not approve registration yet.");
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                            .body("Admin did not approve registration yet.");
                 }
             }
             return courier.isPresent()
-                ? ResponseEntity.ok(courier.get())
-                : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for courier.");
+                    ? ResponseEntity.ok(courier.get())
+                    : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for courier.");
         }
 
         if (adminService.emailExists(userDTO.getEmail())) {
             Optional<Admin> admin = adminService.loginAdmin(userDTO.getEmail(), userDTO.getPassword());
             return admin.isPresent()
-                ? ResponseEntity.ok(admin.get())
-                : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for courier.");
+                    ? ResponseEntity.ok(admin.get())
+                    : ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials for courier.");
         }
-    
+
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No account found with this email.");
     }
 
-
     @PutMapping("/change-password")
     public ResponseEntity<?> changePassword(
-        @RequestParam String email,
-        @RequestParam String password,
-        @RequestParam String newPassword
-    ) {
+            @RequestParam String email,
+            @RequestParam String password,
+            @RequestParam String newPassword) {
         System.out.println("Here for change-password operation");
         if (email == null || email.isEmpty()) {
             return ResponseEntity.badRequest().body("Email is required.");
@@ -227,8 +236,84 @@ public class CentralUserController {
             }
         }
 
-
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No account found with this email.");
+    }
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<?> forgotPassword(@RequestParam String email) {
+        // 1. find which service owns this email
+        String token = UUID.randomUUID().toString();
+        Instant expires = Instant.now().plus(1, ChronoUnit.HOURS);
+
+        if (customerService.emailExists(email)) {
+            customerService.createPasswordResetToken(email, token, expires);
+        } else if (restaurantService.emailExists(email)) {
+            restaurantService.createPasswordResetToken(email, token, expires);
+        } else if (courierService.emailExists(email)) {
+            courierService.createPasswordResetToken(email, token, expires);
+        } else if (adminService.emailExists(email)) {
+            adminService.createPasswordResetToken(email, token, expires);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No account found.");
+        }
+
+        String link = "http://localhost:5173/reset-password?token=" + token;
+        emailService.sendResetEmail(email, link);
+        return ResponseEntity.ok("Reset link sent if that email exists.");
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<?> resetPassword(
+            @RequestParam String token,
+            @RequestParam String newPassword) {
+        // 1. try each service to resolve the token
+        Optional<?> userOpt = Stream.of(
+                customerService.getByResetToken(token).map(u -> (Object) u),
+                restaurantService.getByResetToken(token).map(u -> (Object) u),
+                courierService.getByResetToken(token).map(u -> (Object) u),
+                adminService.getByResetToken(token).map(u -> (Object) u))
+                .filter(Optional::isPresent)
+                .findFirst()
+                .orElse(Optional.empty());
+
+        if (userOpt.isEmpty()) {
+            return ResponseEntity.badRequest().body("Invalid or expired token.");
+        }
+
+        Object user = userOpt.get();
+        // 2. set new password and clear token
+        if (user instanceof Customer) {
+            Customer c = (Customer) user;
+            c.setPassword(newPassword);
+            customerService.clearPasswordResetToken(c);
+        } else if (user instanceof Restaurant) {
+            Restaurant r = (Restaurant) user;
+            r.setPassword(newPassword);
+            restaurantService.clearPasswordResetToken(r);
+        } else if (user instanceof Courier) {
+            Courier c = (Courier) user;
+            c.setPassword(newPassword);
+            courierService.clearPasswordResetToken(c);
+        } else if (user instanceof Admin) {
+            Admin a = (Admin) user;
+            a.setPassword(newPassword);
+            adminService.clearPasswordResetToken(a);
+        }
+        return ResponseEntity.ok("Password updated.");
+    }
+
+    @GetMapping("/validate-reset-token")
+    public ResponseEntity<?> validateResetToken(@RequestParam String token) {
+        // try each service type
+        boolean valid = customerService.getByResetToken(token).isPresent() ||
+                restaurantService.getByResetToken(token).isPresent() ||
+                courierService.getByResetToken(token).isPresent() ||
+                adminService.getByResetToken(token).isPresent();
+
+        return valid
+                ? ResponseEntity.ok().build()
+                : ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                        .body("Invalid or expired token.");
     }
 
 }

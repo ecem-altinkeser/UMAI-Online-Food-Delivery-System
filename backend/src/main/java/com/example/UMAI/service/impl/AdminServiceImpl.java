@@ -1,5 +1,6 @@
 package com.example.UMAI.service.impl;
 
+import java.time.Instant;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
 import com.example.UMAI.model.entity.Admin;
@@ -26,5 +27,27 @@ public class AdminServiceImpl implements AdminService {
     @Override
     public Optional<Admin> loginAdmin(String email, String password) {
         return adminRepository.checkAdmin(email, password);
+    }
+
+    @Override
+    public void createPasswordResetToken(String email, String token, Instant expiresAt) {
+        Admin c = adminRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("No restaurant"));
+        c.setResetPasswordToken(token);
+        c.setResetPasswordExpiresAt(expiresAt);
+        adminRepository.save(c);
+    }
+
+    @Override
+    public Optional<Admin> getByResetToken(String token) {
+        return adminRepository.findByResetPasswordToken(token)
+                .filter(c -> c.getResetPasswordExpiresAt().isAfter(Instant.now()));
+    }
+
+    @Override
+    public void clearPasswordResetToken(Admin c) {
+        c.setResetPasswordToken(null);
+        c.setResetPasswordExpiresAt(null);
+        adminRepository.save(c);
     }
 }

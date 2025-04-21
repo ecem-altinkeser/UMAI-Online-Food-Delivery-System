@@ -49,7 +49,10 @@ public class Order {
 
     @Column(name = "total_price")
     private double totalPrice; // Total price of the order
-
+    
+    @ManyToOne
+    @JoinColumn(name = "rejected_by_courier_id")
+    private Courier rejectedBy;
 
     public void calculateTotalPrice() {
         this.totalPrice = items.stream()

@@ -3,6 +3,7 @@ package com.example.UMAI.controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import com.example.UMAI.service.interfaces.RestaurantService;
 
@@ -40,6 +41,33 @@ public class RestaurantController {
             return new ResponseEntity<>(restaurant, HttpStatus.OK);
         } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+
+    //updates restaurant information
+    @GetMapping("/update")
+    public ResponseEntity<?> updateRestaurant(@RequestBody Restaurant restaurant) {
+        Restaurant existingRestaurant = restaurantService.findRestaurant(restaurant.getId());
+        if (existingRestaurant != null) {
+            if (restaurant.getFirstname() != null) {
+                existingRestaurant.setFirstname(restaurant.getFirstname());
+            }
+            if (restaurant.getLastname() != null) {
+                existingRestaurant.setLastname(restaurant.getLastname());
+            }
+            if (restaurant.getAddress() != null) {
+                existingRestaurant.setAddress(restaurant.getAddress());
+            }
+            if (restaurant.getPhoneNumber() != null) {
+                existingRestaurant.setPhoneNumber(restaurant.getPhoneNumber());
+            }
+            if (restaurant.getEmail() != null) {
+                existingRestaurant.setEmail(restaurant.getEmail());
+            }
+            restaurantService.saveRestaurant(existingRestaurant);
+            return ResponseEntity.ok(existingRestaurant);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Restaurant not found");
         }
     }
     

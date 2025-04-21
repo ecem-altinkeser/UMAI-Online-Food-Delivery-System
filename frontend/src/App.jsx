@@ -18,6 +18,7 @@ import RestaurantProfile from "./pages/RestaurantProfile";
 import CourierProfile from "./pages/CourierProfile";
 import CustomerProfile from "./pages/CustomerProfile";
 import AdminPage from "./pages/AdminPage";
+import ResetPassword  from "./pages/ResetPassword";
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -102,6 +103,7 @@ const App = () => {
         <Route path="/courier-profile" element={<CourierProfile />} />
         <Route path="/restaurant-profile" element={<RestaurantProfile />} />
         <Route path="/admin-profile" element={<AdminPage />} />
+        <Route path="reset-password"  element={<ResetPassword />} />
       </Routes>
     </Router>
   );
