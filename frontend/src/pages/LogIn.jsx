@@ -18,10 +18,33 @@ const Login = ({ setIsLoggedIn }) => {
     event.preventDefault();
     const response = await dispatch(fetchUser({ email, password }));
     if (response.type === "user/fetch/fulfilled") {
+      // 1) Pull out the user object from the fulfilled action
+      const user = response.payload;
+
+      // 2) Persist them in localStorage so other pages can read role, id, etc.
+      localStorage.setItem("user", JSON.stringify(user));
+
       setMessage("Success!");
       setMessageType("success");
-      setIsLoggedIn(true); // Set login to true
-      navigate("/"); // Redirect to home after login
+      setIsLoggedIn(true);
+
+      // 3) Redirect based on role
+      switch (user.role) {
+        case "COURIER":
+          navigate("/courier/profile");
+          break;
+        case "RESTAURANT":
+          navigate("/restaurant/profile");
+          break;
+        case "CUSTOMER":
+          navigate("/");
+          break;
+        case "ADMIN":
+          navigate("/admin-profile");
+          break;
+        default:
+          navigate("/");
+      }
     } else {
       setMessage("Wrong email or password!");
       setMessageType("error");

@@ -1,8 +1,8 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../css/SearchBar.css";
 
-const SearchBar = ({ isLoggedIn, setIsLoggedIn, handleSearch, favouriteRestaurants, setFavouriteRestaurants}) => {
+const SearchBar = ({ isLoggedIn, setIsLoggedIn, handleSearch, favouriteRestaurants, setFavouriteRestaurants }) => {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
 
@@ -15,7 +15,24 @@ const SearchBar = ({ isLoggedIn, setIsLoggedIn, handleSearch, favouriteRestauran
   };
 
   const handleProfileClick = () => {
-    navigate("/profile");
+    // pull role from localStorage
+    const user = JSON.parse(localStorage.getItem("user")) || {};
+    switch (user.role) {
+      case "COURIER":
+        navigate("/courier/profile");
+        break;
+      case "RESTAURANT":
+        navigate("/restaurant/profile");
+        break;
+      case "CUSTOMER":
+        navigate("/profile");
+        break;
+      case "ADMIN":
+        navigate("/admin-profile");
+        break;
+      default:
+        navigate("/");
+    }
   };
 
   const user = JSON.parse(localStorage.getItem("user"));

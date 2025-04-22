@@ -15,22 +15,22 @@ import Layout from "./components/Layout";
 import Payment from "./pages/Payment";
 import ChangePassword from "./pages/ChangePassword";
 import RestaurantProfile from "./pages/RestaurantProfile";
-import CourierProfile from "./pages/CourierProfile";
 import CustomerProfile from "./pages/CustomerProfile";
 import AdminPage from "./pages/AdminPage";
-import ResetPassword  from "./pages/ResetPassword";
+import ResetPassword from "./pages/ResetPassword";
+// courier pages & dashboard
+import CourierDashboard from "./pages/CourierDashboard";
+import CourierOrders from "./pages/CourierOrders";
+import CourierProfile from "./pages/CourierProfile";
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [favouriteRestaurants, setFavouriteRestaurants] = useState([]);
-
-  // Cart state'ini localStorage'dan yükle (başlangıçta varsa)
   const [cart, setCart] = useState(() => {
-    const storedCart = localStorage.getItem("cart");
-    return storedCart ? JSON.parse(storedCart) : [];
+    const stored = localStorage.getItem("cart");
+    return stored ? JSON.parse(stored) : [];
   });
 
-  // Her cart değişikliğinde localStorage'ı güncelle
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
@@ -38,72 +38,60 @@ const App = () => {
   const user = JSON.parse(localStorage.getItem("user"));
   const userRole = user?.role;
 
-  const getDashboardRoute = () => {
-    if (!isLoggedIn) return <Navigate to="/login" />;
-    switch (userRole) {
-      case "COURIER":
-        return <Navigate to="/courier-profile" />;
-      case "RESTAURANT":
-        return <RestaurantProfile />;
-      case "CUSTOMER":
-        return <CustomerProfile />;
-      case "ADMIN":
-        console.log("adminsldnf");
-        return <Navigate to="/admin-profile" />;
-      default:
-        return <Navigate to="/" />;
-    }
+  const redirectDashboard = () => {
+    if (!isLoggedIn) return <Navigate to="/login" replace />;
+    if (userRole === "COURIER")    return <Navigate to="/courier/orders" replace />;
+    if (userRole === "RESTAURANT") return <Navigate to="/restaurant/profile" replace />;
+    if (userRole === "CUSTOMER")   return <Navigate to="/profile" replace />;
+    if (userRole === "ADMIN")      return <Navigate to="/admin-profile" replace />;
+    return <Navigate to="/" replace />;
   };
 
   return (
     <Router>
       <Routes>
-        <Route
-          element={
-            <Layout
-              isLoggedIn={isLoggedIn}
-              setIsLoggedIn={setIsLoggedIn}
-              favouriteRestaurants={favouriteRestaurants}
-              setFavouriteRestaurants={setFavouriteRestaurants}
-              cart={cart}
-              setCart={setCart}
-            />
-          }
-        >
-          <Route
-            path="/"
-            element={
-              !isLoggedIn ? (
-                <Home />
-              ) : userRole === "CUSTOMER" ? (
-                <Home />
-              ) : userRole === "COURIER" ? (
-                <Navigate to="/courier-profile" replace />
-              ) : userRole === "RESTAURANT" ? (
-                <RestaurantProfile />
-              ) : userRole === "ADMIN" ? (
-                <Navigate to="/admin-profile" replace />
-              ) : (
-                <Home />
-              )
-            }
-          />
-          <Route path="/profile" element={getDashboardRoute()} />
-          <Route path="/restaurant/:id" element={<Restaurant />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/payment" element={<Payment />} />
+        {/* Layout wrapper */}
+        <Route path="/" element={<Layout
+          isLoggedIn={isLoggedIn}
+          setIsLoggedIn={setIsLoggedIn}
+          favouriteRestaurants={favouriteRestaurants}
+          setFavouriteRestaurants={setFavouriteRestaurants}
+          cart={cart}
+          setCart={setCart}
+        />}>          
+          {/* Index/Home */}
+          <Route index element={<Home />} />
+
+          {/* Profile redirection */}
+          <Route path="profile" element={redirectDashboard()} />
+
+          {/* Other public routes */}
+          <Route path="restaurant/:id" element={<Restaurant />} />
+          <Route path="cart" element={<Cart />} />
+          <Route path="payment" element={<Payment />} />
+
+          {/* Courier routes nested */}
+          <Route path="courier" element={<CourierDashboard setIsLoggedIn={setIsLoggedIn} />}>
+            <Route index element={<Navigate to="orders" replace />} />
+            <Route path="orders"  element={<CourierOrders />} />
+            <Route path="profile" element={<CourierProfile setIsLoggedIn={setIsLoggedIn} />} />
+          </Route>
+
+          {/* Restaurant & Admin profile */}
+          <Route path="restaurant/profile" element={<RestaurantProfile />} />
+          <Route path="admin-profile" element={<AdminPage />} />
         </Route>
 
-        <Route
-          path="/login"
-          element={<Login setIsLoggedIn={setIsLoggedIn} />}
-        />
-        <Route path="/signup" element={<SignUp />} />
-        <Route path="/change-password" element={<ChangePassword />} />
-        <Route path="/courier-profile" element={<CourierProfile />} />
-        <Route path="/restaurant-profile" element={<RestaurantProfile />} />
-        <Route path="/admin-profile" element={<AdminPage />} />
-        <Route path="reset-password"  element={<ResetPassword />} />
+        {/* Auth & utility */}
+        <Route path="login"          element={<Login setIsLoggedIn={setIsLoggedIn} />} />
+        <Route path="signup"         element={<SignUp />} />
+        <Route path="change-password"element={<ChangePassword />} />
+        <Route path="reset-password" element={<ResetPassword />} />
+        {/* Redirect old courier-profile */}
+        <Route path="courier-profile" element={<Navigate to="/courier/profile" replace />} />
+        {/* Fallbacks */}
+        <Route path="restaurant-profile" element={<Navigate to="/restaurant/profile" replace />} />
+        <Route path="admin-profile"      element={<Navigate to="/admin-profile" replace />} />
       </Routes>
     </Router>
   );
