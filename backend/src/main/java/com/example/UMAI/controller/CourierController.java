@@ -16,6 +16,7 @@ import java.util.List;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/courier")
@@ -67,7 +68,7 @@ public class CourierController {
             if (courier.getStatus() != null) {
                 existingCustomer.setStatus(courier.getStatus());
             }
-            courierService.saveCourier(existingCustomer);
+            courierService.updateCourier(existingCustomer);
             return ResponseEntity.ok(existingCustomer);
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Courier not found");
@@ -124,7 +125,7 @@ public class CourierController {
         Order o = opt.get();
         o.setCourier(null);
         o.setStatus("being prepared");
-        o.setRejectedBy(rejectingCourier);
+        o.setRejectedBy(Set.of(rejectingCourier));
         orderService.saveOrder(o);
         return ResponseEntity.ok(o);
     }

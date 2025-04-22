@@ -6,7 +6,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -49,10 +51,10 @@ public class Order {
 
     @Column(name = "total_price")
     private double totalPrice; // Total price of the order
-    
-    @ManyToOne
-    @JoinColumn(name = "rejected_by_courier_id")
-    private Courier rejectedBy;
+
+    @ManyToMany
+    @JoinTable(name = "order_rejections", joinColumns = @JoinColumn(name = "order_id"), inverseJoinColumns = @JoinColumn(name = "courier_id"))
+    private Set<Courier> rejectedBy = new HashSet<>();
 
     public void calculateTotalPrice() {
         this.totalPrice = items.stream()

@@ -15,7 +15,8 @@ const Layout = ({
 }) => {
   const { data: restaurants, error, isLoading } = useGetAllRestaurantsQuery();
   const [filteredRestaurants, setFilteredRestaurants] = useState([]);
-
+  const user = JSON.parse(localStorage.getItem("user")) || {};
+  const userRole = user.role;
   const handleSearch = (query) => {
     if (!query || !restaurants) {
       setFilteredRestaurants([]); // Clear filter if empty
@@ -42,9 +43,20 @@ const Layout = ({
 
   return (
     <div>
-      <Link to="/" className="header-text">
-        umai
-      </Link>
+      {userRole === "COURIER" ? (
+        // inactive header
+        <span
+          className="header-text"
+          style={{cursor: "default" }}
+          title="Home disabled for couriers"
+        >
+          umai
+        </span>
+      ) : (
+        <Link to="/" className="header-text">
+          umai
+        </Link>
+      )}
       <SearchBar
         isLoggedIn={isLoggedIn}
         setIsLoggedIn={setIsLoggedIn}

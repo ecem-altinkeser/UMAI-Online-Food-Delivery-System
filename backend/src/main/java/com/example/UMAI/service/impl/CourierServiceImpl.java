@@ -21,6 +21,11 @@ public class CourierServiceImpl implements CourierService {
     }
 
     @Override
+    public Courier updateCourier(Courier courier) {
+        return courierRepository.save(courier);
+    }
+
+    @Override
     public Courier findCourier(Long id) {
         return courierRepository.findById(id).orElse(null);
     }

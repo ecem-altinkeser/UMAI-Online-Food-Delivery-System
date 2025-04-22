@@ -1,6 +1,7 @@
 package com.example.UMAI.model.entity;
 
 import java.time.Instant;
+import java.util.HashSet;
 import java.util.List;
 import com.example.UMAI.model.enums.Role;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -8,6 +9,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import java.util.Set;
 
 @Entity
 @Data
@@ -60,6 +62,9 @@ public class Courier {
 
     @Column(name = "reset_password_expires_at")
     private Instant resetPasswordExpiresAt;
+
+    @ManyToMany(mappedBy = "rejectedBy")
+    private Set<Order> rejectedOrders = new HashSet<>();
 
     @Enumerated(EnumType.STRING)
     private Role role = Role.COURIER;

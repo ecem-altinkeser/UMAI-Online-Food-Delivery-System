@@ -14,4 +14,5 @@ public interface CourierService {
     void createPasswordResetToken(String email, String token, Instant expiresAt);
     public Optional<Courier> getByResetToken(String token);
     public void clearPasswordResetToken(Courier c);
+    public Courier updateCourier(Courier courier);
 }

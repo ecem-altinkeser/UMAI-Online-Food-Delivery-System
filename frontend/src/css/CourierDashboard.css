@@ -1,0 +1,11 @@
+/* src/pages/CourierDashboard.css */
+.courier-dashboard {
+    display: flex;
+    min-height: 100vh;
+  }
+  
+  .courier-content {
+    flex: 1;
+    padding: 2rem;
+  }
+  
