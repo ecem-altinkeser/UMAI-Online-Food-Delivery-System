@@ -9,6 +9,11 @@ public interface OrderService {
     Order findOrder(Long id);
     List<Order> getOrdersByCustomerId(Long customerId);
     Order saveOrder(Order order);
+    void deleteOrder(Long id);
+    List<Order> getOrdersByRestaurantId(Long restaurantId);
+
+
     List<Order> getOrdersForCourier(Long courierId);
     Optional<Order> getById(Long orderId);
+    
 }

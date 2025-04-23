@@ -214,3 +214,28 @@ const RestaurantProfile = () => {
 };
 
 export default RestaurantProfile;
+//restaurant gelen orderı confirm iptal edebilir veya kurye atayabilir 
+//bu order statuslere göre kontrol edilecek NOT RESTAURANT KURYE ATATIDIĞINDA 
+// LOOKING_FOR_COURIER STATUSU YOLLANACAK .COURIER_REJECTED ve COURIER_ASSIGNED statusleri kurye veriyor burayla ilgisi yok
+
+
+/*BACKENDDEKİ STATUS DEĞİŞİMLERİ
+ private boolean isValidStatusTransition(String currentStatus, String newStatus) {
+        // Define valid transitions based on your business logic
+        //LOOKING FOR COURUIER STATUSU KURYE ATA BUTONUNA TIKLAYINCA OLUR SIPARISI KURYE ATANDI STATUSUNU VEREN KURYEDIR 
+        switch (currentStatus) {
+            case "PENDING":
+                return newStatus.equals("CONFIRMED") || newStatus.equals("CANCELED");
+            case "CONFIRMED":
+                return newStatus.equals("LOOKING_FOR_COURIER") || newStatus.equals("CANCELED");
+            case "COURIER_REJECTED":
+                return newStatus.equals("LOOKING_FOR_COURIER") || newStatus.equals("CANCELED");
+            case "COURIER_ASSIGNED":
+                return newStatus.equals("PREPARING") ;
+            case "PREPARING":
+                return newStatus.equals("READY_FOR_PICKUP");
+            case "READY_FOR_PICKUP":
+                return newStatus.equals("ON_THE_WAY");
+            default:
+                System.out.println(String.format("Invalid transition: current status: %s", currentStatus));
+                return false; // Invalid transition */

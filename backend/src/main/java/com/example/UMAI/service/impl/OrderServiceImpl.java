@@ -44,6 +44,15 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    public void deleteOrder(Long id) {
+        orderRepository.deleteById(id);
+    }
+    @Override
+    public List<Order> getOrdersByRestaurantId(Long restaurantId) {
+        return orderRepository.findByRestaurantId(restaurantId);
+    }
+
+    @Override
     public List<Order> getOrdersForCourier(Long courierId) {
         return orderRepository.findByCourierId(courierId);
     }
