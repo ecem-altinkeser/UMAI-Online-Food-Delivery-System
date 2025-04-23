@@ -81,13 +81,19 @@ public class CourierController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body("Courier not found");
         }
-        List<Order> orders = orderService.getOrdersForCourier(courierId);
+        List<Order> orders =  orderService.getAllOrders().stream()
+        .filter(order -> "COURIER_ASSIGNED".equals(order.getStatus()) && 
+                (order.getCourier().getId().equals(courierId)))
+        .toList();
+        
         return ResponseEntity.ok(orders);
     }
 
     // Kurye için gelen sipariş taleplerini alır (LOOKING_FOR_COURIER durumunda)
     @GetMapping("/{courierId}/order-requests")
     public ResponseEntity<?> getOrderRequests(@PathVariable Long courierId) {
+        System.out.println("getOrderRequests çalıştı");
+
         Courier courier = courierService.findCourier(courierId);
         if (courier == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
@@ -95,17 +101,14 @@ public class CourierController {
         }
         
         // Kurye için henüz kabul edilmemiş sipariş isteklerini getir
-        //AŞAĞIDAKİ FİLTRELEME GEREKSİZ?? ÇÜNKÜ 1 KERE REJECT EDENE TEKRAR ATANMIYOR
-        // .filter(order -> order.getRejectedBy() == null || !order.getRejectedBy().getId().equals(courierId)) 
-
-        List<Order> orderRequests = orderService.getAllOrders().stream()
+        List<Order> orderRequests = orderService.getOrdersForCourier(courierId).stream()
                 .filter(order -> "LOOKING_FOR_COURIER".equals(order.getStatus()))
                 .toList();
-                
+    
         return ResponseEntity.ok(orderRequests);
     }
 
-    @PutMapping("/{courierId}/orders/{orderId}/accept")
+    @PutMapping("/{courierId}/order-requests/{orderId}/accept")
     public ResponseEntity<?> acceptOrder(
             @PathVariable Long courierId,
             @PathVariable Long orderId) {
@@ -137,14 +140,14 @@ public class CourierController {
         */
         
         // Siparişi kabul et
-        order.setCourier(courier);
+        //order.setCourier(courier); zaten yapıldı
         order.setStatus("COURIER_ASSIGNED");
         Order updatedOrder = orderService.saveOrder(order);
         
         return ResponseEntity.ok(updatedOrder);
     }
 
-    @PutMapping("/{courierId}/orders/{orderId}/reject")
+    @PutMapping("/{courierId}/order-requests/{orderId}/reject")
     public ResponseEntity<?> rejectOrder(
             @PathVariable Long courierId,
             @PathVariable Long orderId) {

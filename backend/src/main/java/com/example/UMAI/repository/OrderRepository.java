@@ -14,6 +14,9 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     @Query("SELECT o FROM Order o WHERE o.courier.id = :courierId")
     List<Order> findByCourierId(@Param("courierId") Long courierId);
 
+    List<Order> findAll(); 
+
+
     
 
 }
