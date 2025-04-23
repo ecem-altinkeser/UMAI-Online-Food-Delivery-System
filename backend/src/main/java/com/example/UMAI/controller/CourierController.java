@@ -12,10 +12,14 @@ import com.example.UMAI.model.entity.Courier;
 import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.service.interfaces.OrderService;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import java.util.List;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import com.example.UMAI.model.dto.CourierAvailabilityDTO;
+import com.example.UMAI.model.dto.OrderResponseDTO;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/courier")
@@ -81,7 +85,11 @@ public class CourierController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body("Courier not found");
         }
-        List<Order> orders = orderService.getOrdersForCourier(courierId);
+        List<Order> orders =  orderService.getAllOrders().stream()
+        .filter(order -> "COURIER_ASSIGNED".equals(order.getStatus()) && 
+                (order.getCourier().getId().equals(courierId)))
+        .toList();
+        
         return ResponseEntity.ok(orders);
     }
 
@@ -93,16 +101,26 @@ public class CourierController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body("Courier not found");
         }
-        
-        // Kurye için henüz kabul edilmemiş sipariş isteklerini getir
-        //AŞAĞIDAKİ FİLTRELEME GEREKSİZ?? ÇÜNKÜ 1 KERE REJECT EDENE TEKRAR ATANMIYOR
-        // .filter(order -> order.getRejectedBy() == null || !order.getRejectedBy().getId().equals(courierId)) 
 
-        List<Order> orderRequests = orderService.getAllOrders().stream()
-                .filter(order -> "LOOKING_FOR_COURIER".equals(order.getStatus()))
-                .toList();
-                
-        return ResponseEntity.ok(orderRequests);
+        // Kurye için henüz kabul edilmemiş sipariş isteklerini getir
+        /*List<Order> orderRequests = orderService.getOrdersForCourier(courierId).stream()
+        .filter(order -> "LOOKING_FOR_COURIER".equals(order.getStatus()))
+        .toList();*/
+        
+        List<OrderResponseDTO> dtos = orderService.getAllOrders().stream()
+            .filter(o -> "LOOKING_FOR_COURIER".equals(o.getStatus()))
+            .filter(o -> o.getCourier() == null)
+            .map(o -> new OrderResponseDTO(
+                o.getId(),
+                o.getOrderTime(),
+                o.getStatus(),
+                o.getCustomer().getAddress(),
+                o.getTotalPrice()
+            ))
+            .collect(Collectors.toList());    
+
+
+        return ResponseEntity.ok(dtos);
     }
 
     @PutMapping("/{courierId}/orders/{orderId}/accept")
@@ -114,33 +132,35 @@ public class CourierController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body("Courier not found");
         }
-        
+
         Optional<Order> opt = orderService.getById(orderId);
         if (opt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body("Order not found");
         }
-        
+
         Order order = opt.get();
-        
+
         // Sipariş kabul edilebilir durumda mı kontrol et
         if (!"LOOKING_FOR_COURIER".equals(order.getStatus())) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Order is not in LOOKING_FOR_COURIER status");
         }
-        
-        /*/ Kurye bu siparişi daha önce reddetmiş mi? Zaten status check ediliyor
-        if (order.getRejectedBy() != null && order.getRejectedBy().getId().equals(courierId)) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                    .body("You have previously rejected this order");
-        }
-        */
-        
+
+        /*
+         * / Kurye bu siparişi daha önce reddetmiş mi? Zaten status check ediliyor
+         * if (order.getRejectedBy() != null &&
+         * order.getRejectedBy().getId().equals(courierId)) {
+         * return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+         * .body("You have previously rejected this order");
+         * }
+         */
+
         // Siparişi kabul et
         order.setCourier(courier);
         order.setStatus("COURIER_ASSIGNED");
         Order updatedOrder = orderService.saveOrder(order);
-        
+
         return ResponseEntity.ok(updatedOrder);
     }
 
@@ -153,7 +173,7 @@ public class CourierController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body("Order not found");
         }
-        
+
         Courier rejectingCourier = courierService.findCourier(courierId);
         if (rejectingCourier == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
@@ -161,19 +181,19 @@ public class CourierController {
         }
 
         Order order = opt.get();
-        
+
         // Sadece LOOKING_FOR_COURIER durumundaki siparişler reddedilebilir
         if (!"LOOKING_FOR_COURIER".equals(order.getStatus())) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Order is not in LOOKING_FOR_COURIER status");
         }
-        
+
         // Siparişi reddet ve durumunu COURIER_REJECTED olarak güncelle
         order.setCourier(null);
         order.setStatus("COURIER_REJECTED");
         order.addRejectedCourier(rejectingCourier);
         Order updatedOrder = orderService.saveOrder(order);
-        
+
         return ResponseEntity.ok(updatedOrder);
     }
 
@@ -186,22 +206,87 @@ public class CourierController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body("Order not found");
         }
-        
+
         Order order = opt.get();
         if (order.getCourier() == null || !order.getCourier().getId().equals(courierId)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                     .body("You are not assigned to this order");
         }
-        
+
         // Sadece ON_THE_WAY durumundaki siparişler teslim edilebilir
         if (!"ON_THE_WAY".equals(order.getStatus())) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body("Order is not in ON_THE_WAY status");
         }
-        
+
         order.setStatus("DELIVERED");
         Order updatedOrder = orderService.saveOrder(order);
-        
+
         return ResponseEntity.ok(updatedOrder);
     }
+
+    @PutMapping("/{courierId}/availability")
+    public ResponseEntity<?> setAvailability(@PathVariable Long courierId, @RequestBody CourierAvailabilityDTO dto) {
+        if (!courierId.equals(dto.getCourierId())) {
+            return ResponseEntity.badRequest().build();
+        }
+    
+        Courier c = courierService.findCourier(courierId);
+        if (c == null) {
+            return ResponseEntity.notFound().build();
+        }
+    
+        c.setAvailable(dto.isAvailable());
+        courierService.updateCourier(c);
+    
+        // return the new availability
+        Map<String,Boolean> resp = Map.of("available", c.isAvailable());
+        return ResponseEntity.ok(resp);
+    }
+
+    @GetMapping("/{courierId}/availability")
+    public ResponseEntity<?> getAvailability(@PathVariable Long courierId) {
+        Courier c = courierService.findCourier(courierId);
+        if (c == null)
+            return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(c.isAvailable());
+    }
+    
+    @PutMapping("/{courierId}/orders/{orderId}/on-the-way")
+    public ResponseEntity<?> startDelivery(
+            @PathVariable Long courierId,
+            @PathVariable Long orderId) {
+
+        // 1) Verify courier exists
+        Courier courier = courierService.findCourier(courierId);
+        if (courier == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                                 .body("Courier not found");
+        }
+
+        // 2) Load the order
+        Optional<Order> opt = orderService.getById(orderId);
+        if (opt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                                 .body("Order not found");
+        }
+        Order order = opt.get();
+
+        // 3) Make sure this courier is assigned and status is COURIER_ASSIGNED
+        if (order.getCourier() == null || !order.getCourier().getId().equals(courierId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                                 .body("You are not assigned to this order");
+        }
+        if (!"COURIER_ASSIGNED".equals(order.getStatus())) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                                 .body("Order must be in COURIER_ASSIGNED status");
+        }
+
+        // 4) Update status and save
+        order.setStatus("ON_THE_WAY");
+        Order updated = orderService.saveOrder(order);
+
+        return ResponseEntity.ok(updated);
+    }
+
 }

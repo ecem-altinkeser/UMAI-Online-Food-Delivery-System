@@ -228,7 +228,7 @@ public ResponseEntity<?> getAvailableCouriersForOrder(@PathVariable Long restaur
     
     // Get available couriers that have not rejected this order
     List<Courier> allAvailableCouriers = courierService.fetchAllCouriers().stream()
-            .filter(courier -> "available".equals(courier.getStatus()))
+            .filter(courier -> courier.isAvailable())
             .toList();
     
     // Filter out couriers who have rejected this order
@@ -275,7 +275,7 @@ public ResponseEntity<?> assignCourierToOrder(
     }
     
     // Verify courier is available
-    if (!"available".equals(courier.getStatus())) {
+    if (!courier.isAvailable()) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Selected courier is not available");
     }
     
@@ -291,6 +291,7 @@ public ResponseEntity<?> assignCourierToOrder(
     // Assign courier and update status to LOOKING_FOR_COURIER
     // Not setting the courier yet, as the courier must first accept the assignment
     order.setStatus("LOOKING_FOR_COURIER");
+    order.setCourier(courier);
     Order updatedOrder = orderService.saveOrder(order);
     
     return new ResponseEntity<>(updatedOrder, HttpStatus.OK);
