@@ -67,7 +67,7 @@ public class CourierController {
             if (courier.getStatus() != null) {
                 existingCustomer.setStatus(courier.getStatus());
             }
-            courierService.saveCourier(existingCustomer);
+            courierService.updateCourier(existingCustomer);
             return ResponseEntity.ok(existingCustomer);
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Courier not found");

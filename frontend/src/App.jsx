@@ -40,10 +40,10 @@ const App = () => {
 
   const redirectDashboard = () => {
     if (!isLoggedIn) return <Navigate to="/login" replace />;
-    if (userRole === "COURIER")    return <Navigate to="/courier/orders" replace />;
+    if (userRole === "COURIER") return <Navigate to="/courier/orders" replace />;
     if (userRole === "RESTAURANT") return <Navigate to="/restaurant/profile" replace />;
-    if (userRole === "CUSTOMER")   return <Navigate to="/profile" replace />;
-    if (userRole === "ADMIN")      return <Navigate to="/admin-profile" replace />;
+    if (userRole === "CUSTOMER") return <Navigate to="/profile" replace />;
+    if (userRole === "ADMIN") return <Navigate to="/admin-profile" replace />;
     return <Navigate to="/" replace />;
   };
 
@@ -58,12 +58,19 @@ const App = () => {
           setFavouriteRestaurants={setFavouriteRestaurants}
           cart={cart}
           setCart={setCart}
-        />}>          
+        />}>
           {/* Index/Home */}
           <Route index element={<Home />} />
 
-          {/* Profile redirection */}
-          <Route path="profile" element={redirectDashboard()} />
+          {/* Customer profile (only renders the form) */}
+          <Route
+            path="profile"
+            element={
+              isLoggedIn && userRole === "CUSTOMER"
+                ? <CustomerProfile setIsLoggedIn={setIsLoggedIn} />
+                : <Navigate to="/login" replace />
+            }
+          />
 
           {/* Other public routes */}
           <Route path="restaurant/:id" element={<Restaurant />} />
@@ -73,7 +80,7 @@ const App = () => {
           {/* Courier routes nested */}
           <Route path="courier" element={<CourierDashboard setIsLoggedIn={setIsLoggedIn} />}>
             <Route index element={<Navigate to="orders" replace />} />
-            <Route path="orders"  element={<CourierOrders />} />
+            <Route path="orders" element={<CourierOrders />} />
             <Route path="profile" element={<CourierProfile setIsLoggedIn={setIsLoggedIn} />} />
           </Route>
 
@@ -83,15 +90,15 @@ const App = () => {
         </Route>
 
         {/* Auth & utility */}
-        <Route path="login"          element={<Login setIsLoggedIn={setIsLoggedIn} />} />
-        <Route path="signup"         element={<SignUp />} />
-        <Route path="change-password"element={<ChangePassword />} />
+        <Route path="login" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
+        <Route path="signup" element={<SignUp />} />
+        <Route path="change-password" element={<ChangePassword />} />
         <Route path="reset-password" element={<ResetPassword />} />
         {/* Redirect old courier-profile */}
         <Route path="courier-profile" element={<Navigate to="/courier/profile" replace />} />
         {/* Fallbacks */}
         <Route path="restaurant-profile" element={<Navigate to="/restaurant/profile" replace />} />
-        <Route path="admin-profile"      element={<Navigate to="/admin-profile" replace />} />
+        <Route path="admin-profile" element={<Navigate to="/admin-profile" replace />} />
       </Routes>
     </Router>
   );
