@@ -157,4 +157,10 @@ const Cart = () => {
   );
 };
 
+
+
+
+// SİPARİŞ OLUŞTURMA İŞLEMLERİ TAMAMEN CARTTAN PAYMENTA ALINACAK
+// SİİPARİŞ OLUŞTURAN YENİ PATH BACKENDDE ŞÖYLE @PostMapping("/payment-process")
+
 export default Cart;

@@ -12,6 +12,8 @@ public class OrderRequestDTO {
     private Long customerId;
     private Long restaurantId;
     private List<OrderItemRequestDTO> items;
+    private PaymentDTO paymentDetails;
+    //boolean pay? eklenebilir bunu yaparsan order controllerda null check yerine boolean check yapabilirsin
 
     
 }

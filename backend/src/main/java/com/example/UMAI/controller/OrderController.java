@@ -5,10 +5,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import com.example.UMAI.model.entity.Payment;
+import com.example.UMAI.model.dto.PaymentDTO;
+import com.example.UMAI.service.interfaces.PaymentService;
+import java.time.LocalDateTime;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,6 +27,7 @@ import com.example.UMAI.model.entity.Customer;
 import com.example.UMAI.model.entity.MenuItem;
 import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.model.entity.OrderItem;
+import com.example.UMAI.model.entity.Payment;
 import com.example.UMAI.model.entity.Restaurant;
 import com.example.UMAI.service.interfaces.CustomerService;
 import com.example.UMAI.service.interfaces.MenuItemService;
@@ -40,6 +46,7 @@ public class OrderController {
     private final CustomerService customerService;
     private final RestaurantService restaurantService;
     private final MenuItemService menuItemService;
+    private final PaymentService paymentService;
 
     @GetMapping("/all")
     public ResponseEntity<List<Order>> getAllOrders() {
@@ -63,14 +70,13 @@ public class OrderController {
         return new ResponseEntity<>(orders, HttpStatus.OK);
     }
 
-    @PostMapping("/create")
-    public ResponseEntity<?> createOrder(@RequestBody OrderRequestDTO orderRequestDTO) {
-        System.out.println("Request geldi: " + orderRequestDTO);
-        Customer customer = customerService.findCustomer(orderRequestDTO.getCustomerId());
-        
 
+    //order oluşturma artık böyle olacak!!!!!
+    @PostMapping("/payment-process")
+    public ResponseEntity<?> saveOrder(@RequestBody OrderRequestDTO orderRequestDTO) {
+        System.out.println("Request received: " + orderRequestDTO);
+        Customer customer = customerService.findCustomer(orderRequestDTO.getCustomerId());
         Restaurant restaurant = restaurantService.findRestaurant(orderRequestDTO.getRestaurantId());
-        
 
         if (orderRequestDTO.getItems() == null || orderRequestDTO.getItems().isEmpty()) {
             return ResponseEntity.badRequest().body("Cart is empty");
@@ -87,13 +93,13 @@ public class OrderController {
         for (OrderItemRequestDTO itemDTO : orderRequestDTO.getItems()) {
             Optional<MenuItem> menuItemOpt = menuItemService.findMenuItem(itemDTO.getMenuItemId());
             if (menuItemOpt.isEmpty()) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Menu item cannot be found" + itemDTO.getMenuItemId());
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Menu item cannot be found: " + itemDTO.getMenuItemId());
             }
 
             MenuItem menuItem = menuItemOpt.get();
 
             if (menuItem.getRestaurant() == null || !menuItem.getRestaurant().getId().equals(restaurant.getId())) {
-                return ResponseEntity.badRequest().body("Menu item does not belong to the restaurant" + menuItem.getName());
+                return ResponseEntity.badRequest().body("Menu item does not belong to the restaurant: " + menuItem.getName());
             }
 
             OrderItem orderItem = new OrderItem();
@@ -107,7 +113,47 @@ public class OrderController {
         order.setItems(orderItems);
         order.calculateTotalPrice();
 
+        // Save the order first
         Order savedOrder = orderService.saveOrder(order);
+    //****************************** */
+        // Process payment based on payment details in the DTO
+        if (orderRequestDTO.getPaymentDetails() != null) { //null check mi daha iyi boolean mı?
+            Payment payment = paymentService.processPayment(
+                orderRequestDTO.getPaymentDetails().getCardNumber(),
+                orderRequestDTO.getPaymentDetails().getCardholderName(),
+                orderRequestDTO.getPaymentDetails().getExpirationDate(),
+                orderRequestDTO.getPaymentDetails().getCvcCode(),
+                savedOrder
+            );
+            
+            // Update order status after successful payment
+            savedOrder.setPrepaid(true);
+            savedOrder = orderService.saveOrder(savedOrder);
+        }
+    //****************************** */  
         return new ResponseEntity<>(savedOrder, HttpStatus.CREATED);
     }
+
+
+    @DeleteMapping("/{id}/cancel")
+    public ResponseEntity<?> cancelOrder(@PathVariable Long id) {
+        Order order = orderService.findOrder(id);
+        
+        if (order == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Order not found");
+        }
+        
+        // Sadece PENDING durumundaki siparişler iptal edilebilir
+        if (!"PENDING".equals(order.getStatus())) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Only orders in PENDING status can be cancelled");
+        }
+        
+        // Siparişi sil
+        orderService.deleteOrder(id);
+        
+        return ResponseEntity.ok().body("Order successfully cancelled");
+    }
+   
+   
+    
 }

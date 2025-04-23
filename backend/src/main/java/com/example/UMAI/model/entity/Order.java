@@ -6,9 +6,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -28,6 +27,11 @@ public class Order {
 
     @Column(name = "status")
     private String status;
+
+    //müsterinin sipariş vermeden önce mi ödediğini yoksa kapıda mı ödeyeceğini kontrol etmek için paid statuse gerek yok
+    @Column(name = "prepaid")
+    private boolean prepaid =false;
+
 
     @ManyToOne
     @JoinColumn(name = "customer_id")
@@ -49,12 +53,35 @@ public class Order {
     @JsonIgnore
     private List<Review> reviews;
 
+    @OneToOne(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private Payment payment;
+
     @Column(name = "total_price")
     private double totalPrice; // Total price of the order
+    
+    @Column(name = "is_refund_requested")
+    private boolean isRefundRequested = false;
+    
+    @Column(name = "refund_reason")
+    private String refundReason;
+
+    @Column(name = "refund_status")
+    private String refundStatus;
 
     @ManyToMany
-    @JoinTable(name = "order_rejections", joinColumns = @JoinColumn(name = "order_id"), inverseJoinColumns = @JoinColumn(name = "courier_id"))
-    private Set<Courier> rejectedBy = new HashSet<>();
+    @JoinTable(
+        name="order_rejected_by",
+        joinColumns=@JoinColumn(name="order_id"),
+        inverseJoinColumns=@JoinColumn(name="courier_id")
+    )
+    private List<Courier> rejectedBy = new ArrayList<>();
+
+    public void addRejectedCourier(Courier courier) {
+        if (!rejectedBy.contains(courier)) {
+            rejectedBy.add(courier);
+        }
+    }
 
     public void calculateTotalPrice() {
         this.totalPrice = items.stream()
