@@ -137,3 +137,70 @@
     background-color: #e04e4e;
 }
 
+.customer-sidebar {
+    position: fixed;         /* Ekranda sabit kalır */
+    top: 55%;                /* Sayfanın ortası */
+    left: 0;                 /* En sol */
+    transform: translateY(-50%);  /* Dikey ortalama */
+    height: 800px;
+    width: 220px;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Align sidebar content to the left */
+    /* Removed background color */
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+  }
+  
+  .customer-sidebar h2 {
+    margin-bottom: 1rem;
+    text-align: left; /* Align the title to the left */
+    padding-left: 20px;
+  }
+  
+  .customer-tab-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .customer-tab-buttons button {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    padding: 8px 39px;
+    width: 100%;
+    cursor: pointer;
+    background-color: #a600ff; /* Fallback color */
+    transition: background-image 0.3s ease; /* Smooth transition if desired */
+  }
+  
+  .customer-tab-buttons button:hover {
+    background-image: url('../assets/p-food1.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .customer-content {
+    margin-left: 220px; /* Sidebar width plus small gap */
+    padding: 2rem;
+  }
+  
+  .customer-page .section-divider {
+    width: 100%;
+    border: none;
+    height: 1px;
+    background-color: #cccccc;
+    margin: 20px auto; /* adds space around the line */
+  }
+  
+  .customer-page .customer-panel-section-divider {
+    width: 100%;
+    border: none;
+    height: 1px;
+    background-color: #000000;
+    margin: 30px auto; /* adds space around the line */
+  }

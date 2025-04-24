@@ -13,7 +13,7 @@ const Cart = () => {
   const cartRestaurantId = cart.length > 0 ? cart[0].restaurantId : null;
   console.log("User:", user);
   console.log("Customer ID:", customerId);
-  
+
   useEffect(() => {
     // Eğer kullanıcı giriş yapmamışsa, login sayfasına yönlendir
     if (!user) {
@@ -69,9 +69,7 @@ const Cart = () => {
     }
 
     try {
-      
-
-      if (!cart.every(item => item.restaurantId === cartRestaurantId)) {
+      if (!cart.every((item) => item.restaurantId === cartRestaurantId)) {
         alert("All items must be from the same restaurant");
         return;
       }
@@ -79,27 +77,26 @@ const Cart = () => {
       const orderData = {
         customerId: customerId,
         restaurantId: cartRestaurantId,
-        items: cart.map(item => ({
+        items: cart.map((item) => ({
           menuItemId: item.id,
-          quantity: item.quantity
-          
-        }))
+          quantity: item.quantity,
+        })),
       };
-      console.log("customerId type:", typeof customerId);  // Veri tipi kontrolü
+      console.log("customerId type:", typeof customerId); // Veri tipi kontrolü
       console.log("restaurantId type:", typeof restaurantId);
 
       setIsLoading(true);
 
-      const response = await fetch('http://localhost:8080/api/order/create', {
-        method: 'POST',
+      const response = await fetch("http://localhost:8080/api/order/create", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(orderData),
       });
 
       if (!response.ok) {
-        throw new Error('Server responded with an error');
+        throw new Error("Server responded with an error");
       }
 
       const data = await response.json();
@@ -126,7 +123,7 @@ const Cart = () => {
               <img src={item.image} alt={item.name} />
               <div className="cart-item-details">
                 <span className="cart-item-name">{item.name}</span>
-                <p className="cart-item-price">${item.price}</p>
+                <p className="cart-item-price">${item.price * item.quantity}</p>
                 <div className="cart-item-quantity">
                   <button onClick={() => decreaseQuantity(item.id)}>-</button>
                   <span>Quantity: {item.quantity}</span>
@@ -146,19 +143,12 @@ const Cart = () => {
       <div className="total-price">
         <p>Total Price: ${totalPrice.toFixed(2)}</p>
       </div>
-      <button
-        className="pay-btn"
-        onClick={handleCheckout}
-        disabled={isLoading}
-      >
+      <button className="pay-btn" onClick={handleCheckout} disabled={isLoading}>
         {isLoading ? "Processing..." : "Check out"}
       </button>
     </div>
   );
 };
-
-
-
 
 // SİPARİŞ OLUŞTURMA İŞLEMLERİ TAMAMEN CARTTAN PAYMENTA ALINACAK
 // SİİPARİŞ OLUŞTURAN YENİ PATH BACKENDDE ŞÖYLE @PostMapping("/payment-process")
