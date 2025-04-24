@@ -1,6 +1,6 @@
 // src/components/Layout.jsx
 import React, { useState } from "react";
-import { Outlet, Link } from "react-router-dom";
+import { Outlet, Link, useLocation } from "react-router-dom";
 import SearchBar from "./SearchBar";
 import "../css/App.css";
 import { useGetAllRestaurantsQuery } from "../store";
@@ -13,52 +13,37 @@ const Layout = ({
   cart,
   setCart,
 }) => {
-  const { data: restaurants, error, isLoading } = useGetAllRestaurantsQuery();
+  const { data: restaurants = [] } = useGetAllRestaurantsQuery();
   const [filteredRestaurants, setFilteredRestaurants] = useState([]);
   const user = JSON.parse(localStorage.getItem("user")) || {};
   const userRole = user.role;
+
+  const location = useLocation();
+  const isDashboard =
+    location.pathname.startsWith("/courier") ||
+    location.pathname.startsWith("/restaurant");
+
   const handleSearch = (query) => {
-    if (!query || !restaurants) {
-      setFilteredRestaurants([]); // Clear filter if empty
+    if (!query) {
+      setFilteredRestaurants([]);
       return;
     }
-
-    const lowerQuery = query.toLowerCase();
-
-    const filtered = restaurants.filter((restaurant) => {
-      const nameMatch = restaurant.restaurantName.toLowerCase().includes(lowerQuery);
-
-      // If cuisine is an array like: ['Japanese', 'Sushi']
-      const cuisineMatch = restaurant.cuisines?.some((cuisine) =>
-        cuisine.name.toLowerCase().includes(lowerQuery)
-      );
-
-      return nameMatch || cuisineMatch;
-    });
-
-    setFilteredRestaurants(filtered);
-    console.log(filtered);
+    const lower = query.toLowerCase();
+    setFilteredRestaurants(
+      restaurants.filter((r) => {
+        const nameMatch = r.restaurantName.toLowerCase().includes(lower);
+        const cuisineMatch = r.cuisines?.some((c) =>
+          c.name.toLowerCase().includes(lower)
+        );
+        return nameMatch || cuisineMatch;
+      })
+    );
   };
-
 
   return (
     <div>
-      {userRole === "COURIER" ? (
-        // inactive header
-        <span
-          className="header-text"
-          style={{ cursor: "default" }}
-          title="Home disabled for couriers"
-        >
-          umai
-        </span>
-
-      ) : userRole === "RESTAURANT" ? (
-        <span
-          className="header-text"
-          style={{ cursor: "default" }}
-          title="Home disabled for restaurants"
-        >
+      {userRole === "COURIER" || userRole === "RESTAURANT" ? (
+        <span className="header-text" style={{ cursor: "default" }}>
           umai
         </span>
       ) : (
@@ -66,13 +51,17 @@ const Layout = ({
           umai
         </Link>
       )}
+
+      {/* Always render buttons, but hide search input on dashboards */}
       <SearchBar
+        hideSearchBar={isDashboard}
         isLoggedIn={isLoggedIn}
         setIsLoggedIn={setIsLoggedIn}
         handleSearch={handleSearch}
         favouriteRestaurants={favouriteRestaurants}
         setFavouriteRestaurants={setFavouriteRestaurants}
       />
+
       <main>
         <Outlet
           context={{
@@ -83,7 +72,7 @@ const Layout = ({
             cart,
             setCart,
             restaurants,
-            filteredRestaurants
+            filteredRestaurants,
           }}
         />
       </main>

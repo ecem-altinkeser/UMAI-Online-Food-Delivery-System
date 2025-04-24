@@ -9,14 +9,21 @@ import java.util.Optional;
 
 public interface OrderService {
     List<Order> getAllOrders();
+
     Order findOrder(Long id);
+
     List<Order> getOrdersByCustomerId(Long customerId);
+
     Order saveOrder(Order order);
+
     void deleteOrder(Long id);
+
     List<Order> getOrdersByRestaurantId(Long restaurantId);
+
     List<Order> getOrdersForCourier(Long courierId);
+
     Optional<Order> getById(Long orderId);
-    
+
     /** Flip a courier’s available flag on/off */
     void setCourierAvailability(CourierAvailabilityDTO dto);
 
@@ -29,10 +36,11 @@ public interface OrderService {
     /** Orders this courier has explicitly rejected */
     List<Order> getRejectedOrders(Long courierId);
 
-    /** Move an order through COURIER_ASSIGNED → ON_THE_WAY → DELIVERED (or REJECTED) */
+    /**
+     * Move an order through COURIER_ASSIGNED → ON_THE_WAY → DELIVERED (or REJECTED)
+     */
     Order updateOrderStatus(
-        Long courierId,
-        Long orderId,
-        OrderStatusUpdateDTO dto
-    );
+            Long courierId,
+            Long orderId,
+            OrderStatusUpdateDTO dto);
 }

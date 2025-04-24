@@ -51,6 +51,7 @@ public class OrderServiceImpl implements OrderService {
     public void deleteOrder(Long id) {
         orderRepository.deleteById(id);
     }
+
     @Override
     public List<Order> getOrdersByRestaurantId(Long restaurantId) {
         return orderRepository.findByRestaurantId(restaurantId);
@@ -86,9 +87,8 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public List<Order> getAssignedOrders(Long courierId) {
         return orderRepository.findByCourierIdAndStatusIn(
-            courierId,
-            List.of("COURIER_ASSIGNED", "ON_THE_WAY")
-        );
+                courierId,
+                List.of("COURIER_ASSIGNED", "ON_THE_WAY"));
     }
 
     /** 4) Rejected by this courier */
@@ -99,14 +99,14 @@ public class OrderServiceImpl implements OrderService {
 
     /**
      * 5) Unified status update endpoint:
-     *    - COURIER_ASSIGNED → assign courier
-     *    - COURIER_REJECTED → clear courier + record rejection
-     *    - ON_THE_WAY, DELIVERED → just flip status
+     * - COURIER_ASSIGNED → assign courier
+     * - COURIER_REJECTED → clear courier + record rejection
+     * - ON_THE_WAY, DELIVERED → just flip status
      */
     @Override
     public Order updateOrderStatus(Long courierId, Long orderId, OrderStatusUpdateDTO dto) {
         Order o = orderRepository.findById(orderId)
-            .orElseThrow(() -> new RuntimeException("Order not found: " + orderId));
+                .orElseThrow(() -> new RuntimeException("Order not found: " + orderId));
         Courier c = courierService.findCourier(courierId);
         if (c == null) {
             throw new RuntimeException("Courier not found: " + courierId);

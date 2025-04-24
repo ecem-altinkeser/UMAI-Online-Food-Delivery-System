@@ -34,12 +34,10 @@ import com.example.UMAI.service.interfaces.MenuItemService;
 import com.example.UMAI.service.interfaces.OrderService;
 import com.example.UMAI.service.interfaces.RestaurantService;
 
-
-
 @RestController
 @RequestMapping("/api/order")
 @RequiredArgsConstructor
-@CrossOrigin(origins = {"http://localhost:5174", "http://localhost:5173", "http://localhost:3000"})
+@CrossOrigin(origins = { "http://localhost:5174", "http://localhost:5173", "http://localhost:3000" })
 public class OrderController {
 
     private final OrderService orderService;
@@ -70,8 +68,7 @@ public class OrderController {
         return new ResponseEntity<>(orders, HttpStatus.OK);
     }
 
-
-    //order oluşturma artık böyle olacak!!!!!
+    // order oluşturma artık böyle olacak!!!!!
     @PostMapping("/payment-process")
     public ResponseEntity<?> saveOrder(@RequestBody OrderRequestDTO orderRequestDTO) {
         System.out.println("Request received: " + orderRequestDTO);
@@ -93,13 +90,15 @@ public class OrderController {
         for (OrderItemRequestDTO itemDTO : orderRequestDTO.getItems()) {
             Optional<MenuItem> menuItemOpt = menuItemService.findMenuItem(itemDTO.getMenuItemId());
             if (menuItemOpt.isEmpty()) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Menu item cannot be found: " + itemDTO.getMenuItemId());
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body("Menu item cannot be found: " + itemDTO.getMenuItemId());
             }
 
             MenuItem menuItem = menuItemOpt.get();
 
             if (menuItem.getRestaurant() == null || !menuItem.getRestaurant().getId().equals(restaurant.getId())) {
-                return ResponseEntity.badRequest().body("Menu item does not belong to the restaurant: " + menuItem.getName());
+                return ResponseEntity.badRequest()
+                        .body("Menu item does not belong to the restaurant: " + menuItem.getName());
             }
 
             OrderItem orderItem = new OrderItem();
@@ -115,46 +114,41 @@ public class OrderController {
 
         // Save the order first
         Order savedOrder = orderService.saveOrder(order);
-    //****************************** */
+        // ****************************** */
         // Process payment based on payment details in the DTO
-        if (orderRequestDTO.getPaymentDetails() != null) { //null check mi daha iyi boolean mı?
+        if (orderRequestDTO.getPaymentDetails() != null) { // null check mi daha iyi boolean mı?
             Payment payment = paymentService.processPayment(
-                orderRequestDTO.getPaymentDetails().getCardNumber(),
-                orderRequestDTO.getPaymentDetails().getCardholderName(),
-                orderRequestDTO.getPaymentDetails().getExpirationDate(),
-                orderRequestDTO.getPaymentDetails().getCvcCode(),
-                savedOrder
-            );
-            
+                    orderRequestDTO.getPaymentDetails().getCardNumber(),
+                    orderRequestDTO.getPaymentDetails().getCardholderName(),
+                    orderRequestDTO.getPaymentDetails().getExpirationDate(),
+                    orderRequestDTO.getPaymentDetails().getCvcCode(),
+                    savedOrder);
+
             // Update order status after successful payment
             savedOrder.setPrepaid(true);
             savedOrder = orderService.saveOrder(savedOrder);
         }
-    //****************************** */  
+        // ****************************** */
         return new ResponseEntity<>(savedOrder, HttpStatus.CREATED);
     }
-
 
     @DeleteMapping("/{id}/cancel")
     public ResponseEntity<?> cancelOrder(@PathVariable Long id) {
         Order order = orderService.findOrder(id);
-        
+
         if (order == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Order not found");
         }
-        
+
         // Sadece PENDING durumundaki siparişler iptal edilebilir
         if (!"PENDING".equals(order.getStatus())) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Only orders in PENDING status can be cancelled");
         }
-        
+
         // Siparişi sil
         orderService.deleteOrder(id);
-        
+
         return ResponseEntity.ok().body("Order successfully cancelled");
     }
-    
-   
-   
-    
+
 }

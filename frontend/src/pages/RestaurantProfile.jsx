@@ -2,9 +2,9 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "../css/RestaurantProfile.css";
 
-// Backend URL'lerinizi belirleyin, artık Menü işlemleri için
+
 const API_BASE_URL = "http://localhost:8080/api/menu-items";
-// Sabit restaurantId; dinamik hale getirmek isterseniz uygun şekilde düzenleyin.
+
 const RESTAURANT_ID = JSON.parse(localStorage.getItem("user"))?.id;
 
 const RestaurantProfile = () => {
@@ -214,8 +214,8 @@ const RestaurantProfile = () => {
 };
 
 export default RestaurantProfile;
-//restaurant gelen orderı confirm iptal edebilir veya kurye atayabilir 
-//bu order statuslere göre kontrol edilecek NOT RESTAURANT KURYE ATATIDIĞINDA 
+//restaurant gelen orderı confirm iptal edebilir veya kurye atayabilir
+//bu order statuslere göre kontrol edilecek NOT RESTAURANT KURYE ATATIDIĞINDA
 // LOOKING_FOR_COURIER STATUSU YOLLANACAK .COURIER_REJECTED ve COURIER_ASSIGNED statusleri kurye veriyor burayla ilgisi yok
 
 
