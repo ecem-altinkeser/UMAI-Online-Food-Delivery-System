@@ -15,8 +15,13 @@ const cuisines = [
 const Home = () => {
   // 🔐 Simulate login state
   //const isLoggedIn = false; // Change to false to simulate logout
-  const { isLoggedIn, favouriteRestaurants, setFavouriteRestaurants, restaurants, filteredRestaurants } =
-    useOutletContext();
+  const {
+    isLoggedIn,
+    favouriteRestaurants,
+    setFavouriteRestaurants,
+    restaurants,
+    filteredRestaurants,
+  } = useOutletContext();
 
   //const { data: restaurants, error, isLoading } = useGetAllRestaurantsQuery();
   const [selectedCuisine, setSelectedCuisine] = useState(""); // Cuisine state
@@ -36,7 +41,9 @@ const Home = () => {
 
   const fetchActiveDiscount = async () => {
     try {
-      const res = await axios.get("http://localhost:8080/api/discount/active-discount");
+      const res = await axios.get(
+        "http://localhost:8080/api/discount/active-discount"
+      );
       if (res.data) {
         setDiscount(res.data);
       }
@@ -47,7 +54,9 @@ const Home = () => {
 
   useEffect(() => {
     if (discount) {
-      alert(`🎉 There is a ${discount.discountPercentage}% discount on all menus!`);
+      alert(
+        `🎉 There is a ${discount.discountPercentage}% discount on all menus!`
+      );
     }
   }, [discount]);
 
@@ -59,8 +68,7 @@ const Home = () => {
     if (restaurants) {
       if (filteredRestaurants.length != 0) {
         setSortedRestaurants(filteredRestaurants);
-      }
-      else {
+      } else {
         setSortedRestaurants(restaurants);
       }
     }
@@ -212,6 +220,7 @@ const Home = () => {
           }
         >
           Sort by Rating
+          {activeSort === "rating" && (sortState.rating === 1 ? " ↑" : " ↓")}
         </button>
         <button
           onClick={() => handleSort("alphabetical")}
@@ -224,6 +233,8 @@ const Home = () => {
           }
         >
           Sort Alphabetically
+          {activeSort === "alphabetical" &&
+            (sortState.alphabetical === 1 ? " ↑" : " ↓")}
         </button>
       </div>
       {/* Restaurant list */}
