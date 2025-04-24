@@ -220,6 +220,7 @@ const Home = () => {
           }
         >
           Sort by Rating
+          {activeSort === "rating" && (sortState.rating === 1 ? " ↑" : " ↓")}
         </button>
         <button
           onClick={() => handleSort("alphabetical")}
@@ -232,6 +233,8 @@ const Home = () => {
           }
         >
           Sort Alphabetically
+          {activeSort === "alphabetical" &&
+            (sortState.alphabetical === 1 ? " ↑" : " ↓")}
         </button>
       </div>
       {/* Restaurant list */}
