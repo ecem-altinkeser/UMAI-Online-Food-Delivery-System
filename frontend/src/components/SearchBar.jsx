@@ -1,23 +1,26 @@
+// src/components/SearchBar.jsx
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../css/SearchBar.css";
 
-const SearchBar = ({ isLoggedIn, setIsLoggedIn, handleSearch, favouriteRestaurants, setFavouriteRestaurants }) => {
+const SearchBar = ({
+  hideSearchBar = false,
+  isLoggedIn,
+  setIsLoggedIn,
+  handleSearch,
+  favouriteRestaurants,
+  setFavouriteRestaurants,
+}) => {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
 
-  const handleLoginClick = () => {
-    navigate("/login");
-  };
+  const user = JSON.parse(localStorage.getItem("user")) || {};
+  const userRole = user.role;
 
-  const handleSignUpClick = () => {
-    navigate("/signup");
-  };
-
+  const handleLoginClick = () => navigate("/login");
+  const handleSignUpClick = () => navigate("/signup");
   const handleProfileClick = () => {
-    // pull role from localStorage
-    const user = JSON.parse(localStorage.getItem("user")) || {};
-    switch (user.role) {
+    switch (userRole) {
       case "COURIER":
         navigate("/courier/profile");
         break;
@@ -34,43 +37,37 @@ const SearchBar = ({ isLoggedIn, setIsLoggedIn, handleSearch, favouriteRestauran
         navigate("/");
     }
   };
-
-  const user = JSON.parse(localStorage.getItem("user"));
-  const userRole = user?.role;
-
   const handleCartClick = () => {
+    // sadece CUSTOMER rolündekiler görüp tıklayabilsin
     if (isLoggedIn && userRole === "CUSTOMER") {
       navigate("/cart");
     }
-    //else {
-    //  alert("You must be logged in to view your cart.");
-    //}
   };
-
   const handleLogoutClick = () => {
     localStorage.removeItem("user");
-    setIsLoggedIn(false); // Log out the user
-    navigate("/"); // Redirect to main page
+    setIsLoggedIn(false);
+    navigate("/");
   };
-
   const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && query.trim()) {
       handleSearch(query.trim());
       navigate("/");
     }
   };
 
-
   return (
     <div className="search-bar-container">
-      <div className="search-bar">
-        <input
-          type="text"
-          placeholder={"Search..."}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={handleKeyDown}
-        />
-      </div>
+      {!hideSearchBar && (
+        <div className="search-bar">
+          <input
+            type="text"
+            placeholder="Search..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={handleKeyDown}
+          />
+        </div>
+      )}
       <div className="buttons">
         {isLoggedIn ? (
           <>
@@ -92,9 +89,12 @@ const SearchBar = ({ isLoggedIn, setIsLoggedIn, handleSearch, favouriteRestauran
           </>
         )}
 
-        <button className="cart-button" onClick={handleCartClick}>
-          <img src="/src/assets/cart.png" alt="Cart" />
-        </button>
+        {/* Sadece CUSTOMER rolündekiler için göster */}
+        {isLoggedIn && userRole === "CUSTOMER" && (
+          <button className="cart-button" onClick={handleCartClick}>
+            <img src="/src/assets/cart.png" alt="Cart" />
+          </button>
+        )}
       </div>
     </div>
   );

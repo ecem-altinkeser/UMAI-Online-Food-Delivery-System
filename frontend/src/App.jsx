@@ -6,6 +6,7 @@ import {
   Route,
   Navigate,
 } from "react-router-dom";
+
 import Home from "./pages/Home";
 import Login from "./pages/LogIn";
 import SignUp from "./pages/SignUp";
@@ -18,10 +19,15 @@ import RestaurantProfile from "./pages/RestaurantProfile";
 import CustomerProfile from "./pages/CustomerProfile";
 import AdminPage from "./pages/AdminPage";
 import ResetPassword from "./pages/ResetPassword";
+
 // courier pages & dashboard
 import CourierDashboard from "./pages/CourierDashboard";
 import CourierOrders from "./pages/CourierOrders";
 import CourierProfile from "./pages/CourierProfile";
+
+// ← ADDED: Restaurant Dashboard imports
+import RestaurantDashboard from "./pages/RestaurantDashboard";
+import RestaurantOrders from "./pages/RestaurantOrders";
 
 const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -51,14 +57,19 @@ const App = () => {
     <Router>
       <Routes>
         {/* Layout wrapper */}
-        <Route path="/" element={<Layout
-          isLoggedIn={isLoggedIn}
-          setIsLoggedIn={setIsLoggedIn}
-          favouriteRestaurants={favouriteRestaurants}
-          setFavouriteRestaurants={setFavouriteRestaurants}
-          cart={cart}
-          setCart={setCart}
-        />}>
+        <Route
+          path="/"
+          element={
+            <Layout
+              isLoggedIn={isLoggedIn}
+              setIsLoggedIn={setIsLoggedIn}
+              favouriteRestaurants={favouriteRestaurants}
+              setFavouriteRestaurants={setFavouriteRestaurants}
+              cart={cart}
+              setCart={setCart}
+            />
+          }
+        >
           {/* Index/Home */}
           <Route index element={<Home />} />
 
@@ -66,9 +77,11 @@ const App = () => {
           <Route
             path="profile"
             element={
-              isLoggedIn && userRole === "CUSTOMER"
-                ? <CustomerProfile setIsLoggedIn={setIsLoggedIn} />
-                : <Navigate to="/login" replace />
+              isLoggedIn && userRole === "CUSTOMER" ? (
+                <CustomerProfile setIsLoggedIn={setIsLoggedIn} />
+              ) : (
+                <Navigate to="/login" replace />
+              )
             }
           />
 
@@ -84,8 +97,12 @@ const App = () => {
             <Route path="profile" element={<CourierProfile setIsLoggedIn={setIsLoggedIn} />} />
           </Route>
 
-          {/* Restaurant & Admin profile */}
-          <Route path="restaurant/profile" element={<RestaurantProfile />} />
+          {/* ← UPDATED: Restaurant Dashboard & Admin profile */}
+          <Route path="restaurant" element={<RestaurantDashboard />}>
+            <Route index element={<Navigate to="profile" replace />} />
+            <Route path="profile" element={<RestaurantProfile />} />
+            <Route path="orders" element={<RestaurantOrders />} />
+          </Route>
           <Route path="admin-profile" element={<AdminPage />} />
         </Route>
 
@@ -96,7 +113,7 @@ const App = () => {
         <Route path="reset-password" element={<ResetPassword />} />
         {/* Redirect old courier-profile */}
         <Route path="courier-profile" element={<Navigate to="/courier/profile" replace />} />
-        {/* Fallbacks */}
+        {/* Fallbacks for legacy paths */}
         <Route path="restaurant-profile" element={<Navigate to="/restaurant/profile" replace />} />
         <Route path="admin-profile" element={<Navigate to="/admin-profile" replace />} />
       </Routes>
