@@ -1,0 +1,9 @@
+.restaurant-dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.restaurant-content {
+    flex: 1;
+    padding: 2rem;
+}

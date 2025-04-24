@@ -22,24 +22,24 @@ const Layout = ({
       setFilteredRestaurants([]); // Clear filter if empty
       return;
     }
-  
+
     const lowerQuery = query.toLowerCase();
-  
+
     const filtered = restaurants.filter((restaurant) => {
       const nameMatch = restaurant.restaurantName.toLowerCase().includes(lowerQuery);
-  
+
       // If cuisine is an array like: ['Japanese', 'Sushi']
       const cuisineMatch = restaurant.cuisines?.some((cuisine) =>
         cuisine.name.toLowerCase().includes(lowerQuery)
       );
-  
+
       return nameMatch || cuisineMatch;
     });
-  
+
     setFilteredRestaurants(filtered);
     console.log(filtered);
   };
-  
+
 
   return (
     <div>
@@ -47,8 +47,17 @@ const Layout = ({
         // inactive header
         <span
           className="header-text"
-          style={{cursor: "default" }}
+          style={{ cursor: "default" }}
           title="Home disabled for couriers"
+        >
+          umai
+        </span>
+
+      ) : userRole === "RESTAURANT" ? (
+        <span
+          className="header-text"
+          style={{ cursor: "default" }}
+          title="Home disabled for restaurants"
         >
           umai
         </span>
