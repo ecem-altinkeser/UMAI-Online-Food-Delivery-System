@@ -1,7 +1,8 @@
 /* src/components/SearchBar.css */
 
 .search-bar-container {
-  position: relative; /* Allow absolute positioning inside this container */
+  position: relative;
+  /* Allow absolute positioning inside this container */
 }
 
 .search-bar {
@@ -10,7 +11,7 @@
   text-align: center;
   background-color: #fff;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-  
+
 }
 
 .search-bar input {
@@ -32,9 +33,12 @@
 }
 
 .buttons {
-  position: absolute; /* Position the buttons at the top right corner */
-  top: 25px; /* Adjust vertical position */
-  right: 10px; /* Adjust horizontal position */
+  position: absolute;
+  /* Position the buttons at the top right corner */
+  top: 25px;
+  /* Adjust vertical position */
+  right: 10px;
+  /* Adjust horizontal position */
   display: flex;
   gap: 1rem;
 }
@@ -72,7 +76,8 @@ button {
 
 /* Profile Button */
 .profile-button {
-  background-color: #007bff; /* Blue color for Profile Button */
+  background-color: #007bff;
+  /* Blue color for Profile Button */
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-weight: bold;
   color: white;
@@ -85,15 +90,19 @@ button {
 
 /* If you're putting it in App.css */
 .header-text {
-  position: absolute; /* Position it relative to the page */
-  top: 0px; /* Adjust the distance from the top */
-  left: 10px; /* Adjust the distance from the left */
+  position: absolute;
+  /* Position it relative to the page */
+  top: 0px;
+  /* Adjust the distance from the top */
+  left: 10px;
+  /* Adjust the distance from the left */
   font-size: 3rem;
   font-weight: bold;
   color: #a600ff;
 
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  z-index: 10; /* Ensure the text stays on top of other elements */
+  z-index: 10;
+  /* Ensure the text stays on top of other elements */
 }
 
 /* Cart Button */
@@ -106,10 +115,13 @@ button {
 }
 
 .cart-button img {
-  width: 25px;  /* Set the size of the cart icon */
-  height: 25px; /* Set the size of the cart icon */
+  width: 25px;
+  /* Set the size of the cart icon */
+  height: 25px;
+  /* Set the size of the cart icon */
 }
 
 .cart-button:hover img {
-  opacity: 0.8;  /* Slight opacity change on hover */
+  opacity: 0.8;
+  /* Slight opacity change on hover */
 }
