@@ -14,7 +14,14 @@
     border-radius: 8px;
     padding: 1rem;
     margin-bottom: 1rem;
+    /*margin-left: -100px;*/
     background: #f9f9f9;
+    height: 150px; /* Fixed height */
+    width: 500px;
+    display: flex; /* Ensure it can align its content */
+    flex-direction: column; /* Align the content vertically */
+    justify-content: space-between; /* Distribute space evenly within the box */
+    overflow: hidden; /* Hide any content that overflows */
   }
   
   .admin-card-buttons {
@@ -43,3 +50,76 @@
   button:hover {
     opacity: 0.9;
   }  
+  
+  .admin-layout {
+    display: flex;
+  }
+  
+  .admin-sidebar {
+  position: fixed;         /* Ekranda sabit kalır */
+  top: 55%;                /* Sayfanın ortası */
+  left: 0;                 /* En sol */
+  transform: translateY(-50%);  /* Dikey ortalama */
+  height: 800px;
+  width: 220px;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Align sidebar content to the left */
+  /* Removed background color */
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.admin-sidebar h2 {
+  margin-bottom: 1rem;
+  text-align: left; /* Align the title to the left */
+  padding-left: 35px;
+}
+
+.admin-tab-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.admin-tab-buttons button {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  padding: 8px 12px;
+  width: 100%;
+  cursor: pointer;
+  background-color: #a600ff; /* Fallback color */
+  transition: background-image 0.3s ease; /* Smooth transition if desired */
+}
+
+.admin-tab-buttons button:hover {
+  background-image: url('../assets/p-food1.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+
+.admin-content {
+  margin-left: 220px; /* Sidebar width plus small gap */
+  padding: 2rem;
+}
+
+.admin-page .section-divider {
+  width: 100%;
+  border: none;
+  height: 1px;
+  background-color: #cccccc;
+  margin: 20px auto; /* adds space around the line */
+}
+
+.admin-page .admin-panel-section-divider {
+  width: 100%;
+  border: none;
+  height: 1px;
+  background-color: #000000;
+  margin: 20px auto; /* adds space around the line */
+}
