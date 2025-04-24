@@ -15,8 +15,10 @@ const cuisines = [
 
 const PublicRestaurant = () => {
   const { id } = useParams(); // Restaurant ID'sini URL'den al
-  const { data: Restaurant, isLoading: restaurantLoading } = useGetRestaurantByIdQuery(id);
-  const { data: menuItems, isLoading: menuLoading } = useGetMenuItemsByRestaurantIdQuery(id);
+  const { data: Restaurant, isLoading: restaurantLoading } =
+    useGetRestaurantByIdQuery(id);
+  const { data: menuItems, isLoading: menuLoading } =
+    useGetMenuItemsByRestaurantIdQuery(id);
   const [restaurant, setRestaurant] = useState(null);
   const [name, setName] = useState("");
   const [favourite, setFavourite] = useState(false);
@@ -28,7 +30,9 @@ const PublicRestaurant = () => {
 
   const fetchActiveDiscount = async () => {
     try {
-      const res = await axios.get("http://localhost:8080/api/discount/active-discount");
+      const res = await axios.get(
+        "http://localhost:8080/api/discount/active-discount"
+      );
       if (res.data) {
         setDiscount(res.data);
         console.log(discount);
@@ -37,7 +41,7 @@ const PublicRestaurant = () => {
       console.error("Failed to fetch active discount:", error);
     }
   };
-  
+
   const {
     isLoggedIn,
     favouriteRestaurants,
@@ -82,15 +86,15 @@ const PublicRestaurant = () => {
       alert("You must be logged in to add to cart.");
       return;
     }
-  
+
     const itemWithRestaurant = {
       ...item,
       quantity: 1,
       restaurantId: restaurant.id, // restaurant objesinden alınan ID
     };
-  
+
     const existingItem = cart.find((cartItem) => cartItem.id === item.id);
-  
+
     if (existingItem) {
       setCart(
         cart.map((cartItem) =>
@@ -103,60 +107,74 @@ const PublicRestaurant = () => {
       setCart([...cart, itemWithRestaurant]);
     }
   };
-  
 
   if (restaurantLoading || menuLoading) {
     return <div>Loading...</div>;
   }
 
   return (
-    <div className="restaurant-container">
-      <div className="restaurant-header">
-        <img
-          src={cuisines[getRandomCuisineIndex()].image}
-          alt={Restaurant.restaurantName}
-          style={{ width: "200px", height: "auto" }}
-        />
-        <h1>{name}</h1>
-        <p>{Restaurant.description}</p>
-        {isLoggedIn && (
-          <button onClick={toggleFavourite}>
-            {isFavourite ? "Remove from Favourites" : "Add to Favourites"}
-          </button>
-        )}
-      </div>
-
-      <div className="menu-section">
-        <h2>Menu</h2>
-        <div className="menu-items">
-          {/* Check if menuItems is available, if not display "No items available" */}
-          {menuItems && menuItems.length > 0 ? (
-            menuItems.map((item) => {
-              const discountedPrice = discount
-                ? (item.price * (1 - discount.discountPercentage / 100)).toFixed(2)
-                : item.price;
-            
-              return (
-                <div key={item.id} className="menu-item">
-                  <h3>{item.name}</h3>
-                  <p>{item.description}</p>
-                  {discount ? (
-                    <p>
-                      <span style={{ textDecoration: "line-through", color: "gray", marginRight: "8px" }}>
-                        ${item.price}
-                      </span>
-                      <span style={{ fontWeight: "bold", color: "green" }}>${discountedPrice}</span>
-                    </p>
-                  ) : (
-                    <p>${item.price}</p>
-                  )}
-                  <button onClick={() => handleAddToCart(item)}>Add to Cart</button>
-                </div>
-              );
-            })
-          ) : (
-            <p>No items available for this restaurant.</p>
+    <div className="restaurant-page">
+      <div className="restaurant-container">
+        <div className="restaurant-header">
+          <img
+            src={cuisines[getRandomCuisineIndex()].image}
+            alt={Restaurant.restaurantName}
+            style={{ width: "200px", height: "auto" }}
+          />
+          <h1>{name}</h1>
+          <p>{Restaurant.description}</p>
+          {isLoggedIn && (
+            <button onClick={toggleFavourite}>
+              {isFavourite ? "Remove from Favourites" : "Add to Favourites"}
+            </button>
           )}
+        </div>
+
+        <div className="menu-section">
+          <h2>Menu</h2>
+          <div className="menu-items">
+            {/* Check if menuItems is available, if not display "No items available" */}
+            {menuItems && menuItems.length > 0 ? (
+              menuItems.map((item) => {
+                const discountedPrice = discount
+                  ? (
+                      item.price *
+                      (1 - discount.discountPercentage / 100)
+                    ).toFixed(2)
+                  : item.price;
+
+                return (
+                  <div key={item.id} className="menu-item">
+                    <h3>{item.name}</h3>
+                    <p>{item.description}</p>
+                    {discount ? (
+                      <p>
+                        <span
+                          style={{
+                            textDecoration: "line-through",
+                            color: "gray",
+                            marginRight: "8px",
+                          }}
+                        >
+                          ${item.price}
+                        </span>
+                        <span style={{ fontWeight: "bold", color: "green" }}>
+                          ${discountedPrice}
+                        </span>
+                      </p>
+                    ) : (
+                      <p>${item.price}</p>
+                    )}
+                    <button onClick={() => handleAddToCart(item)}>
+                      Add to Cart
+                    </button>
+                  </div>
+                );
+              })
+            ) : (
+              <p>No items available for this restaurant.</p>
+            )}
+          </div>
         </div>
       </div>
     </div>
