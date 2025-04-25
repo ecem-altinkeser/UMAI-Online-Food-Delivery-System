@@ -13,6 +13,15 @@ const cuisines = [
   { name: "Mexican", image: "/src/assets/mexican-cuisine.png" },
 ];
 
+const restaurantImg = [
+  { name: "r1", image: "/src/assets/r1.jpg" },
+  { name: "r2", image: "/src/assets/r2.jpg" },
+  { name: "r3", image: "/src/assets/r3.jpg" },
+  { name: "r4", image: "/src/assets/r4.jpg" },
+  { name: "r5", image: "/src/assets/r5.jpg" },
+  { name: "r6", image: "/src/assets/r6.jpg" }
+]
+
 const PublicRestaurant = () => {
   const { id } = useParams(); // Restaurant ID'sini URL'den al
   const { data: Restaurant, isLoading: restaurantLoading } =
@@ -51,7 +60,7 @@ const PublicRestaurant = () => {
   } = useOutletContext();
 
   const getRandomCuisineIndex = () => {
-    return Math.floor(Math.random() * 5); // 0 to 4 inclusive
+    return Math.floor(Math.random() * 6); // 0 to 4 inclusive
   };
 
   useEffect(() => {
@@ -117,7 +126,7 @@ const PublicRestaurant = () => {
       <div className="restaurant-container">
         <div className="restaurant-header">
           <img
-            src={cuisines[getRandomCuisineIndex()].image}
+            src={restaurantImg[getRandomCuisineIndex()].image}
             alt={Restaurant.restaurantName}
             style={{ width: "200px", height: "auto" }}
           />
@@ -146,6 +155,7 @@ const PublicRestaurant = () => {
                 return (
                   <div key={item.id} className="menu-item">
                     <h3>{item.name}</h3>
+                    <img src={`data:image/jpeg;base64,${item.image}`}/>
                     <p>{item.description}</p>
                     {discount ? (
                       <p>

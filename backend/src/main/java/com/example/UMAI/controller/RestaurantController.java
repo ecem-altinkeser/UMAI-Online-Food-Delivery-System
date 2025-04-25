@@ -13,8 +13,6 @@ import com.example.UMAI.service.interfaces.CourierService;
 import com.example.UMAI.model.entity.Courier;
 import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.model.dto.OrderStatusUpdateDTO;
-
-
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -22,6 +20,7 @@ import org.springframework.http.ResponseEntity;
 import com.example.UMAI.model.entity.Restaurant;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PathVariable;
+
 
 @RestController
 @RequestMapping("/api/restaurant")
@@ -80,7 +79,6 @@ public class RestaurantController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Restaurant not found");
         }
     }
-
 
     // Get all orders for a specific restaurant
     @GetMapping("/{restaurantId}/orders")

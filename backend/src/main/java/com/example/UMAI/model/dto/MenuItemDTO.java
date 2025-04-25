@@ -12,6 +12,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class MenuItemDTO {
 
+    private Long id; // <-- Add this line for MenuItem ID
+
     @NotBlank(message = "Menu item name is required")
     private String name;
 
@@ -27,4 +29,5 @@ public class MenuItemDTO {
     @NotNull(message = "Restaurant ID is required")
     private Long restaurantId;
 
+    private String image;
 }

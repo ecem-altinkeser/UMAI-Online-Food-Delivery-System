@@ -5,10 +5,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
-import com.example.UMAI.model.entity.Payment;
-import com.example.UMAI.model.dto.PaymentDTO;
-import com.example.UMAI.service.interfaces.PaymentService;
-import java.time.LocalDateTime;
+//import com.example.UMAI.model.entity.Payment;
+//import com.example.UMAI.model.dto.PaymentDTO;
+//import com.example.UMAI.service.interfaces.PaymentService;
+//import java.time.LocalDateTime;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,7 +27,7 @@ import com.example.UMAI.model.entity.Customer;
 import com.example.UMAI.model.entity.MenuItem;
 import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.model.entity.OrderItem;
-import com.example.UMAI.model.entity.Payment;
+//import com.example.UMAI.model.entity.Payment;
 import com.example.UMAI.model.entity.Restaurant;
 import com.example.UMAI.service.interfaces.CustomerService;
 import com.example.UMAI.service.interfaces.MenuItemService;
@@ -46,7 +46,7 @@ public class OrderController {
     private final CustomerService customerService;
     private final RestaurantService restaurantService;
     private final MenuItemService menuItemService;
-    private final PaymentService paymentService;
+    //private final PaymentService paymentService;
 
     @GetMapping("/all")
     public ResponseEntity<List<Order>> getAllOrders() {
@@ -118,13 +118,13 @@ public class OrderController {
     //****************************** */
         // Process payment based on payment details in the DTO
         if (orderRequestDTO.getPaymentDetails() != null) { //null check mi daha iyi boolean mı?
-            Payment payment = paymentService.processPayment(
+            /*Payment payment = paymentService.processPayment(
                 orderRequestDTO.getPaymentDetails().getCardNumber(),
                 orderRequestDTO.getPaymentDetails().getCardholderName(),
                 orderRequestDTO.getPaymentDetails().getExpirationDate(),
                 orderRequestDTO.getPaymentDetails().getCvcCode(),
                 savedOrder
-            );
+            );*/
             
             // Update order status after successful payment
             savedOrder.setPrepaid(true);

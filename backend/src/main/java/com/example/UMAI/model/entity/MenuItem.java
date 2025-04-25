@@ -29,6 +29,10 @@ public class MenuItem {
     @DecimalMin(value = "0.00", message = "*Price has to be non negative number")
     private double price;
 
+    @Lob
+    @Column(name = "image", columnDefinition = "LONGBLOB")
+    private byte[] image;
+
     @ManyToOne
     @JoinColumn(name = "restaurant_id")
     private Restaurant restaurant;

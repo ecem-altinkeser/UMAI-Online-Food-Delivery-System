@@ -12,6 +12,15 @@ const cuisines = [
   { name: "Mexican", image: "/src/assets/mexican-cuisine.png" },
 ];
 
+const restaurantImg = [
+  { name: "r1", image: "/src/assets/r1.jpg" },
+  { name: "r2", image: "/src/assets/r2.jpg" },
+  { name: "r3", image: "/src/assets/r3.jpg" },
+  { name: "r4", image: "/src/assets/r4.jpg" },
+  { name: "r5", image: "/src/assets/r5.jpg" },
+  { name: "r6", image: "/src/assets/r6.jpg" }
+]
+
 const Home = () => {
   // 🔐 Simulate login state
   //const isLoggedIn = false; // Change to false to simulate logout
@@ -34,6 +43,16 @@ const Home = () => {
     alphabetical: 0,
   });
   const [discount, setDiscount] = useState(null);
+  const [cuisineTypes, setCuisineTypes] = useState([]);
+  useEffect(() => {
+    axios.get("http://localhost:8080/api/cuisine/get-cuisine-types")
+    .then((response) => {
+      setCuisineTypes(response.data);
+    })
+    .catch((error) => {
+      console.error("Error while fetching cuisine types.");
+    });
+  }, []);
 
   useEffect(() => {
     fetchActiveDiscount();
@@ -60,8 +79,8 @@ const Home = () => {
     }
   }, [discount]);
 
-  const getRandomCuisineIndex = () => {
-    return Math.floor(Math.random() * 5); // 0 to 4 inclusive
+  const getRandomCuisineIndex = (n) => {
+    return Math.floor(Math.random() * n); // 0 to 4 inclusive
   };
 
   useEffect(() => {
@@ -171,7 +190,7 @@ const Home = () => {
       <div className="cuisine-filter">
         <h3>Select a Cuisine</h3>
         <div className="cuisine-list">
-          {cuisines.map((cuisine) => (
+          {cuisineTypes.map((cuisine) => (
             <div
               key={cuisine.name}
               className={`cuisine-item ${
@@ -179,7 +198,7 @@ const Home = () => {
               }`}
               onClick={() => handleCuisineClick(cuisine.name)}
             >
-              <img src={cuisine.image} alt={cuisine.name} />
+              <img src={cuisines[getRandomCuisineIndex(5)].image} alt={cuisine.name} />
               <p>{cuisine.name}</p>
             </div>
           ))}
@@ -196,8 +215,8 @@ const Home = () => {
                   key={rest.id}
                   id={rest.id}
                   name={rest.restaurantName}
-                  image={rest.image}
-                />
+                  image={restaurantImg[getRandomCuisineIndex(6)].image}
+                  />
               ))}
             </div>
           </div>
@@ -244,7 +263,7 @@ const Home = () => {
             key={rest.id}
             id={rest.id}
             name={rest.restaurantName}
-            image={cuisines[getRandomCuisineIndex()].image}
+            image={restaurantImg[getRandomCuisineIndex(6)].image}
             rating={rest.rating}
           />
         ))}

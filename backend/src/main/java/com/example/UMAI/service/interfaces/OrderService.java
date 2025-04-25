@@ -1,7 +1,7 @@
 package com.example.UMAI.service.interfaces;
 
 import com.example.UMAI.model.dto.CourierAvailabilityDTO;
-import com.example.UMAI.model.dto.OrderResponseDTO;
+//import com.example.UMAI.model.dto.OrderResponseDTO;
 import com.example.UMAI.model.dto.OrderStatusUpdateDTO;
 import com.example.UMAI.model.entity.Order;
 import java.util.List;
