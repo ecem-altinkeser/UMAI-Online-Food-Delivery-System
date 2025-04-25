@@ -44,6 +44,26 @@ const Home = () => {
   });
   const [discount, setDiscount] = useState(null);
   const [cuisineTypes, setCuisineTypes] = useState([]);
+
+  useEffect(() => {
+    if (isLoggedIn) {
+      const userString = localStorage.getItem("user");
+      if (!userString) return;
+
+      const user = JSON.parse(userString);
+      const customerId = user?.id;
+      
+      if (!customerId) return;
+      axios.get(`http://localhost:8080/api/customer-favorite/${customerId}/favorites`)
+        .then(response => {
+          setFavouriteRestaurants(response.data); // Update state with the user's favorites
+        })
+        .catch(error => {
+          console.error("Error fetching user favorites:", error);
+        });
+    }
+  }, [isLoggedIn]);
+
   useEffect(() => {
     axios.get("http://localhost:8080/api/cuisine/get-cuisine-types")
     .then((response) => {
