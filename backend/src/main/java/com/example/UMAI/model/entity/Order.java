@@ -28,10 +28,10 @@ public class Order {
     @Column(name = "status")
     private String status;
 
-    //müsterinin sipariş vermeden önce mi ödediğini yoksa kapıda mı ödeyeceğini kontrol etmek için paid statuse gerek yok
+    // müsterinin sipariş vermeden önce mi ödediğini yoksa kapıda mı ödeyeceğini
+    // kontrol etmek için paid statuse gerek yok
     @Column(name = "prepaid")
-    private boolean prepaid =false;
-
+    private boolean prepaid = false;
 
     @ManyToOne
     @JoinColumn(name = "customer_id")
@@ -44,6 +44,10 @@ public class Order {
     @ManyToOne
     @JoinColumn(name = "courier_id")
     private Courier courier;
+
+    @ManyToOne
+    @JoinColumn(name = "assigned_courier_id")
+    private Courier assignedCourier;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
@@ -59,10 +63,10 @@ public class Order {
 
     @Column(name = "total_price")
     private double totalPrice; // Total price of the order
-    
+
     @Column(name = "is_refund_requested")
-    private boolean isRefundRequested = false;
-    
+    private Boolean isRefundRequested = false;
+
     @Column(name = "refund_reason")
     private String refundReason;
 
@@ -70,11 +74,7 @@ public class Order {
     private String refundStatus;
 
     @ManyToMany
-    @JoinTable(
-        name="order_rejected_by",
-        joinColumns=@JoinColumn(name="order_id"),
-        inverseJoinColumns=@JoinColumn(name="courier_id")
-    )
+    @JoinTable(name = "order_rejected_by", joinColumns = @JoinColumn(name = "order_id"), inverseJoinColumns = @JoinColumn(name = "courier_id"))
     private List<Courier> rejectedBy = new ArrayList<>();
 
     public void addRejectedCourier(Courier courier) {

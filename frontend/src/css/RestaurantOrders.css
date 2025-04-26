@@ -1,0 +1,85 @@
+/* Sayfa Genel */
+.restaurant-orders {
+    padding: 2rem;
+}
+
+/* Sipariş Kartları */
+.order-card {
+    background-color: #f9f9f9;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Tüm Butonlar Genel */
+button {
+    padding: 8px 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-right: 8px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Confirm Butonu (Yeşil) */
+.confirm-button {
+    background-color: #4CAF50;
+    /* Normal yeşil */
+    color: white;
+}
+
+.confirm-button:hover {
+    background-color: #45a049;
+    /* Hover - koyu yeşil */
+    transform: scale(1.05);
+}
+
+.confirm-button:active {
+    background-color: #388e3c;
+    /* Aktif - daha koyu yeşil */
+    transform: scale(0.95);
+}
+
+/* Reject Butonu (Kırmızı) */
+.reject-button {
+    background-color: #f44336;
+    /* Normal kırmızı */
+    color: white;
+}
+
+.reject-button:hover {
+    background-color: #d32f2f;
+    /* Hover - koyu kırmızı */
+    transform: scale(1.05);
+}
+
+.reject-button:active {
+    background-color: #b71c1c;
+    /* Aktif - çok koyu kırmızı */
+    transform: scale(0.95);
+}
+
+/* Dropdown Select Kutusu */
+select {
+    padding: 8px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-top: 8px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+select:hover {
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
