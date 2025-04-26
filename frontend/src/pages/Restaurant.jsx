@@ -81,12 +81,31 @@ const PublicRestaurant = () => {
       alert("You must be logged in to add favourites.");
       return;
     }
+
+    const user = JSON.parse(localStorage.getItem("user"));
+    const customerId = user?.id;
+    console.log("customerId: " , customerId);
+
+    if (!customerId) {
+      console.error("Customer ID not found in localStorage.");
+      return;
+    }
     if (isFavourite) {
-      setFavouriteRestaurants((prev) =>
-        prev.filter((rest) => rest.id !== parseInt(id))
-      );
+      axios.delete(`http://localhost:8080/api/customer-favorite/${customerId}/remove-favorite/${id}`)
+        .then(() => {
+          setFavouriteRestaurants((prev) => prev.filter((rest) => rest.id !== restaurant.id));
+        })
+        .catch(error => {
+          console.error("Error removing favorite restaurant:", error);
+        });
     } else {
-      setFavouriteRestaurants((prev) => [...prev, restaurant]);
+      axios.post(`http://localhost:8080/api/customer-favorite/${customerId}/add-favorites/${id}`)
+        .then(() => {
+          setFavouriteRestaurants((prev) => [...prev, restaurant]);
+        })
+        .catch(error => {
+          console.error("Error adding favorite restaurant:", error);
+        });
     }
   };
 
