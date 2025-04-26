@@ -20,7 +20,8 @@ const RestaurantProfile = () => {
   const [newPrice, setNewPrice] = useState("");
   const [newCategory, setNewCategory] = useState("");
   const [newDescription, setNewDescription] = useState("");
-
+  const [imageFile, setImageFile] = useState(null);
+  const [cuisineTypes, setCuisineTypes] = useState([]);
   // Sayfa yüklendiğinde ilgili restoranın menü öğelerini veritabanından çekelim
   useEffect(() => {
     axios
@@ -33,18 +34,32 @@ const RestaurantProfile = () => {
       });
   }, []);
 
+  useEffect(() => {
+    axios.get("http://localhost:8080/api/cuisine/get-cuisine-types")
+    .then((response) => {
+      setCuisineTypes(response.data);
+    })
+    .catch((error) => {
+      console.error("Error while fetching cuisine types.");
+    });
+  }, []);
+
   // Yeni menü eklemek için POST isteği (endpoint: /add-menu-item)
   const handleAddConfirm = () => {
-    if (!newName || !newPrice || !newCategory || !newDescription) return;
-
+    if (!newName || !newPrice || !newCategory || !newDescription || !imageFile) return;
+    const formData = new FormData();
+    formData.append("name", newName);
+    formData.append("price", parseFloat(newPrice));
+    formData.append("category", newCategory);
+    formData.append("description", newDescription);
+    formData.append("restaurantId", RESTAURANT_ID);
+  
+    // Check if an image file is provided, append it
+    if (imageFile) {
+      formData.append("image", imageFile);
+    }
     axios
-      .post(`${API_BASE_URL}/add-menu-item`, {
-        name: newName,
-        price: parseFloat(newPrice),
-        category: newCategory,
-        description: newDescription,
-        restaurantId: RESTAURANT_ID,
-      })
+      .post(`${API_BASE_URL}/add-menu-item`, formData)
       .then((response) => {
         setMenu([...menu, response.data]);
         setAdding(false);
@@ -70,13 +85,22 @@ const RestaurantProfile = () => {
 
   // Düzenlenen menü öğesini backend'e PUT isteği ile gönderir.
   const handleSave = (id) => {
+    const formData = new FormData();
+    formData.append("id", id);
+    formData.append("name", editName);
+    formData.append("price", parseFloat(editPrice));
+    formData.append("category", editCategory);
+    formData.append("description", editDescription);
+
+    // Check if an image file is provided, append it
+    if (imageFile) {
+      formData.append("image", imageFile);
+    }
     axios
-      .put(`${API_BASE_URL}/update`, {
-        id: id,
-        name: editName,
-        price: parseFloat(editPrice),
-        category: editCategory,
-        description: editDescription,
+      .put(`${API_BASE_URL}/update`, formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
       })
       .then((response) => {
         const updatedItem = response.data;
@@ -136,17 +160,27 @@ const RestaurantProfile = () => {
                   value={newPrice}
                   onChange={(e) => setNewPrice(e.target.value)}
                 />
-                <input
-                  type="text"
-                  placeholder="Category"
-                  value={newCategory}
-                  onChange={(e) => setNewCategory(e.target.value)}
-                />
+                <select value={newCategory} onChange={(e) => setNewCategory(e.target.value)}>
+                  <option value="" disabled hidden>
+                    Select category
+                  </option>
+                  {cuisineTypes.map((type) => (
+                    <option key={type.id} value={type.name}>
+                      {type.name.charAt(0) + type.name.slice(1).toLowerCase()}
+                    </option>
+                  ))}
+                </select>
                 <input
                   type="text"
                   placeholder="Description"
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
+                />
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => setImageFile(e.target.files[0])}
+                  required
                 />
               </div>
             </div>
@@ -174,10 +208,21 @@ const RestaurantProfile = () => {
                         value={editPrice}
                         onChange={(e) => setEditPrice(e.target.value)}
                       />
+                      <select value={editCategory} onChange={(e) => setEditCategory(e.target.value)}>
+                        <option value="" disabled hidden>
+                          Select category
+                        </option>
+                        {cuisineTypes.map((type) => (
+                          <option key={type.id} value={type.name}>
+                            {type.name.charAt(0) + type.name.slice(1).toLowerCase()}
+                          </option>
+                        ))}
+                      </select>
                       <input
-                        type="text"
-                        value={editCategory}
-                        onChange={(e) => setEditCategory(e.target.value)}
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => setImageFile(e.target.files[0])}
+                        required
                       />
                       <input
                         type="text"

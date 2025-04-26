@@ -99,7 +99,7 @@
     justify-content: center;
     font-size: 18px;
   }
-  
+  .restaurant-profile .edit-fields select,
   .restaurant-profile .edit-fields input {
     margin-bottom: 4px;
     padding: 6px;
