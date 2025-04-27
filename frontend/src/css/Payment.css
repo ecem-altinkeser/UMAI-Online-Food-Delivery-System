@@ -1,0 +1,145 @@
+/* src/css/Payment.css */
+
+/* Payment container */
+.payment-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem;
+    font-family: Arial, sans-serif;
+    gap: 2rem;
+    max-width: 1200px;  /* Max width to prevent overflowing */
+    margin: 0 auto;  /* Center the container */
+    overflow: hidden;  /* Prevents overflow of content */
+}
+
+/* Left side - Cart Items */
+.payment-cart-items {
+    flex: 0 0 45%;  /* Fix width to 45% for cart items */
+    background-color: #dededecb;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;  /* Ensure content is scrollable if needed */
+}
+
+.payment-cart-items h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.payment-cart-items ul {
+    list-style: none;
+    padding: 0;
+}
+
+.payment-cart-items li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.payment-cart-items li strong {
+    font-weight: bold;
+}
+
+/* Right side - Payment Form */
+.payment-form {
+    flex: 0 0 50%;  /* Set the payment form to take up 50% of the width */
+    background-color: #000000bd;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;  /* Stack the form and buttons vertically */
+    gap: 1.5rem;  /* Add space between form and buttons */
+    max-width: 100%;  /* Ensure the form stays within the page width */
+    box-sizing: border-box;  /* Prevents overflow */
+}
+
+/* Form elements inside payment form */
+.payment-form p {
+    font-size: 1.14rem;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.payment-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.payment-form input {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    color: #000000;
+}
+
+.payment-form input::placeholder {
+    color: #999;
+}
+
+/* Payment buttons under the form */
+.payment-buttons {
+    display: flex;
+    flex-direction: column;  /* Stack buttons vertically */
+    gap: 1rem;  /* Add space between buttons */
+    align-items: center;  /* Center the buttons */
+    margin-top: 1rem; /* Add a little spacing above the buttons */
+}
+
+.payment-buttons .woPay {
+    width: 100%;  /* Make the buttons full width */
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: #007bff; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.payment-buttons .woPay:hover {
+    background-color: #00b3ff;  
+}
+
+.payment-buttons .wPay {
+    width: 100%;  /* Make the buttons full width */
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: #8d04d7; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.payment-buttons .wPay:hover {
+    background-color: #fb00ff; 
+    transform: scale(1.03);
+}
+
+/* Responsive design adjustments */
+@media (max-width: 768px) {
+    .payment-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .payment-cart-items, .payment-form {
+        flex: none;
+        width: 100%;
+    }
+}
