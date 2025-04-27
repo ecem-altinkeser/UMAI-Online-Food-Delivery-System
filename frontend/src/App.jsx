@@ -46,8 +46,10 @@ const App = () => {
 
   const redirectDashboard = () => {
     if (!isLoggedIn) return <Navigate to="/login" replace />;
-    if (userRole === "COURIER") return <Navigate to="/courier/orders" replace />;
-    if (userRole === "RESTAURANT") return <Navigate to="/restaurant/profile" replace />;
+    if (userRole === "COURIER")
+      return <Navigate to="/courier/orders" replace />;
+    if (userRole === "RESTAURANT")
+      return <Navigate to="/restaurant/profile" replace />;
     if (userRole === "CUSTOMER") return <Navigate to="/profile" replace />;
     if (userRole === "ADMIN") return <Navigate to="/admin-profile" replace />;
     return <Navigate to="/" replace />;
@@ -88,13 +90,19 @@ const App = () => {
           {/* Other public routes */}
           <Route path="restaurant/:id" element={<Restaurant />} />
           <Route path="cart" element={<Cart />} />
-          <Route path="payment" element={<Payment />} />
+          <Route path="payment-process" element={<Payment />} />
 
           {/* Courier routes nested */}
-          <Route path="courier" element={<CourierDashboard setIsLoggedIn={setIsLoggedIn} />}>
+          <Route
+            path="courier"
+            element={<CourierDashboard setIsLoggedIn={setIsLoggedIn} />}
+          >
             <Route index element={<Navigate to="orders" replace />} />
             <Route path="orders" element={<CourierOrders />} />
-            <Route path="profile" element={<CourierProfile setIsLoggedIn={setIsLoggedIn} />} />
+            <Route
+              path="profile"
+              element={<CourierProfile setIsLoggedIn={setIsLoggedIn} />}
+            />
           </Route>
 
           {/* ← UPDATED: Restaurant Dashboard & Admin profile */}
@@ -112,10 +120,19 @@ const App = () => {
         <Route path="change-password" element={<ChangePassword />} />
         <Route path="reset-password" element={<ResetPassword />} />
         {/* Redirect old courier-profile */}
-        <Route path="courier-profile" element={<Navigate to="/courier/profile" replace />} />
+        <Route
+          path="courier-profile"
+          element={<Navigate to="/courier/profile" replace />}
+        />
         {/* Fallbacks for legacy paths */}
-        <Route path="restaurant-profile" element={<Navigate to="/restaurant/profile" replace />} />
-        <Route path="admin-profile" element={<Navigate to="/admin-profile" replace />} />
+        <Route
+          path="restaurant-profile"
+          element={<Navigate to="/restaurant/profile" replace />}
+        />
+        <Route
+          path="admin-profile"
+          element={<Navigate to="/admin-profile" replace />}
+        />
       </Routes>
     </Router>
   );

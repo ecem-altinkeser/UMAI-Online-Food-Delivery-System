@@ -68,6 +68,14 @@ const Cart = () => {
       return;
     }
 
+    if (!cart.every((item) => item.restaurantId === cartRestaurantId)) {
+      alert("All items must be from the same restaurant");
+      return;
+    }
+
+    navigate("/payment-process", { state: { cart } });
+
+    /*
     try {
       if (!cart.every((item) => item.restaurantId === cartRestaurantId)) {
         alert("All items must be from the same restaurant");
@@ -83,18 +91,18 @@ const Cart = () => {
         })),
       };
       console.log("customerId type:", typeof customerId); // Veri tipi kontrolü
-      console.log("restaurantId type:", typeof restaurantId);
+      console.log("restaurantId type:", typeof restaurantId);/////
 
       setIsLoading(true);
 
-      const response = await fetch("http://localhost:8080/api/order/create", {
+      const response = await fetch("http://localhost:8080/payment-process", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(orderData),
       });
-
+      
       if (!response.ok) {
         throw new Error("Server responded with an error");
       }
@@ -110,6 +118,7 @@ const Cart = () => {
     } finally {
       setIsLoading(false);
     }
+    */
   };
 
   return (
