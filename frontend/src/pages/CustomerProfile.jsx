@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../css/CustomerProfile.css";
 import { useDeleteUserMutation, useUpdateUserMutation } from "../store";
@@ -16,6 +16,40 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
   const [updateUser, { isLoading, error }] = useUpdateUserMutation();
 
   const navigate = useNavigate();
+
+  const [orders, setOrders] = useState([]);
+  const customerId = userInfo?.id;
+
+  useEffect(() => {
+    if (!customerId) {
+      console.error("No customer ID found in localStorage.");
+      return;
+    }
+
+    const fetchOrders = async () => {
+      try {
+        const response = await fetch(
+          `http://localhost:8080/api/customer/${customerId}/orders`
+        );
+        if (!response.ok) {
+          throw new Error("Failed to fetch orders.");
+        }
+
+        const data = await response.json();
+        setOrders(data);
+      } catch (error) {
+        console.error("Error fetching orders:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchOrders();
+  }, [customerId]);
+
+  useEffect(() => {
+    console.log("orders: ", orders);
+  }, [orders]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -54,6 +88,35 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
   };
 
   const [selectedSection, setSelectedSection] = useState("profileSettings");
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleTip = (orderId) => {
+    // Handle tip logic, like showing a prompt for a tip amount
+    const tipAmount = prompt("Enter tip amount for order #" + orderId);
+    if (tipAmount) {
+      // You can add logic to save the tip amount to the order, send it to your API, etc.
+      alert(`You tipped $${tipAmount} for order #${orderId}`);
+    }
+  };
+
+  const handleReview = (orderId) => {
+    // Handle review logic, such as showing a modal or redirecting to a review page
+    alert(`You are reviewing order #${orderId}`);
+    // Optionally, redirect to a review page or show a review modal
+  };
+
+  const handleCancel = (orderId) => {
+    // Handle order cancellation logic
+    const confirmCancel = window.confirm(
+      `Are you sure you want to cancel order #${orderId}?`
+    );
+    if (confirmCancel) {
+      // Logic to cancel the order (e.g., API request to cancel)
+      alert(`Order #${orderId} has been canceled.`);
+      // Optionally, update the order status in the UI after cancellation
+    }
+  };
 
   const renderSection = () => {
     switch (selectedSection) {
@@ -136,10 +199,53 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
         );
       case "orderHistory":
         return (
-          <div>
-            <h>Order Histories</h>
+          <div className="order-history-container">
+            <h2>Order History</h2>
+            {loading ? (
+              <p>Loading...</p>
+            ) : errorMessage ? (
+              <p>{errorMessage}</p>
+            ) : orders.length === 0 ? (
+              <p>No orders found.</p>
+            ) : (
+              orders.map((order) => (
+                <div key={order.id} className="order-history-item">
+                  <h3>Order #{order.id}</h3>
+                  <p>Restaurant: {order.restaurant.restaurantName}</p>
+                  <p>Status: {order.status}</p>
+                  <p>
+                    Order Time: {new Date(order.orderTime).toLocaleString()}
+                  </p>
+                  <h4>Item(s):</h4>
+                  <ul>
+                    {(order.items || []).map((item) => (
+                      <li key={item.id}>
+                        {item.menuItem.name} x{item.quantity} - $
+                        {item.totalPrice}
+                      </li>
+                    ))}
+                  </ul>
+                  <h4>Total Price: ${order.totalPrice}</h4>
+
+                  {/* Add Buttons for Tip, Review, and Cancel */}
+                  <div className="order-actions">
+                    <button onClick={() => handleTip(order.id)}>Tip</button>
+                    <button onClick={() => handleReview(order.id)}>
+                      Review
+                    </button>
+                    <button onClick={() => handleCancel(order.id)}>
+                      Cancel Order
+                    </button>
+                  </div>
+                  <hr />
+                </div>
+              ))
+            )}
           </div>
         );
+
+      default:
+        return null;
     }
   };
 
@@ -154,7 +260,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
               Profile Settings
             </button>
             <hr className="section-divider" />
-            <button onClick={() => setSelectedSection("pendingCouriers")}>
+            <button onClick={() => setSelectedSection("orderHistory")}>
               Order History
             </button>
           </div>

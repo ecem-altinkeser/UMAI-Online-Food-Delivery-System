@@ -1,11 +1,11 @@
-/*.restaurant-page {
-  background-image: url('../assets/p-food4.png'); /* replace with actual path 
+.restaurant-page {
+  background-image: url('../assets/p-food4.png');
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
-  min-height: 100vh; /* Ensure it covers the full screen 
-  padding: 40px 0; /* Optional: vertical spacing 
-}*/
+  min-height: 100vh; 
+  padding: 40px 0;  
+}
 .restaurant-container {
   max-width: 800px;
   margin: 60px auto;

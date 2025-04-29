@@ -29,10 +29,12 @@ const Payment = () => {
   const [expirationDate, setExpirationDate] = useState("");
   const [cvcCode, setCvcCode] = useState("");
   const location = useLocation();
-  const cart = location.state?.cart || [];
+  const { cart, restaurantId: cartRestaurantId } = location.state || {};
 
   const user = JSON.parse(localStorage.getItem("user")); // Kullanıcıyı localStorage'dan al
   const customerId = user?.id;
+  console.log("restaurantId: ", cartRestaurantId);
+  console.log("cusId", customerId);
 
   // Handler for both buttons
   const handlePaymentProcess = async (withPayment) => {
@@ -46,7 +48,7 @@ const Payment = () => {
 
     const paymentData = {
       customerId: customerId,
-      restaurantId: 456, // replace with selected restaurant's ID
+      restaurantId: cartRestaurantId,
       items: cart.map((item) => ({
         menuItemId: item.id,
         quantity: item.quantity,
@@ -72,13 +74,16 @@ const Payment = () => {
     */
 
     try {
-      const response = await fetch("http://localhost:8080/payment-process", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(paymentData),
-      });
+      const response = await fetch(
+        "http://localhost:8080/api/order/payment-process",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(paymentData),
+        }
+      );
 
       if (!response.ok) {
         throw new Error("Failed to process payment.");
