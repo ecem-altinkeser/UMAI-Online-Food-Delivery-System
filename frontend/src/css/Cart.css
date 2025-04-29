@@ -99,3 +99,11 @@
   .pay-btn:hover {
     background-color: #45a049;
   }
+
+  .cart-item img {
+    width: 120px; /* Fixed width similar to menu layout */
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Optional: match card shadow effect */
+  }

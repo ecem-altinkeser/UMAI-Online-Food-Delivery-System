@@ -132,7 +132,10 @@ const Cart = () => {
         <ul>
           {cart.map((item) => (
             <li key={item.id} className="cart-item">
-              <img src={item.image} alt={item.name} />
+              <img
+                src={`data:image/jpeg;base64,${item.image}`}
+                alt={item.name}
+              />
               <div className="cart-item-details">
                 <span className="cart-item-name">{item.name}</span>
                 <p className="cart-item-price">${item.price * item.quantity}</p>
