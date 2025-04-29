@@ -13,6 +13,7 @@ const Cart = () => {
   const cartRestaurantId = cart.length > 0 ? cart[0].restaurantId : null;
   console.log("User:", user);
   console.log("Customer ID:", customerId);
+  console.log("rId: ", cartRestaurantId);
 
   useEffect(() => {
     // Eğer kullanıcı giriş yapmamışsa, login sayfasına yönlendir
@@ -73,7 +74,9 @@ const Cart = () => {
       return;
     }
 
-    navigate("/payment-process", { state: { cart } });
+    navigate("/payment-process", {
+      state: { cart, restaurantId: cartRestaurantId },
+    });
 
     /*
     try {

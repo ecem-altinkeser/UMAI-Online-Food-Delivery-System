@@ -204,3 +204,61 @@
     background-color: #000000;
     margin: 30px auto; /* adds space around the line */
   }
+  
+  .order-history-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .order-history-container h2 {
+    padding-left: 10px;
+  }
+
+  .order-history-item {
+    border: 1px solid #ddd;
+    padding: 16px;
+    margin: 10px 0;
+    background-color: #f9f9f9;
+  }
+  
+  .order-history-item h3 {
+    margin-bottom: 10px;
+  }
+  
+  .order-history-item p {
+    margin: 5px 0;
+  }
+  
+  .order-history-item ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .order-history-item li {
+    margin: 5px 0;
+  }
+  
+  hr {
+    margin-top: 20px;
+  }
+
+  .order-actions {
+    margin-top: 10px;
+  }
+  
+  .order-actions button {
+    margin-right: 10px;
+    padding: 5px 15px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .order-actions button:hover {
+    background-color: #0056b3;
+  }
+  
+  .order-actions button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
