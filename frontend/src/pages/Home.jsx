@@ -205,6 +205,7 @@ const Home = () => {
     }
   };
   return (
+    
     <div className="home-container">
       {/* Cuisine filter buttons */}
       <div className="cuisine-filter">

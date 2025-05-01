@@ -42,7 +42,7 @@ const Layout = ({
 
   return (
     <div>
-      {userRole === "COURIER" || userRole === "RESTAURANT" ? (
+      {(userRole === "COURIER" || userRole === "RESTAURANT") && isLoggedIn ? (
         <span className="header-text" style={{ cursor: "default" }}>
           umai
         </span>

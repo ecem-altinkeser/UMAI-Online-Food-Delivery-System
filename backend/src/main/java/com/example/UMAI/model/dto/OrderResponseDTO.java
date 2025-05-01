@@ -14,5 +14,15 @@ public class OrderResponseDTO {
     private LocalDateTime orderTime;
     private String status;
     private String customerAddress;
+    private String restaurantName;
     private double totalPrice;
+
+    public OrderResponseDTO(com.example.UMAI.model.entity.Order o) {
+        this.id              = o.getId();
+        this.orderTime       = o.getOrderTime();
+        this.status          = o.getStatus();
+        this.customerAddress = o.getCustomer().getAddress();
+        this.restaurantName  = o.getRestaurant().getRestaurantName();
+        this.totalPrice      = o.getTotalPrice();
+    }
 }

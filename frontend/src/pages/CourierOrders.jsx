@@ -33,7 +33,7 @@ export default function CourierOrders() {
         setOrderRequests([]);
       });
     // Already accepted (in case of page reload)
-    axios.get(`/api/courier/${courierId}/orders`)
+    axios.get(`http://localhost:8080/api/courier/${courierId}/orders`)
       .then(res => {
         const all = res.data;
         setAcceptedOrders(all.filter(o => ['COURIER_ASSIGNED', 'ON_THE_WAY'].includes(o.status)));
@@ -64,8 +64,8 @@ export default function CourierOrders() {
   const handleReject = order => {
     axios.put(`http://localhost:8080/api/courier/${courierId}/orders/${order.id}/reject`)
       .then(res => {
-        setRejectedOrders([...rejectedOrders, res.data]);
-        setOrderRequests(orderRequests.filter(o => o.id !== order.id));
+        setOrderRequests(orderRequests.filter(o => o.id !== order.id))
+        setRejectedOrders([...rejectedOrders, res.data])
       })
       .catch(console.error);
   };
@@ -122,23 +122,23 @@ export default function CourierOrders() {
           ? <p>No new requests.</p>
           : orderRequests.map(order => (
             <div key={order.id} style={{ border: '1px solid #ccc', margin: '8px 0', padding: '8px' }}>
-              <p><strong>Order #{order.id}</strong> from {order.restaurant?.name}</p>
-              <p>Delivery to: {order.customer?.address || '—'}</p>
+              <p><strong>Order #{order.id}</strong> from {order.restaurantName}</p>
+              <p>Delivery to: {order.customerAddress}</p>
               <p>Requested at: {fmtDate(order.orderTime)}</p>
               <button style={{
-                backgroundColor:'green',
+                backgroundColor: 'green',
                 color: 'white',
                 border: 'none',
                 padding: '8px 16px',
                 cursor: 'pointer',
               }} onClick={() => handleAccept(order)} >Accept</button>{' '}
               <button style={{
-                backgroundColor:'red',
+                backgroundColor: 'red',
                 color: 'white',
                 border: 'none',
                 padding: '8px 16px',
                 cursor: 'pointer',
-              }}onClick={() => handleReject(order)}>Reject</button>
+              }} onClick={() => handleReject(order)}>Reject</button>
             </div>
           ))
         }
@@ -155,7 +155,7 @@ export default function CourierOrders() {
             {/* 2) Attach it to your button */}
             {order.status === 'COURIER_ASSIGNED' && (
               <button style={{
-                backgroundColor:'green',
+                backgroundColor: 'green',
                 color: 'white',
                 border: 'none',
                 padding: '8px 16px',
@@ -167,7 +167,7 @@ export default function CourierOrders() {
 
             {order.status === 'ON_THE_WAY' && (
               <button style={{
-                backgroundColor:'green',
+                backgroundColor: 'green',
                 color: 'white',
                 border: 'none',
                 padding: '8px 16px',
