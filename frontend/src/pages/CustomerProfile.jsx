@@ -111,10 +111,33 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
     const confirmCancel = window.confirm(
       `Are you sure you want to cancel order #${orderId}?`
     );
+    
     if (confirmCancel) {
-      // Logic to cancel the order (e.g., API request to cancel)
-      alert(`Order #${orderId} has been canceled.`);
-      // Optionally, update the order status in the UI after cancellation
+      // API isteği ile sipariş iptali
+      fetch(`http://localhost:8080/api/order/${orderId}/cancel`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      })
+      .then(response => {
+        if (!response.ok) {
+          return response.text().then(text => {
+            throw new Error(text || 'Order cancellation failed');
+          });
+        }
+        return response.text();
+      })
+      .then(data => {
+        alert(`Order #${orderId} has been canceled.`);
+        // Başarılı iptal sonrası UI güncellemesi
+        // Örneğin siparişleri yeniden yükleyebilir veya durumu güncelleyebilirsiniz
+        // refreshOrders(); // Siparişleri yeniden yükleyen bir fonksiyon
+      })
+      .catch(error => {
+        console.error('Error canceling order:', error);
+        alert(`Failed to cancel order: ${error.message}`);
+      });
     }
   };
 
