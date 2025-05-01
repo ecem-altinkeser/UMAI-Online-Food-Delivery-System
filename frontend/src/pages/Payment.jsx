@@ -21,7 +21,7 @@
 
 import React, { useState } from "react";
 import "../css/Payment.css";
-import { useLocation } from "react-router-dom";
+import { useLocation, useOutletContext, useNavigate } from "react-router-dom";
 
 const Payment = () => {
   const [cardNumber, setCardNumber] = useState("");
@@ -30,6 +30,8 @@ const Payment = () => {
   const [cvcCode, setCvcCode] = useState("");
   const location = useLocation();
   const { cart, restaurantId: cartRestaurantId } = location.state || {};
+  const { setCart } = useOutletContext();
+  const navigate = useNavigate();
 
   const user = JSON.parse(localStorage.getItem("user")); // Kullanıcıyı localStorage'dan al
   const customerId = user?.id;
@@ -63,16 +65,6 @@ const Payment = () => {
         : null,
     };
 
-    /*
-    const paymentData = {
-      cardNumber,
-      cardholderName,
-      expirationDate,
-      cvcCode,
-      withPayment, // true or false, backend can check if it's paid or unpaid order
-    };
-    */
-
     try {
       const response = await fetch(
         "http://localhost:8080/api/order/payment-process",
@@ -91,8 +83,15 @@ const Payment = () => {
 
       const data = await response.json();
       console.log("Payment processed:", data);
+      
+      //After succesfull order make the cart item empty
+      setCart([]);
       alert("Order placed successfully!");
-      // TODO: You can navigate to success page if you want
+      navigate("/success");
+
+
+
+
     } catch (error) {
       console.error("Error processing payment:", error);
       alert("Payment or order failed. Please try again.");
