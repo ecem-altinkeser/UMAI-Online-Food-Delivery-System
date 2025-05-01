@@ -230,18 +230,26 @@ public class RestaurantController {
         }
 
         // Get available couriers that have not rejected this order
-        List<Courier> allAvailableCouriers = courierService.fetchAllCouriers().stream()
-                .filter(courier -> courier.isAvailable())
+        List<Courier> allCouriers = courierService.fetchAllCouriers();
+
+        // 2) Now filter out:
+        List<Courier> filtered = allCouriers.stream()
+                // a) only if available == true (guard against null)
+                .filter(c -> Boolean.TRUE.equals(c.isAvailable()))
+                // b) has not rejected this order (guard against null rejectedBy list)
+                .filter(c -> {
+                    var rejected = order.getRejectedBy();
+                    return rejected == null
+                            || rejected.stream().noneMatch(r -> r.getId().equals(c.getId()));
+                })
                 .toList();
 
-        // Filter out couriers who have rejected this order
-        List<Courier> rejectedCouriers = order.getRejectedBy();
-        List<Courier> availableCouriers = allAvailableCouriers.stream()
-                .filter(courier -> rejectedCouriers == null ||
-                        rejectedCouriers.stream().noneMatch(rejected -> rejected.getId().equals(courier.getId())))
+        List<RestaurantOrderDTO.CourierInfo> dtoList = filtered.stream()
+                .map(c -> new RestaurantOrderDTO.CourierInfo(
+                        c.getId(), c.getFirstname(), c.getLastname()))
                 .toList();
 
-        return new ResponseEntity<>(availableCouriers, HttpStatus.OK);
+        return ResponseEntity.ok(dtoList);
     }
 
     // Sipariş için kurye atama

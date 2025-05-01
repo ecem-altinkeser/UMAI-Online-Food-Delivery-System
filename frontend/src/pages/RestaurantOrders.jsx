@@ -15,12 +15,12 @@ export default function RestaurantOrders() {
             .get(`http://localhost:8080/api/restaurant/${restaurantId}/orders`)
             .then((res) => {
                 if (Array.isArray(res.data)) {
-                  setOrders(res.data);
+                    setOrders(res.data);
                 } else {
-                  console.error("Expected array, got:", res.data);
-                  setOrders([]); // fallback to empty array to avoid crash
+                    console.error("Expected array, got:", res.data);
+                    setOrders([]); // fallback to empty array to avoid crash
                 }
-              })
+            })
     }, [restaurantId]);
 
     const fetchAvailableCouriers = (orderId) => {
@@ -100,33 +100,45 @@ export default function RestaurantOrders() {
 
                     {order.status === "CONFIRMED" && (
                         <div>
+                            {/* 1) Not yet fetched: show the button */}
                             {!couriersMap[order.id] && (
                                 <button onClick={() => fetchAvailableCouriers(order.id)}>
                                     Load Available Couriers
                                 </button>
                             )}
 
-                            {couriersMap[order.id] && couriersMap[order.id].length > 0 && (
-                                <select
-                                    defaultValue=""
-                                    onChange={(e) => handleAssignCourier(order.id, e.target.value)}
-                                >
-                                    <option value="" disabled>
-                                        Assign courier
-                                    </option>
-                                    {couriersMap[order.id].map((c) => (
-                                        <option key={c.id} value={c.id}>
-                                            {c.firstname} {c.lastname}
-                                        </option>
-                                    ))}
-                                </select>
-                            )}
+                            {/* 2) Fetched but got something weird (not an array) */}
+                            {couriersMap[order.id] &&
+                                !Array.isArray(couriersMap[order.id]) && (
+                                    <p>Could not load couriers. Please try again.</p>
+                                )}
 
-                            {couriersMap[order.id] && couriersMap[order.id].length === 0 && (
-                                <p>No available couriers found.</p>
-                            )}
+                            {/* 3) Fetched an empty array */}
+                            {Array.isArray(couriersMap[order.id]) &&
+                                couriersMap[order.id].length === 0 && (
+                                    <p>No available couriers found.</p>
+                                )}
+
+                            {/* 4) Fetched a non-empty array */}
+                            {Array.isArray(couriersMap[order.id]) &&
+                                couriersMap[order.id].length > 0 && (
+                                    <select
+                                        defaultValue=""
+                                        onChange={(e) => handleAssignCourier(order.id, e.target.value)}
+                                    >
+                                        <option value="" disabled>
+                                            Assign courier
+                                        </option>
+                                        {couriersMap[order.id].map((c) => (
+                                            <option key={c.id} value={c.id}>
+                                                {c.firstname} {c.lastname}
+                                            </option>
+                                        ))}
+                                    </select>
+                                )}
                         </div>
                     )}
+
                 </div>
             ))}
         </div>
