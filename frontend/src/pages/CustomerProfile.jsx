@@ -20,30 +20,29 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
   const [orders, setOrders] = useState([]);
   const customerId = userInfo?.id;
 
-  useEffect(() => {
+  const fetchOrders = async () => {
     if (!customerId) {
       console.error("No customer ID found in localStorage.");
       return;
     }
-
-    const fetchOrders = async () => {
-      try {
-        const response = await fetch(
-          `http://localhost:8080/api/customer/${customerId}/orders`
-        );
-        if (!response.ok) {
-          throw new Error("Failed to fetch orders.");
-        }
-
-        const data = await response.json();
-        setOrders(data);
-      } catch (error) {
-        console.error("Error fetching orders:", error);
-      } finally {
-        setLoading(false);
+    try {
+      const response = await fetch(
+        `http://localhost:8080/api/customer/${customerId}/orders`
+      );
+      if (!response.ok) {
+        throw new Error("Failed to fetch orders.");
       }
-    };
 
+      const data = await response.json();
+      setOrders(data);
+    } catch (error) {
+      console.error("Error fetching orders:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
     fetchOrders();
   }, [customerId]);
 
@@ -130,6 +129,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
       })
       .then(data => {
         alert(`Order #${orderId} has been canceled.`);
+        fetchOrders();
         // Başarılı iptal sonrası UI güncellemesi
         // Örneğin siparişleri yeniden yükleyebilir veya durumu güncelleyebilirsiniz
         // refreshOrders(); // Siparişleri yeniden yükleyen bir fonksiyon
