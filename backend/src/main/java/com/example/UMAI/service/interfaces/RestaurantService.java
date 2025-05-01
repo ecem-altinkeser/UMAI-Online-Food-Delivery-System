@@ -15,4 +15,5 @@ public interface RestaurantService {
     void createPasswordResetToken(String email, String token, Instant expiresAt);
     public Optional<Restaurant> getByResetToken(String token);
     public void clearPasswordResetToken(Restaurant c);
+    Restaurant updateRestaurant(Restaurant restaurant);
 }

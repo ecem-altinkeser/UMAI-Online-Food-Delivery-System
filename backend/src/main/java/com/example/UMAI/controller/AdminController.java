@@ -103,7 +103,7 @@ public class AdminController {
     public ResponseEntity<?> banRestaurant(@PathVariable Long id) {
         Restaurant restaurant = restaurantService.findRestaurant(id);
         restaurant.setIsBanned(true);
-        restaurantService.saveRestaurant(restaurant);
+        restaurantService.updateRestaurant(restaurant);
         return ResponseEntity.ok("Restaurant is banned!");
     }
 
@@ -111,7 +111,7 @@ public class AdminController {
     public ResponseEntity<?> unbanRestaurant(@PathVariable Long id) {
         Restaurant restaurant = restaurantService.findRestaurant(id);
         restaurant.setIsBanned(false);
-        restaurantService.saveRestaurant(restaurant);
+        restaurantService.updateRestaurant(restaurant);
         return ResponseEntity.ok("Restaurant is unbanned!");
     }
 
@@ -135,7 +135,7 @@ public class AdminController {
     public ResponseEntity<?> banCourier(@PathVariable Long id) {
         Courier courier = courierService.findCourier(id);
         courier.setIsBanned(true);
-        courierService.saveCourier(courier);
+        courierService.updateCourier(courier);
         return ResponseEntity.ok("Courier is banned!");
     }
 
@@ -143,7 +143,7 @@ public class AdminController {
     public ResponseEntity<?> unbanCourier(@PathVariable Long id) {
         Courier courier = courierService.findCourier(id);
         courier.setIsBanned(false);
-        courierService.saveCourier(courier);
+        courierService.updateCourier(courier);
         return ResponseEntity.ok("Courier is unbanned!");
     }
 

@@ -37,7 +37,7 @@ public class RestaurantController {
         List<Restaurant> restaurants = restaurantService.fetchAllRestaurants();
         List<Restaurant> registeredRestaurants = new ArrayList<>();
         for (Restaurant rest : restaurants) {
-            if (rest.getStatus().equals("registered")) {
+            if (rest.getStatus().equals("registered") && !rest.getIsBanned()) {
                 registeredRestaurants.add(rest);
             }
         }

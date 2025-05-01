@@ -25,6 +25,11 @@ public class RestaurantServiceImpl implements RestaurantService {
     }
 
     @Override
+    public Restaurant updateRestaurant(Restaurant restaurant) {
+        return restaurantRepository.save(restaurant);
+    }
+
+    @Override
     public Restaurant findRestaurant(Long id) {
         return restaurantRepository.findById(id).orElse(null);
     }

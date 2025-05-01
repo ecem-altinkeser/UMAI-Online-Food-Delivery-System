@@ -49,7 +49,7 @@ const SearchBar = ({
     navigate("/");
   };
   const handleKeyDown = (e) => {
-    if (e.key === "Enter" && query.trim()) {
+    if (e.key === "Enter") {
       handleSearch(query.trim());
       navigate("/");
     }

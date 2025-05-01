@@ -25,6 +25,7 @@ const Layout = ({
 
   const handleSearch = (query) => {
     if (!query) {
+      console.log("here");
       setFilteredRestaurants([]);
       return;
     }
