@@ -64,6 +64,7 @@ public class Courier {
     private Instant resetPasswordExpiresAt;
 
     @ManyToMany(mappedBy = "rejectedBy")
+    @JsonIgnore
     private Set<Order> rejectedOrders = new HashSet<>();
 
     @Enumerated(EnumType.STRING)
