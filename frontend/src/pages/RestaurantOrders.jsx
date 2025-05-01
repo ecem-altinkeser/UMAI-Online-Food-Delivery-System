@@ -16,6 +16,7 @@ export default function RestaurantOrders() {
             .then((res) => {
                 if (Array.isArray(res.data)) {
                     setOrders(res.data);
+                    console.log("rest order", res.data);
                 } else {
                     console.error("Expected array, got:", res.data);
                     setOrders([]); // fallback to empty array to avoid crash
@@ -77,7 +78,7 @@ export default function RestaurantOrders() {
             {orders.map((order) => (
                 <div key={order.id} className="order-card">
                     <p><strong>Order #{order.id}</strong> — Status: {order.status}</p>
-                    <p>Customer Address: {order.customer?.address}</p>
+                    <p>Customer Address: {order.customerAddress ? order.customerAddress : 'No address provided'}</p>
                     <p>Total: ₺{order.totalPrice?.toFixed(2)}</p>
 
                     {/* Courier Bilgisi */}
