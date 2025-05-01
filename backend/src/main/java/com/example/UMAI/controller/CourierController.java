@@ -86,8 +86,9 @@ public class CourierController {
                     .body("Courier not found");
         }
         List<Order> orders = orderService.getAllOrders().stream()
-                .filter(order -> "COURIER_ASSIGNED".equals(order.getStatus()) &&
-                        (order.getCourier().getId().equals(courierId)))
+                .filter(order -> "COURIER_ASSIGNED".equals(order.getStatus())
+                        || "ON_THE_WAY".equals(order.getStatus())
+                                && (order.getCourier().getId().equals(courierId)))
                 .toList();
 
         return ResponseEntity.ok(orders);
@@ -111,16 +112,10 @@ public class CourierController {
          */
 
         List<OrderResponseDTO> dtos = orderService.getAllOrders().stream()
-                .filter(o -> "LOOKING_FOR_COURIER".equals(o.getStatus()))
-                .filter(o -> o.getAssignedCourier() == null)
-                .map(o -> new OrderResponseDTO(
-                        o.getId(),
-                        o.getOrderTime(),
-                        o.getStatus(),
-                        o.getCustomer().getAddress(),
-                        o.getTotalPrice()))
-                .collect(Collectors.toList());
-
+                .filter(o -> "LOOKING_FOR_COURIER".equals(o.getStatus()) &&
+                        o.getAssignedCourier().getId().equals(courierId))
+                .map(OrderResponseDTO::new)
+                .toList();
         return ResponseEntity.ok(dtos);
     }
 
@@ -147,7 +142,7 @@ public class CourierController {
         }
 
         // Sadece assignedCourier olan kişi kabul edebilir
-        if (order.getAssignedCourier() == null || !order.getAssignedCourier().getId().equals(courierId)) {
+        if (order.getCourier() != null || !order.getAssignedCourier().getId().equals(courierId)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                     .body("You are not assigned to this order");
         }
@@ -165,9 +160,9 @@ public class CourierController {
         order.setCourier(courier);
         order.setAssignedCourier(null); // Temizle
         order.setStatus("COURIER_ASSIGNED");
-        Order updatedOrder = orderService.saveOrder(order);
+        Order updated = orderService.saveOrder(order);
+        return ResponseEntity.ok(new OrderResponseDTO(updated));
 
-        return ResponseEntity.ok(updatedOrder);
     }
 
     @PutMapping("/{courierId}/orders/{orderId}/reject")
@@ -195,12 +190,12 @@ public class CourierController {
         }
 
         // Siparişi reddet ve durumunu COURIER_REJECTED olarak güncelle
-        order.setCourier(null);
-        order.setStatus("COURIER_REJECTED");
+        order.setAssignedCourier(null);
+        order.setStatus("CONFIRMED");
         order.addRejectedCourier(rejectingCourier);
-        Order updatedOrder = orderService.saveOrder(order);
+        Order updated = orderService.saveOrder(order);
+        return ResponseEntity.ok(new OrderResponseDTO(updated));
 
-        return ResponseEntity.ok(updatedOrder);
     }
 
     @PutMapping("/{courierId}/orders/{orderId}/delivered")
@@ -226,9 +221,9 @@ public class CourierController {
         }
 
         order.setStatus("DELIVERED");
-        Order updatedOrder = orderService.saveOrder(order);
+        Order updated = orderService.saveOrder(order);
+        return ResponseEntity.ok(new OrderResponseDTO(updated));
 
-        return ResponseEntity.ok(updatedOrder);
     }
 
     @PutMapping("/{courierId}/availability")
@@ -291,8 +286,8 @@ public class CourierController {
         // 4) Update status and save
         order.setStatus("ON_THE_WAY");
         Order updated = orderService.saveOrder(order);
+        return ResponseEntity.ok(new OrderResponseDTO(updated));
 
-        return ResponseEntity.ok(updated);
     }
 
 }

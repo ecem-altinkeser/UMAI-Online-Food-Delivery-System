@@ -13,6 +13,8 @@ import com.example.UMAI.service.interfaces.CourierService;
 import com.example.UMAI.model.entity.Courier;
 import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.model.dto.OrderStatusUpdateDTO;
+import com.example.UMAI.model.dto.RestaurantOrderDTO;
+
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -81,14 +83,18 @@ public class RestaurantController {
 
     // Get all orders for a specific restaurant
     @GetMapping("/{restaurantId}/orders")
-    public ResponseEntity<List<Order>> getRestaurantOrders(@PathVariable Long restaurantId) {
-        Restaurant restaurant = restaurantService.findRestaurant(restaurantId);
-        if (restaurant == null) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+    public ResponseEntity<List<RestaurantOrderDTO>> getRestaurantOrders(@PathVariable Long restaurantId) {
+        Restaurant r = restaurantService.findRestaurant(restaurantId);
+        if (r == null)
+            return ResponseEntity.notFound().build();
 
-        List<Order> orders = orderService.getOrdersByRestaurantId(restaurantId);
-        return new ResponseEntity<>(orders, HttpStatus.OK);
+        List<RestaurantOrderDTO> dtos = orderService
+                .getOrdersByRestaurantId(restaurantId)
+                .stream()
+                .map(RestaurantOrderDTO::new)
+                .toList();
+
+        return ResponseEntity.ok(dtos);
     }
 
     // Cancel an order
@@ -164,7 +170,8 @@ public class RestaurantController {
         order.setStatus(newStatus);
         Order updatedOrder = orderService.saveOrder(order);
 
-        return new ResponseEntity<>(updatedOrder, HttpStatus.OK);
+        RestaurantOrderDTO dto = new RestaurantOrderDTO(updatedOrder);
+        return ResponseEntity.ok(dto);
 
     }
 
@@ -292,7 +299,8 @@ public class RestaurantController {
         order.setStatus("LOOKING_FOR_COURIER");
         Order updatedOrder = orderService.saveOrder(order);
 
-        return new ResponseEntity<>(updatedOrder, HttpStatus.OK);
+        RestaurantOrderDTO dto = new RestaurantOrderDTO(updatedOrder);
+        return ResponseEntity.ok(dto);
     }
 
 }

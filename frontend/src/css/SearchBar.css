@@ -1,18 +1,22 @@
 /* src/components/SearchBar.css */
 
+/* ==== Container ==== */
 .search-bar-container {
   position: relative;
-  /* Allow absolute positioning inside this container */
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
+/* ==== Search Bar ==== */
 .search-bar {
   width: 100%;
-  padding: 1rem;
   text-align: center;
   background-color: #fff;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-
 }
+
 
 .search-bar input {
   width: 60%;
@@ -34,11 +38,8 @@
 
 .buttons {
   position: absolute;
-  /* Position the buttons at the top right corner */
-  top: 25px;
-  /* Adjust vertical position */
-  right: 10px;
-  /* Adjust horizontal position */
+  top: 1rem;
+  right: 1rem;
   display: flex;
   gap: 1rem;
 }
@@ -124,4 +125,26 @@ button {
 .cart-button:hover img {
   opacity: 0.8;
   /* Slight opacity change on hover */
+}
+
+@media (max-width: 1080px) {
+  .search-bar {
+    width: 100%;
+    text-align: center;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    padding-top: 1rem; /* Creates room for top-right buttons (large screens only) */
+  }
+
+  .search-bar-container {
+    flex-direction: column;
+    align-items: center;
+    padding-top: 3.5rem;
+  }
+  
+
+  .search-bar input {
+    width: 90%;
+    font-size: 0.9rem;
+  }
 }

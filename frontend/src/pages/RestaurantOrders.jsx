@@ -13,8 +13,14 @@ export default function RestaurantOrders() {
 
         axios
             .get(`http://localhost:8080/api/restaurant/${restaurantId}/orders`)
-            .then((res) => setOrders(res.data))
-            .catch(console.error);
+            .then((res) => {
+                if (Array.isArray(res.data)) {
+                  setOrders(res.data);
+                } else {
+                  console.error("Expected array, got:", res.data);
+                  setOrders([]); // fallback to empty array to avoid crash
+                }
+              })
     }, [restaurantId]);
 
     const fetchAvailableCouriers = (orderId) => {
