@@ -19,6 +19,7 @@ import RestaurantProfile from "./pages/RestaurantProfile";
 import CustomerProfile from "./pages/CustomerProfile";
 import AdminPage from "./pages/AdminPage";
 import ResetPassword from "./pages/ResetPassword";
+import Success from "./pages/Success";
 
 // courier pages & dashboard
 import CourierDashboard from "./pages/CourierDashboard";
@@ -74,6 +75,7 @@ const App = () => {
         >
           {/* Index/Home */}
           <Route index element={<Home />} />
+          
 
           {/* Customer profile (only renders the form) */}
           <Route
@@ -91,6 +93,7 @@ const App = () => {
           <Route path="restaurant/:id" element={<Restaurant />} />
           <Route path="cart" element={<Cart />} />
           <Route path="payment-process" element={<Payment />} />
+          <Route path="success" element={<Success />} />
 
           {/* Courier routes nested */}
           <Route
