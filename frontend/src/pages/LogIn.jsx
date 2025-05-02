@@ -46,7 +46,8 @@ const Login = ({ setIsLoggedIn }) => {
           navigate("/");
       }
     } else {
-      setMessage("Wrong email or password!");
+      const errorMessage = response.payload || "Wrong email or password!";
+      setMessage(errorMessage);
       setMessageType("error");
     }
   };
