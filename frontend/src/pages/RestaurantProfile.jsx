@@ -32,7 +32,7 @@ const RestaurantProfile = () => {
       .catch((error) => {
         console.error("Menü verileri alınırken hata oluştu:", error);
       });
-  }, []);
+  }, [RESTAURANT_ID]);
 
   useEffect(() => {
     axios.get("http://localhost:8080/api/cuisine/get-cuisine-types")

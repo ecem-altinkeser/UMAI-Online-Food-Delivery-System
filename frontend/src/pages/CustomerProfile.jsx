@@ -35,6 +35,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
 
       const data = await response.json();
       setOrders(data);
+      console.log("data", data);
     } catch (error) {
       console.error("Error fetching orders:", error);
     } finally {
@@ -244,11 +245,11 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                     {(order.items || []).map((item) => (
                       <li key={item.id}>
                         {item.menuItem.name} x{item.quantity} - $
-                        {item.totalPrice}
+                        {item.menuItem.price}
                       </li>
                     ))}
                   </ul>
-                  <h4>Total Price: ${order.totalPrice}</h4>
+                  <h4>Total Price: ${order.totalPrice.toFixed(2)}</h4>
 
                   {/* Add Buttons for Tip, Review, and Cancel */}
                   <div className="order-actions">

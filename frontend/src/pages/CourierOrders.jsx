@@ -189,7 +189,7 @@ export default function CourierOrders() {
           : rejectedOrders.map(order => (
             <div key={order.id} style={{ border: '1px solid #f88', margin: '8px 0', padding: '8px' }}>
               <p><strong>Order #{order.id}</strong> – Rejected</p>
-              <p>Delivery to: {order.customer?.address || '—'}</p>
+              <p>Delivery to: {order.customerAddress || '—'}</p>
             </div>
           ))
         }
