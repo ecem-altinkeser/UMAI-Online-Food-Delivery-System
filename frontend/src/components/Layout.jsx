@@ -1,5 +1,5 @@
 // src/components/Layout.jsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
 import SearchBar from "./SearchBar";
 import "../css/App.css";
@@ -13,11 +13,13 @@ const Layout = ({
   cart,
   setCart,
 }) => {
-  const { data: restaurants = [] } = useGetAllRestaurantsQuery();
+  const { data: restaurants = [], refetch } = useGetAllRestaurantsQuery();
   const [filteredRestaurants, setFilteredRestaurants] = useState([]);
   const user = JSON.parse(localStorage.getItem("user")) || {};
   const userRole = user.role;
-
+  useEffect(() => {
+    refetch();
+  }, [isLoggedIn]);
   const location = useLocation();
   const isDashboard =
     location.pathname.startsWith("/courier") ||
