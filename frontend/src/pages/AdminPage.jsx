@@ -60,6 +60,7 @@ const AdminPage = () => {
           <p>
             <strong>Name:</strong> {entity.firstname} {entity.lastname}
           </p>
+
           <p>
             <strong>Phone:</strong> {entity.phoneNumber}
           </p>

@@ -7,7 +7,7 @@
 }
 .search-bar-container {
   position: relative;
-  padding: 1rem;
+  padding: 0.7rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -21,7 +21,7 @@
   text-align: center;
   background-color: #fff;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-  margin-right: 2rem; 
+  margin-right: 13rem; 
 }
 
 
@@ -46,7 +46,7 @@
 .buttons {
   position: absolute;
   top: 1rem;
-  right: 1rem;
+  right: 3rem;
   display: flex;
   gap: 1rem;
 }
@@ -135,15 +135,14 @@ button {
   opacity: 0.8;
   /* Slight opacity change on hover */
 }
-
+/*
 @media (max-width: 1080px) {
   .search-bar {
     width: 100%;
     text-align: center;
     background-color: #fff;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-    padding-top: 1rem; /* Creates room for top-right buttons (large screens only) */
-  }
+    padding-top: 1rem; 
 
   .search-bar-container {
     flex-direction: column;
@@ -156,4 +155,40 @@ button {
     width: 90%;
     font-size: 0.9rem;
   }
+  
 }
+  */
+
+  @media (max-width: 1080px) {
+    .search-bar-container {
+      flex-direction: column;
+      align-items: center;
+      padding-top: 3.5rem;
+      margin-left: 0;
+      width: 100%;
+    }
+  
+    .search-bar {
+      margin-right: 0;
+    }
+  
+    .search-bar input {
+      width: 90%;
+      font-size: 0.9rem;
+    }
+  
+    .buttons {
+      position: static;
+      margin-top: 1rem;
+      justify-content: center;
+    }
+
+    
+    .header-text {
+      position: static;
+      text-align: center;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+  }
+

@@ -146,3 +146,18 @@ button:hover {
   margin: 20px auto;
   /* adds space around the line */
 }
+
+
+@media (max-width: 1080px) {
+  .admin-sidebar {
+    width: 160px; /* narrower */
+    height: 600px; /* shorter height */
+    padding: 0.7rem;
+    top: 20%;  
+  }
+
+  .admin-sidebar h2 {
+    padding-left: 20px;
+    font-size: 1.1rem; /* slightly smaller title */
+  }
+}

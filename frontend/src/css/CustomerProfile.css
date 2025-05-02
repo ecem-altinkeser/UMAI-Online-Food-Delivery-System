@@ -262,3 +262,13 @@
     background-color: #ccc;
     cursor: not-allowed;
   }
+
+  @media (max-width: 1080px) {
+    .customer-sidebar {
+      width: 160px;   /* narrower sidebar */
+      height: 600px;  /* shorter height */
+      padding: 1rem 0.5rem; /* smaller padding */
+    }
+  }
+
+  
