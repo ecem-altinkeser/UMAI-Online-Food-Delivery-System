@@ -3,8 +3,11 @@ package com.example.UMAI.controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
 import com.example.UMAI.service.interfaces.RestaurantService;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -13,8 +16,12 @@ import com.example.UMAI.service.interfaces.CourierService;
 import com.example.UMAI.model.entity.Courier;
 import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.model.dto.OrderStatusUpdateDTO;
+import com.example.UMAI.model.dto.RestaurantAccountDTO;
+import com.example.UMAI.model.dto.RestaurantAccountUpdateDTO;
 import com.example.UMAI.model.dto.RestaurantOrderDTO;
+import com.example.UMAI.model.dto.RestaurantPreviewDTO;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -22,6 +29,8 @@ import org.springframework.http.ResponseEntity;
 import com.example.UMAI.model.entity.Restaurant;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PathVariable;
+import java.util.Base64;
+import org.springframework.http.MediaType;
 
 @RestController
 @RequestMapping("/api/restaurant")
@@ -33,25 +42,20 @@ public class RestaurantController {
     private final CourierService courierService;
 
     @GetMapping("/all")
-    public ResponseEntity<List<Restaurant>> getRestaurants() {
-        List<Restaurant> restaurants = restaurantService.fetchAllRestaurants();
-        List<Restaurant> registeredRestaurants = new ArrayList<>();
-        for (Restaurant rest : restaurants) {
-            if (rest.getStatus().equals("registered") && !rest.getIsBanned()) {
-                registeredRestaurants.add(rest);
-            }
-        }
-        return new ResponseEntity<>(registeredRestaurants, HttpStatus.OK);
+    public ResponseEntity<List<RestaurantPreviewDTO>> getRestaurants() {
+        var all = restaurantService.fetchAllRestaurants().stream()
+                .filter(r -> "registered".equals(r.getStatus()) && !r.getIsBanned())
+                .map(RestaurantPreviewDTO::new)
+                .toList();
+        return ResponseEntity.ok(all);
     }
 
     @GetMapping("/all/{id}")
-    public ResponseEntity<Restaurant> getRestaurantById(@PathVariable Long id) {
-        Restaurant restaurant = restaurantService.findRestaurant(id);
-        if (restaurant != null) {
-            return new ResponseEntity<>(restaurant, HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+    public ResponseEntity<RestaurantPreviewDTO> getRestaurantById(@PathVariable Long id) {
+        var r = restaurantService.findRestaurant(id);
+        if (r == null)
+            return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(new RestaurantPreviewDTO(r));
     }
 
     // updates restaurant information
@@ -309,6 +313,65 @@ public class RestaurantController {
 
         RestaurantOrderDTO dto = new RestaurantOrderDTO(updatedOrder);
         return ResponseEntity.ok(dto);
+    }
+
+    @GetMapping("/{restaurantId}/account")
+    public ResponseEntity<RestaurantAccountDTO> getAccount(@PathVariable Long restaurantId) {
+        var r = restaurantService.findRestaurant(restaurantId);
+        if (r == null)
+            return ResponseEntity.notFound().build();
+        String base64 = r.getPhoto() != null
+                ? Base64.getEncoder().encodeToString(r.getPhoto())
+                : null;
+        var dto = new RestaurantAccountDTO(
+                r.getId(), r.getFirstname(), r.getLastname(),
+                r.getAddress(), r.getPhoneNumber(), r.getEmail(),
+                base64, r.getPhotoContentType(), r.getRestaurantName(), r.getPassword());
+        return ResponseEntity.ok(dto);
+    }
+
+    @PutMapping(path = "/{restaurantId}/account/update", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<RestaurantAccountDTO> updateAccount(
+            @PathVariable Long restaurantId,
+            @RequestPart("data") RestaurantAccountUpdateDTO data,
+            @RequestPart(value = "photo", required = false) MultipartFile photo) throws IOException {
+        var r = restaurantService.findRestaurant(restaurantId);
+        if (r == null)
+            return ResponseEntity.notFound().build();
+
+        // update fields
+        r.setFirstname(data.getFirstname());
+        r.setLastname(data.getLastname());
+        r.setAddress(data.getAddress());
+        r.setPhoneNumber(data.getPhoneNumber());
+        r.setEmail(data.getEmail());
+
+        if (photo != null && !photo.isEmpty()) {
+            r.setPhoto(photo.getBytes());
+            r.setPhotoContentType(photo.getContentType());
+        }
+
+        restaurantService.updateRestaurant(r);
+
+        // return updated DTO
+        String base64 = r.getPhoto() != null
+                ? Base64.getEncoder().encodeToString(r.getPhoto())
+                : null;
+        var dto = new RestaurantAccountDTO(
+                r.getId(), r.getFirstname(), r.getLastname(),
+                r.getAddress(), r.getPhoneNumber(), r.getEmail(),
+                base64, r.getPhotoContentType(), r.getRestaurantName(), r.getPassword());
+        return ResponseEntity.ok(dto);
+    }
+
+    @DeleteMapping("/{restaurantId}/delete")
+    public ResponseEntity<?> deleteRestaurant(@PathVariable Long restaurantId) {
+        Restaurant r = restaurantService.findRestaurant(restaurantId);
+        if (r == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Restaurant not found");
+        }
+        restaurantService.deleteRestaurant(restaurantId);
+        return ResponseEntity.ok().body("Restaurant deleted");
     }
 
 }

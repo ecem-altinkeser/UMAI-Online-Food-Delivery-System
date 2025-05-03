@@ -4,6 +4,7 @@ import axios from "axios";
 import "../css/Restaurant.css";
 import { useGetRestaurantByIdQuery } from "../store";
 import { useGetMenuItemsByRestaurantIdQuery } from "../store";
+import defaultImg from "../assets/r1.jpg";
 
 const cuisines = [
   { name: "Hamburger", image: "/src/assets/hamburger-cuisine.png" },
@@ -84,7 +85,7 @@ const PublicRestaurant = () => {
 
     const user = JSON.parse(localStorage.getItem("user"));
     const customerId = user?.id;
-    console.log("customerId: " , customerId);
+    console.log("customerId: ", customerId);
 
     if (!customerId) {
       console.error("Customer ID not found in localStorage.");
@@ -139,14 +140,17 @@ const PublicRestaurant = () => {
   if (restaurantLoading || menuLoading) {
     return <div>Loading...</div>;
   }
+  const headerSrc = restaurant?.photoBase64
+    ? `data:${restaurant.photoContentType};base64,${restaurant.photoBase64}`
+    : defaultImg;
 
   return (
     <div className="restaurant-page">
       <div className="restaurant-container">
         <div className="restaurant-header">
           <img
-            src={restaurantImg[getRandomCuisineIndex()].image}
-            alt={Restaurant.restaurantName}
+            src={headerSrc}
+            alt={name}
             style={{ width: "200px", height: "auto" }}
           />
           <h1>{name}</h1>
@@ -166,15 +170,15 @@ const PublicRestaurant = () => {
               menuItems.map((item) => {
                 const discountedPrice = discount
                   ? (
-                      item.price *
-                      (1 - discount.discountPercentage / 100)
-                    ).toFixed(2)
+                    item.price *
+                    (1 - discount.discountPercentage / 100)
+                  ).toFixed(2)
                   : item.price;
 
                 return (
                   <div key={item.id} className="menu-item">
                     <h3>{item.name}</h3>
-                    <img src={`data:image/jpeg;base64,${item.image}`}/>
+                    <img src={`data:image/jpeg;base64,${item.image}`} />
                     <p>{item.description}</p>
                     {discount ? (
                       <p>

@@ -20,6 +20,7 @@ import CustomerProfile from "./pages/CustomerProfile";
 import AdminPage from "./pages/AdminPage";
 import ResetPassword from "./pages/ResetPassword";
 import Success from "./pages/Success";
+import RestaurantAccount from "./pages/RestaurantAccount";
 
 // courier pages & dashboard
 import CourierDashboard from "./pages/CourierDashboard";
@@ -113,6 +114,7 @@ const App = () => {
             <Route index element={<Navigate to="profile" replace />} />
             <Route path="profile" element={<RestaurantProfile />} />
             <Route path="orders" element={<RestaurantOrders />} />
+            <Route path="account" element={<RestaurantAccount />} />
           </Route>
           <Route path="admin-profile" element={<AdminPage />} />
         </Route>

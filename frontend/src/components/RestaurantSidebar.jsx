@@ -16,6 +16,15 @@ export default function RestaurantSidebar() {
                 </li>
                 <li>
                     <NavLink
+                        to="/restaurant/account"
+                        className={({ isActive }) => (isActive ? "active" : "")}
+                    >
+                        Account Management
+                    </NavLink>
+                </li>
+                
+                <li>
+                    <NavLink
                         to="/restaurant/orders"
                         className={({ isActive }) => (isActive ? "active" : "")}
                     >

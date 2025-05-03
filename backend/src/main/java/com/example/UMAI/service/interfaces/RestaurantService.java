@@ -16,4 +16,5 @@ public interface RestaurantService {
     public Optional<Restaurant> getByResetToken(String token);
     public void clearPasswordResetToken(Restaurant c);
     Restaurant updateRestaurant(Restaurant restaurant);
+    void deleteRestaurant(Long id);
 }

@@ -80,6 +80,14 @@ public class Restaurant {
     )
     private List<Cuisine> cuisines;
 
+    @Lob
+    @Column(name = "photo"
+    , columnDefinition = "MEDIUMBLOB")
+    private byte[] photo;
+  
+    @Column(name = "photo_content_type")
+    private String photoContentType;
+
 
     public String getFullName() { return firstname + " " + lastname; }
 }

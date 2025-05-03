@@ -78,4 +78,9 @@ public class RestaurantServiceImpl implements RestaurantService {
         restaurantRepository.save(c);
     }
 
+    @Override
+    public void deleteRestaurant(Long id) {
+        restaurantRepository.deleteById(id);
+    }
+
 }
