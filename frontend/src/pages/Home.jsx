@@ -4,6 +4,7 @@ import { useOutletContext } from "react-router-dom";
 import RestaurantCard from "../components/RestaurantCard";
 import "../css/Home.css";
 
+
 const cuisines = [
   { name: "Hamburger", image: "/src/assets/hamburger-cuisine.png" },
   { name: "Chicken", image: "/src/assets/chicken-cuisine.png" },
@@ -52,7 +53,7 @@ const Home = () => {
 
       const user = JSON.parse(userString);
       const customerId = user?.id;
-      
+
       if (!customerId) return;
       axios.get(`http://localhost:8080/api/customer-favorite/${customerId}/favorites`)
         .then(response => {
@@ -66,12 +67,12 @@ const Home = () => {
 
   useEffect(() => {
     axios.get("http://localhost:8080/api/cuisine/get-cuisine-types")
-    .then((response) => {
-      setCuisineTypes(response.data);
-    })
-    .catch((error) => {
-      console.error("Error while fetching cuisine types.");
-    });
+      .then((response) => {
+        setCuisineTypes(response.data);
+      })
+      .catch((error) => {
+        console.error("Error while fetching cuisine types.");
+      });
   }, []);
 
   useEffect(() => {
@@ -205,7 +206,7 @@ const Home = () => {
     }
   };
   return (
-    
+
     <div className="home-container">
       {/* Cuisine filter buttons */}
       <div className="cuisine-filter">
@@ -214,9 +215,8 @@ const Home = () => {
           {cuisineTypes.map((cuisine) => (
             <div
               key={cuisine.name}
-              className={`cuisine-item ${
-                selectedCuisine === cuisine.name ? "selected" : ""
-              }`}
+              className={`cuisine-item ${selectedCuisine === cuisine.name ? "selected" : ""
+                }`}
               onClick={() => handleCuisineClick(cuisine.name)}
             >
               <img src={cuisines[getRandomCuisineIndex(5)].image} alt={cuisine.name} />
@@ -237,7 +237,7 @@ const Home = () => {
                   id={rest.id}
                   name={rest.restaurantName}
                   image={restaurantImg[getRandomCuisineIndex(6)].image}
-                  />
+                />
               ))}
             </div>
           </div>
@@ -286,6 +286,8 @@ const Home = () => {
             name={rest.restaurantName}
             image={restaurantImg[getRandomCuisineIndex(6)].image}
             rating={rest.rating}
+            photoBase64={rest.photoBase64}
+            photoContentType={rest.photoContentType}
           />
         ))}
       </div>
