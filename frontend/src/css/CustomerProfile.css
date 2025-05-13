@@ -257,8 +257,32 @@
   .order-actions button:hover {
     background-color: #0056b3;
   }
-  
+
+  .order-actions button:active {
+    background-color: #0056b3; /* Keep the same as hover */
+  }
+
+  .order-actions button.active-button {
+    background-color: #0056b3; /* Keep button color like hover after clicking */
+  }
+
   .order-actions button:disabled {
     background-color: #ccc;
     cursor: not-allowed;
   }
+
+  .review-box textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px;
+  font-size: 1rem;
+  resize: vertical;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.star-rating span {
+  font-size: 2rem; /* Bigger stars */
+  margin: 0 5px;
+  transition: color 0.2s ease;
+}

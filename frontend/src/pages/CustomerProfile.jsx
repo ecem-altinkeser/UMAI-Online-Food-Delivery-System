@@ -90,7 +90,11 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
   const [selectedSection, setSelectedSection] = useState("profileSettings");
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-
+  const [activeTipOrder, setActiveTipOrder] = useState(null);
+  const [activeReviewOrder, setActiveReviewOrder] = useState(null);
+  const [tipAmounts, setTipAmounts] = useState({});
+  const [reviews, setReviews] = useState({});
+  /*
   const handleTip = (orderId) => {
     // Handle tip logic, like showing a prompt for a tip amount
     const tipAmount = prompt("Enter tip amount for order #" + orderId);
@@ -99,11 +103,39 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
       alert(`You tipped $${tipAmount} for order #${orderId}`);
     }
   };
+  
 
   const handleReview = (orderId) => {
     // Handle review logic, such as showing a modal or redirecting to a review page
     alert(`You are reviewing order #${orderId}`);
     // Optionally, redirect to a review page or show a review modal
+  };
+  */
+
+  const handleTip = (orderId) => {
+    setActiveTipOrder(orderId === activeTipOrder ? null : orderId); // Toggle
+    setActiveReviewOrder(null);
+  };
+
+  const handleReview = (orderId) => {
+    setActiveReviewOrder(orderId === activeReviewOrder ? null : orderId); // Toggle
+    setActiveTipOrder(null);
+  };
+
+  const submitTip = (orderId) => {
+    const amount = tipAmounts[orderId];
+    alert(`You tipped $${amount} for order #${orderId}`);
+    // Add logic to send tip to backend here
+    setActiveTipOrder(null);
+  };
+
+  const submitReview = (orderId) => {
+    const review = reviews[orderId];
+    alert(
+      `You reviewed order #${orderId} with ${review.rating} stars and said: "${review.text}"`
+    );
+    // Add logic to save review to backend here
+    setActiveReviewOrder(null);
   };
 
   const handleCancel = (orderId) => {
@@ -111,34 +143,34 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
     const confirmCancel = window.confirm(
       `Are you sure you want to cancel order #${orderId}?`
     );
-    
+
     if (confirmCancel) {
       // API isteği ile sipariş iptali
       fetch(`http://localhost:8080/api/order/${orderId}/cancel`, {
-        method: 'DELETE',
+        method: "DELETE",
         headers: {
-          'Content-Type': 'application/json'
-        }
+          "Content-Type": "application/json",
+        },
       })
-      .then(response => {
-        if (!response.ok) {
-          return response.text().then(text => {
-            throw new Error(text || 'Order cancellation failed');
-          });
-        }
-        return response.text();
-      })
-      .then(data => {
-        alert(`Order #${orderId} has been canceled.`);
-        fetchOrders();
-        // Başarılı iptal sonrası UI güncellemesi
-        // Örneğin siparişleri yeniden yükleyebilir veya durumu güncelleyebilirsiniz
-        // refreshOrders(); // Siparişleri yeniden yükleyen bir fonksiyon
-      })
-      .catch(error => {
-        console.error('Error canceling order:', error);
-        alert(`Failed to cancel order: ${error.message}`);
-      });
+        .then((response) => {
+          if (!response.ok) {
+            return response.text().then((text) => {
+              throw new Error(text || "Order cancellation failed");
+            });
+          }
+          return response.text();
+        })
+        .then((data) => {
+          alert(`Order #${orderId} has been canceled.`);
+          fetchOrders();
+          // Başarılı iptal sonrası UI güncellemesi
+          // Örneğin siparişleri yeniden yükleyebilir veya durumu güncelleyebilirsiniz
+          // refreshOrders(); // Siparişleri yeniden yükleyen bir fonksiyon
+        })
+        .catch((error) => {
+          console.error("Error canceling order:", error);
+          alert(`Failed to cancel order: ${error.message}`);
+        });
     }
   };
 
@@ -232,38 +264,123 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
             ) : orders.length === 0 ? (
               <p>No orders found.</p>
             ) : (
-              orders.map((order) => (
-                <div key={order.id} className="order-history-item">
-                  <h3>Order #{order.id}</h3>
-                  <p>Restaurant: {order.restaurant.restaurantName}</p>
-                  <p>Status: {order.status}</p>
-                  <p>
-                    Order Time: {new Date(order.orderTime).toLocaleString()}
-                  </p>
-                  <h4>Item(s):</h4>
-                  <ul>
-                    {(order.items || []).map((item) => (
-                      <li key={item.id}>
-                        {item.menuItem.name} x{item.quantity} - $
-                        {item.menuItem.price}
-                      </li>
-                    ))}
-                  </ul>
-                  <h4>Total Price: ${order.totalPrice.toFixed(2)}</h4>
+              <div className="orders-container">
+                {orders.map((order) => (
+                  <div key={order.id} className="order-box">
+                    <h4>Order #{order.id}</h4>
+                    <p>Restaurant: {order.restaurant.restaurantName}</p>
+                    <p>Status: {order.status}</p>
+                    <p>
+                      Order Time: {new Date(order.orderTime).toLocaleString()}
+                    </p>
+                    <h4>Item(s):</h4>
+                    <ul>
+                      {(order.items || []).map((item) => (
+                        <li key={item.id}>
+                          {item.menuItem.name} x{item.quantity} - $
+                          {item.menuItem.price}
+                        </li>
+                      ))}
+                    </ul>
+                    <h4>Total Price: ${order.totalPrice.toFixed(2)}</h4>
 
-                  {/* Add Buttons for Tip, Review, and Cancel */}
-                  <div className="order-actions">
-                    <button onClick={() => handleTip(order.id)}>Tip</button>
-                    <button onClick={() => handleReview(order.id)}>
-                      Review
-                    </button>
-                    <button onClick={() => handleCancel(order.id)}>
-                      Cancel Order
-                    </button>
+                    {/* Buttons */}
+                    <div className="order-actions">
+                      <button
+                        onClick={() => handleTip(order.id)}
+                        className={
+                          activeTipOrder === order.id ? "active-button" : ""
+                        }
+                      >
+                        Tip
+                      </button>
+                      <button
+                        onClick={() => handleReview(order.id)}
+                        className={
+                          activeReviewOrder === order.id ? "active-button" : ""
+                        }
+                      >
+                        Review
+                      </button>
+                      <button onClick={() => handleCancel(order.id)}>
+                        Cancel Order
+                      </button>
+                    </div>
+
+                    {/* Tip Input Box */}
+                    {activeTipOrder === order.id && (
+                      <div className="tip-box">
+                        <input
+                          type="number"
+                          min="0"
+                          placeholder="Enter tip amount"
+                          value={tipAmounts[order.id] || ""}
+                          onChange={(e) =>
+                            setTipAmounts({
+                              ...tipAmounts,
+                              [order.id]: e.target.value,
+                            })
+                          }
+                        />
+                        <button onClick={() => submitTip(order.id)}>
+                          Submit Tip
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Review Input Box */}
+                    {activeReviewOrder === order.id && (
+                      <div className="review-box">
+                        <textarea
+                          placeholder="Write your review..."
+                          value={reviews[order.id]?.text || ""}
+                          onChange={(e) =>
+                            setReviews({
+                              ...reviews,
+                              [order.id]: {
+                                ...reviews[order.id],
+                                text: e.target.value,
+                              },
+                            })
+                          }
+                        />
+                        <div className="star-rating">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <span
+                              key={star}
+                              style={{
+                                color:
+                                  reviews[order.id]?.rating >= star
+                                    ? "gold"
+                                    : "lightgray",
+                                cursor: "pointer",
+                              }}
+                              onClick={() => {
+                                const newRating =
+                                  reviews[order.id]?.rating === star ? 0 : star; // Toggle rating
+                                setReviews({
+                                  ...reviews,
+                                  [order.id]: {
+                                    ...reviews[order.id],
+                                    rating: newRating,
+                                  },
+                                });
+                              }}
+                            >
+                              ★
+                            </span>
+                          ))}
+                        </div>
+                        <button onClick={() => submitReview(order.id)}>
+                          Submit Review
+                        </button>
+                      </div>
+                    )}
+
+                    <hr />
                   </div>
-                  <hr />
-                </div>
-              ))
+                ))}
+              </div>
             )}
           </div>
         );
