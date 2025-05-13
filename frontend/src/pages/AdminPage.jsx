@@ -10,6 +10,9 @@ const AdminPage = () => {
   const [allCustomers, setAllCustomers] = useState([]);
   const [discounts, setDiscounts] = useState([]);
   const [newDiscount, setNewDiscount] = useState("");
+  const [cuisineName, setCuisineName] = useState("");
+  const [imageFile, setImageFile] = useState(null);
+  const [cuisines, setCuisines] = useState([]);
 
   useEffect(() => {
     fetchPendingData();
@@ -264,6 +267,7 @@ const AdminPage = () => {
         return (
           <div className="admin-section">
             <h3>Discounts</h3>
+            <h4>Add New Discount</h4>
             <div className="promotion-create">
               <input
                 type="number"
@@ -276,6 +280,9 @@ const AdminPage = () => {
               <button onClick={handleCreatePromotion}>Create Promotion</button>
             </div>
 
+            <hr />
+
+            <h4>Existing Discounts</h4>
             {discounts.length === 0 ? (
               <p>No discounts available.</p>
             ) : (
@@ -308,6 +315,140 @@ const AdminPage = () => {
                       className="reject-btn"
                     >
                       Delete
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        );
+      case "cuisines":
+        return (
+          <div className="admin-section">
+            <h3>Cuisines</h3>
+
+            <div className="admin-cuisine-form">
+              <h4>Add New Cuisine</h4>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const formData = new FormData();
+                  if (imageFile) {
+                    formData.append("image", imageFile);
+                  }
+                  formData.append("name", cuisineName);
+
+                  axios
+                    .post(`${API_BASE_URL}/add-cuisine`, formData)
+                    .then((response) => {
+                      setCuisines([...cuisines, response.data]);
+                      setCuisineName("");
+                      setImageFile(null);
+                      alert("Cuisine added successfully!");
+                    })
+                    .catch((error) => {
+                      console.error("Cuisine couldn't be added:", error);
+                    });
+                }}
+              >
+                <div>
+                  <label>Cuisine Name:</label>
+                  <input
+                    type="text"
+                    value={cuisineName}
+                    onChange={(e) => setCuisineName(e.target.value)}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label>Upload Image:</label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => setImageFile(e.target.files[0])}
+                    required
+                  />
+                </div>
+
+                <button type="submit">Add Cuisine</button>
+              </form>
+            </div>
+
+            <hr />
+
+            <h4>Existing Cuisines</h4>
+            {cuisines.length === 0 ? (
+              <p>No cuisines available.</p>
+            ) : (
+              cuisines.map((cuisine) => (
+                <div key={cuisine.id} className="admin-card">
+                  <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                    <img
+                      src={cuisine.imageUrl}
+                      alt={cuisine.name}
+                      style={{ width: "80px", height: "80px", objectFit: "cover" }}
+                    />
+                    <input
+                      type="text"
+                      value={cuisine.name}
+                      onChange={(e) =>
+                        setCuisines((prev) =>
+                          prev.map((c) =>
+                            c.id === cuisine.id ? { ...c, name: e.target.value } : c
+                          )
+                        )
+                      }
+                    />
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const newFile = e.target.files[0];
+                        if (newFile) {
+                          const updated = new FormData();
+                          updated.append("name", cuisine.name);
+                          updated.append("image", newFile);
+
+                          axios
+                            .put(`${API_BASE_URL}/edit-cuisine/${cuisine.id}`, updated)
+                            .then((res) => {
+                              const updatedCuisine = res.data;
+                              setCuisines((prev) =>
+                                prev.map((c) =>
+                                  c.id === cuisine.id ? updatedCuisine : c
+                                )
+                              );
+                              alert("Cuisine updated successfully.");
+                            })
+                            .catch((err) =>
+                              console.error("Failed to update cuisine:", err)
+                            );
+                        }
+                      }}
+                    />
+                    <button
+                      className="approve-btn"
+                      onClick={() => {
+                        const updated = new FormData();
+                        updated.append("name", cuisine.name);
+                        axios
+                          .put(`${API_BASE_URL}/edit-cuisine/${cuisine.id}`, updated)
+                          .then((res) => {
+                            const updatedCuisine = res.data;
+                            setCuisines((prev) =>
+                              prev.map((c) =>
+                                c.id === cuisine.id ? updatedCuisine : c
+                              )
+                            );
+                            alert("Cuisine name updated.");
+                          })
+                          .catch((err) =>
+                            console.error("Failed to update name:", err)
+                          );
+                      }}
+                    >
+                      Save Name
                     </button>
                   </div>
                 </div>
@@ -350,9 +491,12 @@ const AdminPage = () => {
             <button onClick={() => setSelectedSection("discounts")}>
               Discounts
             </button>
+            <hr className="section-divider" />
+            <button onClick={() => setSelectedSection("cuisines")}>
+              Cuisines
+            </button>
           </div>
         </div>
-
         <div className="admin-content">{renderSection()}</div>
       </div>
     </div>
