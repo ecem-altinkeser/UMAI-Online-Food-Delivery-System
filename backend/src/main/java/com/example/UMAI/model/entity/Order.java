@@ -86,7 +86,7 @@ public class Order {
 
     public void calculateTotalPrice() {
         this.totalPrice = items.stream()
-                .mapToDouble(item -> item.getMenuItem().getPrice() * item.getQuantity())
+                .mapToDouble(item -> item.getMenuItem().getDiscountedPrice() * item.getQuantity())
                 .sum();
     }
 }

@@ -233,7 +233,7 @@ const RestaurantProfile = () => {
                   ) : (
                     <>
                       <div className="food-name">{item.name}</div>
-                      <div className="food-price">Price: ₺{item.price}</div>
+                      <div className="food-price">Price: ₺{item.discountedPrice}</div>
                       <div className="food-category">Category: {item.category}</div>
                       <div className="food-description">{item.description}</div>
                     </>

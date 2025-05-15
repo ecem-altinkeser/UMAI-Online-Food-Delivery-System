@@ -32,7 +32,10 @@ public class CustomerFavoriteController {
         if (favorites.size() != 0) {
             for (CustomerFavorite cFavorite : favorites) {
                 if (cFavorite.getCustomerId() == customerId) {
-                    restaurants.add(restaurantService.findRestaurant(cFavorite.getRestaurantId()));
+                    Restaurant restaurant = restaurantService.findRestaurant(cFavorite.getRestaurantId());
+                    if (!restaurant.getIsBanned() && restaurant.getStatus().equals("registered")) {
+                        restaurants.add(restaurant);
+                    }
                 }
             }    
         }

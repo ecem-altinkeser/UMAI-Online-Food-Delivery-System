@@ -18,7 +18,17 @@ const AdminPage = () => {
     fetchPendingData();
     fetchAllUsers();
     fetchDiscounts();
+    fetchCuisines();
   }, []);
+
+  const fetchCuisines = async () => {
+    try {
+      const response = await axios.get("http://localhost:8080/api/cuisine/get-cuisine-types");
+      setCuisines(response.data);
+    } catch (error) {
+      console.error("Error fetching cuisines:", error);
+    }
+  };
 
   const handleBanToggle = async (type, id, action) => {
     try {
@@ -339,7 +349,7 @@ const AdminPage = () => {
                   formData.append("name", cuisineName);
 
                   axios
-                    .post(`${API_BASE_URL}/add-cuisine`, formData)
+                    .post(`http://localhost:8080/api/cuisine/add-cuisine`, formData)
                     .then((response) => {
                       setCuisines([...cuisines, response.data]);
                       setCuisineName("");
@@ -384,11 +394,14 @@ const AdminPage = () => {
               cuisines.map((cuisine) => (
                 <div key={cuisine.id} className="admin-card">
                   <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                    {/* Image Preview */}
                     <img
-                      src={cuisine.imageUrl}
+                      src={`data:image/jpeg;base64,${cuisine.image}`}
                       alt={cuisine.name}
                       style={{ width: "80px", height: "80px", objectFit: "cover" }}
                     />
+
+                    {/* Editable Name */}
                     <input
                       type="text"
                       value={cuisine.name}
@@ -400,40 +413,35 @@ const AdminPage = () => {
                         )
                       }
                     />
+
+                    {/* Upload New Image */}
                     <input
                       type="file"
                       accept="image/*"
                       onChange={(e) => {
                         const newFile = e.target.files[0];
                         if (newFile) {
-                          const updated = new FormData();
-                          updated.append("name", cuisine.name);
-                          updated.append("image", newFile);
-
-                          axios
-                            .put(`${API_BASE_URL}/edit-cuisine/${cuisine.id}`, updated)
-                            .then((res) => {
-                              const updatedCuisine = res.data;
-                              setCuisines((prev) =>
-                                prev.map((c) =>
-                                  c.id === cuisine.id ? updatedCuisine : c
-                                )
-                              );
-                              alert("Cuisine updated successfully.");
-                            })
-                            .catch((err) =>
-                              console.error("Failed to update cuisine:", err)
-                            );
+                          setCuisines((prev) =>
+                            prev.map((c) =>
+                              c.id === cuisine.id ? { ...c, newImageFile: newFile } : c
+                            )
+                          );
                         }
                       }}
                     />
+
+                    {/* Save Button (Name and/or Image) */}
                     <button
                       className="approve-btn"
                       onClick={() => {
-                        const updated = new FormData();
-                        updated.append("name", cuisine.name);
+                        const formData = new FormData();
+                        formData.append("name", cuisine.name);
+                        if (cuisine.newImageFile) {
+                          formData.append("image", cuisine.newImageFile);
+                        }
+
                         axios
-                          .put(`${API_BASE_URL}/edit-cuisine/${cuisine.id}`, updated)
+                          .put(`http://localhost:8080/api/cuisine/edit-cuisine/${cuisine.id}`, formData)
                           .then((res) => {
                             const updatedCuisine = res.data;
                             setCuisines((prev) =>
@@ -441,19 +449,36 @@ const AdminPage = () => {
                                 c.id === cuisine.id ? updatedCuisine : c
                               )
                             );
-                            alert("Cuisine name updated.");
+                            alert("Cuisine updated.");
                           })
-                          .catch((err) =>
-                            console.error("Failed to update name:", err)
-                          );
+                          .catch((err) => console.error("Failed to update cuisine:", err));
                       }}
                     >
-                      Save Name
+                      Save Cuisine
+                    </button>
+
+                    {/* Delete Button */}
+                    <button
+                      className="delete-btn"
+                      onClick={() => {
+                        if (window.confirm(`Are you sure you want to delete "${cuisine.name}"?`)) {
+                          axios
+                            .delete(`http://localhost:8080/api/cuisine/delete-cuisine/${cuisine.id}`)
+                            .then(() => {
+                              setCuisines((prev) => prev.filter((c) => c.id !== cuisine.id));
+                              alert("Cuisine deleted.");
+                            })
+                            .catch((err) => console.error("Failed to delete cuisine:", err));
+                        }
+                      }}
+                    >
+                      Delete
                     </button>
                   </div>
                 </div>
               ))
             )}
+
           </div>
         );
       default:

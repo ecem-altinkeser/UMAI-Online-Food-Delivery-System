@@ -44,6 +44,7 @@ public class MenuItemServiceImpl implements MenuItemService {
         menuItem.setPrice(price);
         menuItem.setCategory(category);
         menuItem.setRestaurant(restaurant);
+        menuItem.setDiscountedPrice(price);
         if (image != null && !image.isEmpty()) {
             try {
                 byte[] imageData = image.getBytes();

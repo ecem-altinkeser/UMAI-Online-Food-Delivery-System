@@ -3,6 +3,7 @@ package com.example.UMAI.model.entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Column;
@@ -30,6 +31,10 @@ public class Cuisine {
     @Column(name = "name", nullable = false, unique = true)
     private String name;
 
+    @Lob
+    @Column(name = "image", columnDefinition = "LONGBLOB")
+    private byte[] image;
+    
     @ManyToMany(mappedBy = "cuisines")
     @JsonIgnore
     private List<Restaurant> restaurants;

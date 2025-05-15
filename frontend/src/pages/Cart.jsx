@@ -52,7 +52,7 @@ const Cart = () => {
 
   // Toplam fiyat hesabı
   const totalPrice = cart.reduce(
-    (acc, item) => acc + item.price * item.quantity,
+    (acc, item) => acc + item.discountedPrice * item.quantity,
     0
   );
 
@@ -138,7 +138,7 @@ const Cart = () => {
               />
               <div className="cart-item-details">
                 <span className="cart-item-name">{item.name}</span>
-                <p className="cart-item-price">${item.price * item.quantity}</p>
+                <p className="cart-item-price">${item.discountedPrice * item.quantity}</p>
                 <div className="cart-item-quantity">
                   <button onClick={() => decreaseQuantity(item.id)}>-</button>
                   <span>Quantity: {item.quantity}</span>

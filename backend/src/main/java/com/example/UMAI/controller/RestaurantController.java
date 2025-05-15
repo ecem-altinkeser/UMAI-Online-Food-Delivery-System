@@ -20,9 +20,7 @@ import com.example.UMAI.model.dto.RestaurantAccountDTO;
 import com.example.UMAI.model.dto.RestaurantAccountUpdateDTO;
 import com.example.UMAI.model.dto.RestaurantOrderDTO;
 import com.example.UMAI.model.dto.RestaurantPreviewDTO;
-
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
