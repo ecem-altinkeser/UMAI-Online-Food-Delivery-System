@@ -98,6 +98,7 @@ public class MenuItemController {
                     menuItem.getName(),
                     menuItem.getDescription(),
                     menuItem.getPrice(),
+                    menuItem.getDiscountedPrice(),
                     menuItem.getCategory(),
                     menuItem.getRestaurant().getId(),
                     base64Image

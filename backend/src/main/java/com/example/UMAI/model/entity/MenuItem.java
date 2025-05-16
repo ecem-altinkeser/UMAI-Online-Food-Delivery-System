@@ -29,6 +29,10 @@ public class MenuItem {
     @DecimalMin(value = "0.00", message = "*Price has to be non negative number")
     private double price;
 
+    @Column(name = "discounted_price", nullable = false)
+    @DecimalMin(value = "0.00", message = "*Discounted price has to be non-negative")
+    private double discountedPrice;
+
     @Lob
     @Column(name = "image", columnDefinition = "LONGBLOB")
     private byte[] image;

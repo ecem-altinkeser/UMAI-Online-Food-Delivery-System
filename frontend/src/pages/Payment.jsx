@@ -109,7 +109,7 @@ const Payment = () => {
             {cart.map((item) => (
               <li key={item.id}>
                 <strong>{item.name}</strong> × {item.quantity} = $
-                {item.price * item.quantity}
+                {item.discountedPrice * item.quantity}
               </li>
             ))}
           </ul>

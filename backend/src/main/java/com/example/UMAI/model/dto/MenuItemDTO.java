@@ -23,6 +23,10 @@ public class MenuItemDTO {
     @DecimalMin(value = "0.00", inclusive = true, message = "Price must be a non-negative number")
     private Double price;
 
+    @NotNull(message = "Price is required")
+    @DecimalMin(value = "0.00", inclusive = true, message = "Price must be a non-negative number")
+    private Double discountedPrice;
+
     @NotBlank(message = "Category is required")
     private String category;
 

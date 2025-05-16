@@ -278,7 +278,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                       {(order.items || []).map((item) => (
                         <li key={item.id}>
                           {item.menuItem.name} x{item.quantity} - $
-                          {item.menuItem.price}
+                          {item.menuItem.discountedPrice}
                         </li>
                       ))}
                     </ul>

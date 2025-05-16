@@ -12,7 +12,6 @@ import com.example.UMAI.model.entity.Courier;
 import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.service.interfaces.OrderService;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import java.util.List;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;

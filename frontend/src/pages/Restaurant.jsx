@@ -168,13 +168,6 @@ const PublicRestaurant = () => {
             {/* Check if menuItems is available, if not display "No items available" */}
             {menuItems && menuItems.length > 0 ? (
               menuItems.map((item) => {
-                const discountedPrice = discount
-                  ? (
-                    item.price *
-                    (1 - discount.discountPercentage / 100)
-                  ).toFixed(2)
-                  : item.price;
-
                 return (
                   <div key={item.id} className="menu-item">
                     <h3>{item.name}</h3>
@@ -192,7 +185,7 @@ const PublicRestaurant = () => {
                           ${item.price}
                         </span>
                         <span style={{ fontWeight: "bold", color: "green" }}>
-                          ${discountedPrice}
+                          ${item.discountedPrice}
                         </span>
                       </p>
                     ) : (

@@ -219,7 +219,7 @@ const Home = () => {
                 }`}
               onClick={() => handleCuisineClick(cuisine.name)}
             >
-              <img src={cuisines[getRandomCuisineIndex(5)].image} alt={cuisine.name} />
+              <img src={`data:image/jpeg;base64,${cuisine.image}`} alt={cuisine.name} />
               <p>{cuisine.name}</p>
             </div>
           ))}
