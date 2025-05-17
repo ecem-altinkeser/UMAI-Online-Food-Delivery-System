@@ -20,8 +20,8 @@ const restaurantImg = [
   { name: "r3", image: "/src/assets/r3.jpg" },
   { name: "r4", image: "/src/assets/r4.jpg" },
   { name: "r5", image: "/src/assets/r5.jpg" },
-  { name: "r6", image: "/src/assets/r6.jpg" }
-]
+  { name: "r6", image: "/src/assets/r6.jpg" },
+];
 
 const PublicRestaurant = () => {
   const { id } = useParams(); // Restaurant ID'sini URL'den al
@@ -68,8 +68,8 @@ const PublicRestaurant = () => {
     if (Restaurant) {
       setRestaurant(Restaurant);
       setName(Restaurant.restaurantName);
-      console.log("here");
-      console.log(Restaurant);
+      console.log("here"); //
+      console.log(Restaurant); //
     }
   }, [Restaurant]);
 
@@ -92,19 +92,27 @@ const PublicRestaurant = () => {
       return;
     }
     if (isFavourite) {
-      axios.delete(`http://localhost:8080/api/customer-favorite/${customerId}/remove-favorite/${id}`)
+      axios
+        .delete(
+          `http://localhost:8080/api/customer-favorite/${customerId}/remove-favorite/${id}`
+        )
         .then(() => {
-          setFavouriteRestaurants((prev) => prev.filter((rest) => rest.id !== restaurant.id));
+          setFavouriteRestaurants((prev) =>
+            prev.filter((rest) => rest.id !== restaurant.id)
+          );
         })
-        .catch(error => {
+        .catch((error) => {
           console.error("Error removing favorite restaurant:", error);
         });
     } else {
-      axios.post(`http://localhost:8080/api/customer-favorite/${customerId}/add-favorites/${id}`)
+      axios
+        .post(
+          `http://localhost:8080/api/customer-favorite/${customerId}/add-favorites/${id}`
+        )
         .then(() => {
           setFavouriteRestaurants((prev) => [...prev, restaurant]);
         })
-        .catch(error => {
+        .catch((error) => {
           console.error("Error adding favorite restaurant:", error);
         });
     }
@@ -120,7 +128,10 @@ const PublicRestaurant = () => {
       ...item,
       quantity: 1,
       restaurantId: restaurant.id, // restaurant objesinden alınan ID
+      restaurantName: restaurant.restaurantName,
     };
+    console.log("rNameeeeee:   " + restaurant.restaurantName); //
+    console.log("Item being added to cart:", itemWithRestaurant);
 
     const existingItem = cart.find((cartItem) => cartItem.id === item.id);
 

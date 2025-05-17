@@ -16,8 +16,7 @@
   margin-bottom: 1rem;
   /*margin-left: -100px;*/
   background: #f9f9f9;
-  height: 150px;
-  /* Fixed height */
+  height: auto;
   width: 500px;
   display: flex;
   /* Ensure it can align its content */
@@ -25,8 +24,8 @@
   /* Align the content vertically */
   justify-content: space-between;
   /* Distribute space evenly within the box */
-  overflow: hidden;
-  /* Hide any content that overflows */
+  word-wrap: break-word;
+  word-break: break-word;
 }
 
 .admin-card-buttons {

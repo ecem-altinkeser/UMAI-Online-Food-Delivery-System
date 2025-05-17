@@ -35,8 +35,8 @@ const Payment = () => {
 
   const user = JSON.parse(localStorage.getItem("user")); // Kullanıcıyı localStorage'dan al
   const customerId = user?.id;
-  console.log("restaurantId: ", cartRestaurantId);
-  console.log("cusId", customerId);
+  console.log("restaurantId: ", cartRestaurantId); //
+  console.log("cusId", customerId); //
 
   // Handler for both buttons
   const handlePaymentProcess = async (withPayment) => {
@@ -83,15 +83,10 @@ const Payment = () => {
 
       const data = await response.json();
       console.log("Payment processed:", data);
-      
+
       //After succesfull order make the cart item empty
       setCart([]);
-      alert("Order placed successfully!");
       navigate("/success");
-
-
-
-
     } catch (error) {
       console.error("Error processing payment:", error);
       alert("Payment or order failed. Please try again.");

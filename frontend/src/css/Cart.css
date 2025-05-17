@@ -29,6 +29,12 @@
     font-weight: bold;
   }
 
+  .cart-item-restaurant-name {
+    font-size: 1.1rem;
+    color: #3c3c3c;
+    margin-top: 4px;
+  }
+
   .cart-item-price {
     font-size: 1.5rem;
     font-weight: bold;
