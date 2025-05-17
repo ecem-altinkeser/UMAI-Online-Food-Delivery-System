@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, use } from "react";
 import { useNavigate } from "react-router-dom";
 import "../css/CustomerProfile.css";
 import { useDeleteUserMutation, useUpdateUserMutation } from "../store";
@@ -92,8 +92,14 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
   const [errorMessage, setErrorMessage] = useState("");
   const [activeTipOrder, setActiveTipOrder] = useState(null);
   const [activeReviewOrder, setActiveReviewOrder] = useState(null);
+  const [activeRefundOrder, setActiveRefundOrder] = useState(null);
   const [tipAmounts, setTipAmounts] = useState({});
   const [reviews, setReviews] = useState({});
+  const [refunds, setRefunds] = useState({});
+  const [tippedOrders, setTippedOrders] = useState(new Set());
+  const [reviewedOrders, setReviewedOrders] = useState(new Set());
+  const [refundedOrders, setRefundedOrders] = useState(new Set());
+
   /*
   const handleTip = (orderId) => {
     // Handle tip logic, like showing a prompt for a tip amount
@@ -115,17 +121,26 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
   const handleTip = (orderId) => {
     setActiveTipOrder(orderId === activeTipOrder ? null : orderId); // Toggle
     setActiveReviewOrder(null);
+    setActiveRefundOrder(null);
   };
 
   const handleReview = (orderId) => {
     setActiveReviewOrder(orderId === activeReviewOrder ? null : orderId); // Toggle
     setActiveTipOrder(null);
+    setActiveRefundOrder(null);
+  };
+
+  const handleRefund = (orderId) => {
+    setActiveRefundOrder(orderId === activeRefundOrder ? null : orderId); // Toggle
+    setActiveTipOrder(null);
+    setActiveReviewOrder(null);
   };
 
   const submitTip = (orderId) => {
     const amount = tipAmounts[orderId];
     alert(`You tipped $${amount} for order #${orderId}`);
     // Add logic to send tip to backend here
+    setTippedOrders(new Set([...tippedOrders, orderId]));
     setActiveTipOrder(null);
   };
 
@@ -135,7 +150,16 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
       `You reviewed order #${orderId} with ${review.rating} stars and said: "${review.text}"`
     );
     // Add logic to save review to backend here
+    setReviewedOrders(new Set([...reviewedOrders, orderId]));
     setActiveReviewOrder(null);
+  };
+
+  const submitRefund = (orderId) => {
+    const refund = refunds[orderId];
+    alert(`You sent the refund request with reason: "${refund.text}"`);
+    // Add logic to save refunds to backend here
+    setRefundedOrders(new Set([...refundedOrders, orderId]));
+    setActiveRefundOrder(null);
   };
 
   const handleCancel = (orderId) => {
@@ -287,23 +311,53 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                     {/* Buttons */}
                     <div className="order-actions">
                       <button
-                        onClick={() => handleTip(order.id)}
-                        className={
+                        onClick={() => {
+                          if (tippedOrders.has(order.id)) {
+                            alert("You already tipped for this order.");
+                          } else {
+                            handleTip(order.id);
+                          }
+                        }}
+                        className={`order-btn ${
                           activeTipOrder === order.id ? "active-button" : ""
-                        }
+                        } ${tippedOrders.has(order.id) ? "disabled" : ""}`}
                       >
                         Tip
                       </button>
                       <button
-                        onClick={() => handleReview(order.id)}
-                        className={
+                        onClick={() => {
+                          if (reviewedOrders.has(order.id)) {
+                            alert(
+                              "You already submitted a review for this order."
+                            );
+                          } else {
+                            handleReview(order.id);
+                          }
+                        }}
+                        className={`order-btn ${
                           activeReviewOrder === order.id ? "active-button" : ""
-                        }
+                        } ${reviewedOrders.has(order.id) ? "disabled" : ""}`}
                       >
                         Review
                       </button>
                       <button onClick={() => handleCancel(order.id)}>
                         Cancel Order
+                      </button>
+                      <button
+                        onClick={() => {
+                          if (refundedOrders.has(order.id)) {
+                            alert(
+                              "You already requested a refund for this order."
+                            );
+                          } else {
+                            handleRefund(order.id);
+                          }
+                        }}
+                        className={`order-btn ${
+                          activeRefundOrder === order.id ? "active-button" : ""
+                        } ${refundedOrders.has(order.id) ? "disabled" : ""}`}
+                      >
+                        Refund Order
                       </button>
                     </div>
 
@@ -373,6 +427,28 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                         </div>
                         <button onClick={() => submitReview(order.id)}>
                           Submit Review
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Refund Input Box */}
+                    {activeRefundOrder === order.id && (
+                      <div className="refund-box">
+                        <textarea
+                          placeholder="Write your refund reason..."
+                          value={refunds[order.id]?.text || ""}
+                          onChange={(e) =>
+                            setRefunds({
+                              ...refunds,
+                              [order.id]: {
+                                ...refunds[order.id],
+                                text: e.target.value,
+                              },
+                            })
+                          }
+                        />
+                        <button onClick={() => submitRefund(order.id)}>
+                          Submit Request
                         </button>
                       </div>
                     )}

@@ -23,7 +23,9 @@ const AdminPage = () => {
 
   const fetchCuisines = async () => {
     try {
-      const response = await axios.get("http://localhost:8080/api/cuisine/get-cuisine-types");
+      const response = await axios.get(
+        "http://localhost:8080/api/cuisine/get-cuisine-types"
+      );
       setCuisines(response.data);
     } catch (error) {
       console.error("Error fetching cuisines:", error);
@@ -132,6 +134,8 @@ const AdminPage = () => {
     }
   };
 
+  const handleRefundAction = async (type, id, action) => {};
+
   const renderEntityCard = (entity, type) => (
     <div key={entity.id} className="admin-card">
       {type === "restaurant" && (
@@ -147,7 +151,7 @@ const AdminPage = () => {
       {type === "courier" && (
         <>
           <p>
-            <strong>Name:</strong> {entity.firstName} {entity.lastName}
+            <strong>Name:</strong> {entity.firstname} {entity.lastname}
           </p>
           <p>
             <strong>Phone:</strong> {entity.phoneNumber}
@@ -349,7 +353,10 @@ const AdminPage = () => {
                   formData.append("name", cuisineName);
 
                   axios
-                    .post(`http://localhost:8080/api/cuisine/add-cuisine`, formData)
+                    .post(
+                      `http://localhost:8080/api/cuisine/add-cuisine`,
+                      formData
+                    )
                     .then((response) => {
                       setCuisines([...cuisines, response.data]);
                       setCuisineName("");
@@ -393,12 +400,22 @@ const AdminPage = () => {
             ) : (
               cuisines.map((cuisine) => (
                 <div key={cuisine.id} className="admin-card">
-                  <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "1rem",
+                    }}
+                  >
                     {/* Image Preview */}
                     <img
                       src={`data:image/jpeg;base64,${cuisine.image}`}
                       alt={cuisine.name}
-                      style={{ width: "80px", height: "80px", objectFit: "cover" }}
+                      style={{
+                        width: "80px",
+                        height: "80px",
+                        objectFit: "cover",
+                      }}
                     />
 
                     {/* Editable Name */}
@@ -408,7 +425,9 @@ const AdminPage = () => {
                       onChange={(e) =>
                         setCuisines((prev) =>
                           prev.map((c) =>
-                            c.id === cuisine.id ? { ...c, name: e.target.value } : c
+                            c.id === cuisine.id
+                              ? { ...c, name: e.target.value }
+                              : c
                           )
                         )
                       }
@@ -423,7 +442,9 @@ const AdminPage = () => {
                         if (newFile) {
                           setCuisines((prev) =>
                             prev.map((c) =>
-                              c.id === cuisine.id ? { ...c, newImageFile: newFile } : c
+                              c.id === cuisine.id
+                                ? { ...c, newImageFile: newFile }
+                                : c
                             )
                           );
                         }
@@ -441,7 +462,10 @@ const AdminPage = () => {
                         }
 
                         axios
-                          .put(`http://localhost:8080/api/cuisine/edit-cuisine/${cuisine.id}`, formData)
+                          .put(
+                            `http://localhost:8080/api/cuisine/edit-cuisine/${cuisine.id}`,
+                            formData
+                          )
                           .then((res) => {
                             const updatedCuisine = res.data;
                             setCuisines((prev) =>
@@ -451,7 +475,9 @@ const AdminPage = () => {
                             );
                             alert("Cuisine updated.");
                           })
-                          .catch((err) => console.error("Failed to update cuisine:", err));
+                          .catch((err) =>
+                            console.error("Failed to update cuisine:", err)
+                          );
                       }}
                     >
                       Save Cuisine
@@ -461,14 +487,24 @@ const AdminPage = () => {
                     <button
                       className="delete-btn"
                       onClick={() => {
-                        if (window.confirm(`Are you sure you want to delete "${cuisine.name}"?`)) {
+                        if (
+                          window.confirm(
+                            `Are you sure you want to delete "${cuisine.name}"?`
+                          )
+                        ) {
                           axios
-                            .delete(`http://localhost:8080/api/cuisine/delete-cuisine/${cuisine.id}`)
+                            .delete(
+                              `http://localhost:8080/api/cuisine/delete-cuisine/${cuisine.id}`
+                            )
                             .then(() => {
-                              setCuisines((prev) => prev.filter((c) => c.id !== cuisine.id));
+                              setCuisines((prev) =>
+                                prev.filter((c) => c.id !== cuisine.id)
+                              );
                               alert("Cuisine deleted.");
                             })
-                            .catch((err) => console.error("Failed to delete cuisine:", err));
+                            .catch((err) =>
+                              console.error("Failed to delete cuisine:", err)
+                            );
                         }
                       }}
                     >
@@ -478,7 +514,65 @@ const AdminPage = () => {
                 </div>
               ))
             )}
+          </div>
+        );
+      case "refundRequests":
+        const dummyRefunds = [
+          {
+            id: 1,
+            orderId: 1001,
+            customerId: 201,
+            reason: "Food was cold and missing items.",
+          },
+          {
+            id: 2,
+            orderId: 1002,
+            customerId: 202,
+            reason: "Received the wrong order.",
+          },
+          {
+            id: 3,
+            orderId: 1003,
+            customerId: 203,
+            reason: "Delivery was delayed by 2 hours.",
+          },
+        ];
+        return (
+          <div className="admin-section">
+            <h3>Refund Requests</h3>
 
+            {dummyRefunds.map((entity) => (
+              <div key={entity.id} className="admin-card">
+                <p>
+                  <strong>Order ID:</strong> {entity.orderId}
+                </p>
+                <p>
+                  <strong>Customer ID:</strong> {entity.customerId}
+                </p>
+                <p>
+                  <strong>Refund Reason:</strong> {entity.reason}
+                </p>
+
+                <div className="admin-card-buttons">
+                  <button
+                    onClick={() =>
+                      handleRefundAction("refund", entity.id, "accept")
+                    }
+                    className="approve-btn"
+                  >
+                    Accept
+                  </button>
+                  <button
+                    onClick={() =>
+                      handleRefundAction("refund", entity.id, "reject")
+                    }
+                    className="reject-btn"
+                  >
+                    Reject
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         );
       default:
@@ -511,6 +605,10 @@ const AdminPage = () => {
             <hr className="section-divider" />
             <button onClick={() => setSelectedSection("allCustomers")}>
               All Customers
+            </button>
+            <hr className="section-divider" />
+            <button onClick={() => setSelectedSection("refundRequests")}>
+              Refund Requests
             </button>
             <hr className="section-divider" />
             <button onClick={() => setSelectedSection("discounts")}>

@@ -11,9 +11,12 @@ const Cart = () => {
   const user = JSON.parse(localStorage.getItem("user")); // Kullanıcıyı localStorage'dan al
   const customerId = user?.id;
   const cartRestaurantId = cart.length > 0 ? cart[0].restaurantId : null;
-  console.log("User:", user);
-  console.log("Customer ID:", customerId);
-  console.log("rId: ", cartRestaurantId);
+  const restaurantName =
+    cart.length > 0 ? cart[1].restaurantName : "Unknown Restaurant";
+  console.log("User:", user); //
+  console.log("Customer ID:", customerId); //
+  console.log("rId: ", cartRestaurantId); //
+  console.log("rName: ", restaurantName); //
 
   useEffect(() => {
     // Eğer kullanıcı giriş yapmamışsa, login sayfasına yönlendir
@@ -23,7 +26,7 @@ const Cart = () => {
     }
 
     // Debug için: Cart yüklendiğinde güncel veriyi logla.
-    console.log("Current Cart:", cart);
+    console.log("Current Cart:", cart); //
   }, [cart, user, navigate]); // user ve cart değiştiğinde effect yeniden çalışacak
 
   // Ürün sayısını artırma fonksiyonu
@@ -138,7 +141,12 @@ const Cart = () => {
               />
               <div className="cart-item-details">
                 <span className="cart-item-name">{item.name}</span>
-                <p className="cart-item-price">${item.discountedPrice * item.quantity}</p>
+                <p className="cart-item-restaurant-name">
+                  From: {restaurantName}
+                </p>
+                <p className="cart-item-price">
+                  ${item.discountedPrice * item.quantity}
+                </p>
                 <div className="cart-item-quantity">
                   <button onClick={() => decreaseQuantity(item.id)}>-</button>
                   <span>Quantity: {item.quantity}</span>
