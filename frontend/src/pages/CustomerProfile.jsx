@@ -311,8 +311,13 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                     {/* Buttons */}
                     <div className="order-actions">
                       <button
-                        onClick={() => handleTip(order.id)}
-                        disabled={tippedOrders.has(order.id)}
+                        onClick={() => {
+                          if (tippedOrders.has(order.id)) {
+                            alert("You already tipped for this order.");
+                          } else {
+                            handleTip(order.id);
+                          }
+                        }}
                         className={`order-btn ${
                           activeTipOrder === order.id ? "active-button" : ""
                         } ${tippedOrders.has(order.id) ? "disabled" : ""}`}
@@ -320,8 +325,15 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                         Tip
                       </button>
                       <button
-                        onClick={() => handleReview(order.id)}
-                        disabled={reviewedOrders.has(order.id)}
+                        onClick={() => {
+                          if (reviewedOrders.has(order.id)) {
+                            alert(
+                              "You already submitted a review for this order."
+                            );
+                          } else {
+                            handleReview(order.id);
+                          }
+                        }}
                         className={`order-btn ${
                           activeReviewOrder === order.id ? "active-button" : ""
                         } ${reviewedOrders.has(order.id) ? "disabled" : ""}`}
@@ -332,8 +344,15 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                         Cancel Order
                       </button>
                       <button
-                        onClick={() => handleRefund(order.id)}
-                        disabled={refundedOrders.has(order.id)}
+                        onClick={() => {
+                          if (refundedOrders.has(order.id)) {
+                            alert(
+                              "You already requested a refund for this order."
+                            );
+                          } else {
+                            handleRefund(order.id);
+                          }
+                        }}
                         className={`order-btn ${
                           activeRefundOrder === order.id ? "active-button" : ""
                         } ${refundedOrders.has(order.id) ? "disabled" : ""}`}
