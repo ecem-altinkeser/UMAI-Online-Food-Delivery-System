@@ -1,9 +1,9 @@
 // src/pages/CourierOrders.jsx
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 
 export default function CourierOrders() {
-  const user = JSON.parse(localStorage.getItem('user'));
+  const user = JSON.parse(localStorage.getItem("user"));
   const courierId = user?.id;
   const [available, setAvailable] = useState(false);
   const [orderRequests, setOrderRequests] = useState([]);
@@ -14,103 +14,125 @@ export default function CourierOrders() {
   useEffect(() => {
     if (!courierId) return;
     // Availability
-    axios.get(`http://localhost:8080/api/courier/${courierId}/availability`)
-      .then(res => setAvailable(res.data))
-      .catch(() => { });
+    axios
+      .get(`http://localhost:8080/api/courier/${courierId}/availability`)
+      .then((res) => setAvailable(res.data))
+      .catch(() => {});
     // Incoming requests
-    axios.get(`http://localhost:8080/api/courier/${courierId}/order-requests`)
-      .then(res => {
-        console.log('🛠 order-requests payload:', res.data);
+    axios
+      .get(`http://localhost:8080/api/courier/${courierId}/order-requests`)
+      .then((res) => {
+        console.log("🛠 order-requests payload:", res.data);
         if (Array.isArray(res.data)) {
           setOrderRequests(res.data);
         } else {
-          console.error('Expected an array, got:', res.data);
-          setOrderRequests([]);          // fall back to empty
+          console.error("Expected an array, got:", res.data);
+          setOrderRequests([]); // fall back to empty
         }
       })
-      .catch(err => {
-        console.error('Fetch error:', err);
+      .catch((err) => {
+        console.error("Fetch error:", err);
         setOrderRequests([]);
       });
     // Already accepted (in case of page reload)
-    axios.get(`http://localhost:8080/api/courier/${courierId}/orders`)
-      .then(res => {
+    axios
+      .get(`http://localhost:8080/api/courier/${courierId}/orders`)
+      .then((res) => {
         const all = res.data;
-        setAcceptedOrders(all.filter(o => ['COURIER_ASSIGNED', 'ON_THE_WAY'].includes(o.status)));
+        setAcceptedOrders(
+          all.filter((o) =>
+            ["COURIER_ASSIGNED", "ON_THE_WAY"].includes(o.status)
+          )
+        );
         // you can also pull delivered here if you like
       })
-      .catch(() => { });
+      .catch(() => {});
   }, [courierId]);
 
   // Toggle availability
   const toggleAvailable = () => {
-    axios.put(`http://localhost:8080/api/courier/${courierId}/availability`, {
-      courierId,
-      available: !available
-    })
-      .then(res => setAvailable(res.data.available))
+    axios
+      .put(`http://localhost:8080/api/courier/${courierId}/availability`, {
+        courierId,
+        available: !available,
+      })
+      .then((res) => setAvailable(res.data.available))
       .catch(console.error);
   };
 
   // Accept / Reject handlers
-  const handleAccept = order => {
-    axios.put(`http://localhost:8080/api/courier/${courierId}/orders/${order.id}/accept`)
-      .then(res => {
+  const handleAccept = (order) => {
+    axios
+      .put(
+        `http://localhost:8080/api/courier/${courierId}/orders/${order.id}/accept`
+      )
+      .then((res) => {
         setAcceptedOrders([...acceptedOrders, res.data]);
-        setOrderRequests(orderRequests.filter(o => o.id !== order.id));
+        setOrderRequests(orderRequests.filter((o) => o.id !== order.id));
       })
       .catch(console.error);
   };
-  const handleReject = order => {
-    axios.put(`http://localhost:8080/api/courier/${courierId}/orders/${order.id}/reject`)
-      .then(res => {
-        setOrderRequests(orderRequests.filter(o => o.id !== order.id))
-        setRejectedOrders([...rejectedOrders, res.data])
+  const handleReject = (order) => {
+    axios
+      .put(
+        `http://localhost:8080/api/courier/${courierId}/orders/${order.id}/reject`
+      )
+      .then((res) => {
+        setOrderRequests(orderRequests.filter((o) => o.id !== order.id));
+        setRejectedOrders([...rejectedOrders, res.data]);
       })
       .catch(console.error);
   };
 
   // Move to “On the way”
-  const handleStartDelivery = order => {
+  const handleStartDelivery = (order) => {
     axios
-      .put(`http://localhost:8080/api/courier/${courierId}/orders/${order.id}/on-the-way`)
-      .then(res => {
+      .put(
+        `http://localhost:8080/api/courier/${courierId}/orders/${order.id}/on-the-way`
+      )
+      .then((res) => {
         // update your local state so the UI re-renders with the new status
-        setAcceptedOrders(acceptedOrders.map(o =>
-          o.id === order.id ? res.data : o
-        ));
+        setAcceptedOrders(
+          acceptedOrders.map((o) => (o.id === order.id ? res.data : o))
+        );
       })
-      .catch(err => {
+      .catch((err) => {
         console.error(err);
-        alert('Could not start delivery. Check console for details.');
+        alert("Could not start delivery. Check console for details.");
       });
   };
 
   // Mark Delivered
-  const handleDelivered = order => {
-    axios.put(`http://localhost:8080/api/courier/${courierId}/orders/${order.id}/delivered`)
-      .then(res => {
-        setAcceptedOrders(acceptedOrders.filter(o => o.id !== order.id));
+  const handleDelivered = (order) => {
+    axios
+      .put(
+        `http://localhost:8080/api/courier/${courierId}/orders/${order.id}/delivered`
+      )
+      .then((res) => {
+        setAcceptedOrders(acceptedOrders.filter((o) => o.id !== order.id));
         // you could also push into a delivered list
       })
       .catch(console.error);
   };
 
-  const fmtDate = d => new Date(d).toLocaleString();
+  const fmtDate = (d) => new Date(d).toLocaleString();
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
+    <div style={{ padding: "2rem", fontFamily: "sans-serif" }}>
       <h2>Courier Dashboard</h2>
       <div>
-        <strong>Availability:</strong>{' '}
-        <button onClick={toggleAvailable} style={{
-          backgroundColor: available ? 'green' : 'red',
-          color: 'white',
-          border: 'none',
-          padding: '8px 16px',
-          cursor: 'pointer',
-        }}>
-          {available ? 'Go Offline' : 'Go Online'}
+        <strong>Availability:</strong>{" "}
+        <button
+          onClick={toggleAvailable}
+          style={{
+            backgroundColor: available ? "green" : "red",
+            color: "white",
+            border: "none",
+            padding: "8px 16px",
+            cursor: "pointer",
+          }}
+        >
+          {available ? "Go Offline" : "Go Online"}
         </button>
       </div>
 
@@ -118,61 +140,89 @@ export default function CourierOrders() {
 
       <section>
         <h3>Incoming Order Requests</h3>
-        {orderRequests.length === 0
-          ? <p>No new requests.</p>
-          : orderRequests.map(order => (
-            <div key={order.id} style={{ border: '1px solid #ccc', margin: '8px 0', padding: '8px' }}>
-              <p><strong>Order #{order.id}</strong> from {order.restaurantName}</p>
+        {orderRequests.length === 0 ? (
+          <p>No new requests.</p>
+        ) : (
+          orderRequests.map((order) => (
+            <div
+              key={order.id}
+              style={{
+                border: "1px solid #ccc",
+                margin: "8px 0",
+                padding: "8px",
+              }}
+            >
+              <p>
+                <strong>Order #{order.id}</strong> from {order.restaurantName}
+              </p>
               <p>Delivery to: {order.customerAddress}</p>
               <p>Requested at: {fmtDate(order.orderTime)}</p>
-              <button style={{
-                backgroundColor: 'green',
-                color: 'white',
-                border: 'none',
-                padding: '8px 16px',
-                cursor: 'pointer',
-              }} onClick={() => handleAccept(order)} >Accept</button>{' '}
-              <button style={{
-                backgroundColor: 'red',
-                color: 'white',
-                border: 'none',
-                padding: '8px 16px',
-                cursor: 'pointer',
-              }} onClick={() => handleReject(order)}>Reject</button>
+              <button
+                style={{
+                  backgroundColor: "green",
+                  color: "white",
+                  border: "none",
+                  padding: "8px 16px",
+                  cursor: "pointer",
+                }}
+                onClick={() => handleAccept(order)}
+              >
+                Accept
+              </button>{" "}
+              <button
+                style={{
+                  backgroundColor: "red",
+                  color: "white",
+                  border: "none",
+                  padding: "8px 16px",
+                  cursor: "pointer",
+                }}
+                onClick={() => handleReject(order)}
+              >
+                Reject
+              </button>
             </div>
           ))
-        }
+        )}
       </section>
 
       <hr />
 
       <section>
         <h3>Accepted Orders</h3>
-        {acceptedOrders.map(order => (
+        {acceptedOrders.map((order) => (
           <div key={order.id}>
-            <p>Order #{order.id} — Status: {order.status}</p>
+            <p>
+              Order #{order.id} — Status: {order.status}
+            </p>
 
             {/* 2) Attach it to your button */}
-            {order.status === 'COURIER_ASSIGNED' && (
-              <button style={{
-                backgroundColor: 'green',
-                color: 'white',
-                border: 'none',
-                padding: '8px 16px',
-                cursor: 'pointer',
-              }} onClick={() => handleStartDelivery(order)}>
+            {order.status === "COURIER_ASSIGNED" && (
+              <button
+                style={{
+                  backgroundColor: "green",
+                  color: "white",
+                  border: "none",
+                  padding: "8px 16px",
+                  cursor: "pointer",
+                }}
+                onClick={() => handleStartDelivery(order)}
+              >
                 Start Delivery
               </button>
             )}
 
-            {order.status === 'ON_THE_WAY' && (
-              <button style={{
-                backgroundColor: 'green',
-                color: 'white',
-                border: 'none',
-                padding: '8px 16px',
-                cursor: 'pointer',
-              }} onClick={() => handleDelivered(order)}>
+            {order.status === "ON_THE_WAY" && (
+              <button
+                style={{
+                  backgroundColor: "green",
+                  color: "white",
+                  border: "none",
+                  padding: "8px 16px",
+                  cursor: "pointer",
+                }}
+                onClick={() => handleDelivered(order)}
+              >
                 Mark Delivered
               </button>
             )}
@@ -184,15 +234,25 @@ export default function CourierOrders() {
 
       <section>
         <h3>Rejected Orders (this session)</h3>
-        {rejectedOrders.length === 0
-          ? <p>No rejections yet.</p>
-          : rejectedOrders.map(order => (
-            <div key={order.id} style={{ border: '1px solid #f88', margin: '8px 0', padding: '8px' }}>
-              <p><strong>Order #{order.id}</strong> – Rejected</p>
-              <p>Delivery to: {order.customerAddress || '—'}</p>
+        {rejectedOrders.length === 0 ? (
+          <p>No rejections yet.</p>
+        ) : (
+          rejectedOrders.map((order) => (
+            <div
+              key={order.id}
+              style={{
+                border: "1px solid #f88",
+                margin: "8px 0",
+                padding: "8px",
+              }}
+            >
+              <p>
+                <strong>Order #{order.id}</strong> – Rejected
+              </p>
+              <p>Delivery to: {order.customerAddress || "—"}</p>
             </div>
           ))
-        }
+        )}
       </section>
     </div>
   );

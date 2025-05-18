@@ -6,15 +6,15 @@ import "../css/CourierProfile.css";
 export default function CourierProfile({ setIsLoggedIn }) {
   const user = JSON.parse(localStorage.getItem("user"));
   const [firstname, setFirstname] = useState(user.firstname);
-  const [lastname, setLastname]   = useState(user.lastname);
-  const [email, setEmail]         = useState(user.email);
-  const [phone, setPhone]         = useState(user.phoneNumber);
-  const [vehicle, setVehicle]     = useState(user.vehicleType);
+  const [lastname, setLastname] = useState(user.lastname);
+  const [email, setEmail] = useState(user.email);
+  const [phone, setPhone] = useState(user.phoneNumber);
+  const [vehicle, setVehicle] = useState(user.vehicleType);
   const [successMsg, setSuccessMsg] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = async e => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const payload = {
       id: user.id,
@@ -22,18 +22,15 @@ export default function CourierProfile({ setIsLoggedIn }) {
       lastname,
       email,
       phoneNumber: phone,
-      vehicleType: vehicle
+      vehicleType: vehicle,
     };
 
     try {
-      const resp = await fetch(
-        "http://localhost:8080/api/courier/update",
-        {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        }
-      );
+      const resp = await fetch("http://localhost:8080/api/courier/update", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
       if (!resp.ok) throw new Error(await resp.text());
       const updated = await resp.json();
       localStorage.setItem("user", JSON.stringify(updated));
@@ -47,10 +44,9 @@ export default function CourierProfile({ setIsLoggedIn }) {
 
   const handleConfirmDelete = async () => {
     try {
-      const resp = await fetch(
-        `http://localhost:8080/api/courier/${user.id}`,
-        { method: "DELETE" }
-      );
+      const resp = await fetch(`http://localhost:8080/api/courier/${user.id}`, {
+        method: "DELETE",
+      });
       if (!resp.ok) throw new Error(await resp.text());
       // on success:
       localStorage.removeItem("user");
@@ -71,28 +67,28 @@ export default function CourierProfile({ setIsLoggedIn }) {
         <input
           type="text"
           value={firstname}
-          onChange={e => setFirstname(e.target.value)}
+          onChange={(e) => setFirstname(e.target.value)}
         />
 
         <label>Last Name</label>
         <input
           type="text"
           value={lastname}
-          onChange={e => setLastname(e.target.value)}
+          onChange={(e) => setLastname(e.target.value)}
         />
 
         <label>Email</label>
         <input
           type="email"
           value={email}
-          onChange={e => setEmail(e.target.value)}
+          onChange={(e) => setEmail(e.target.value)}
         />
 
         <label>Phone Number</label>
         <input
           type="tel"
           value={phone}
-          onChange={e => setPhone(e.target.value)}
+          onChange={(e) => setPhone(e.target.value)}
         />
 
         <label>Vehicle Type</label>
@@ -103,13 +99,9 @@ export default function CourierProfile({ setIsLoggedIn }) {
           readOnly
         />
 
-        <button type="submit">
-          Save Changes
-        </button>
+        <button type="submit">Save Changes</button>
 
-        {successMsg && (
-          <div className="success-msg">{successMsg}</div>
-        )}
+        {successMsg && <div className="success-msg">{successMsg}</div>}
       </form>
 
       {confirmDelete ? (

@@ -11,12 +11,9 @@ const Cart = () => {
   const user = JSON.parse(localStorage.getItem("user")); // Kullanıcıyı localStorage'dan al
   const customerId = user?.id;
   const cartRestaurantId = cart.length > 0 ? cart[0].restaurantId : null;
-  const restaurantName =
-    cart.length > 0 ? cart[1].restaurantName : "Unknown Restaurant";
   console.log("User:", user); //
   console.log("Customer ID:", customerId); //
   console.log("rId: ", cartRestaurantId); //
-  console.log("rName: ", restaurantName); //
 
   useEffect(() => {
     // Eğer kullanıcı giriş yapmamışsa, login sayfasına yönlendir
@@ -142,7 +139,7 @@ const Cart = () => {
               <div className="cart-item-details">
                 <span className="cart-item-name">{item.name}</span>
                 <p className="cart-item-restaurant-name">
-                  From: {restaurantName}
+                  From: {item.restaurantName}
                 </p>
                 <p className="cart-item-price">
                   ${item.discountedPrice * item.quantity}

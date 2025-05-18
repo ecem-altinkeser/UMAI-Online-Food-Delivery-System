@@ -319,6 +319,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                           }
                         }}
                         className={`order-btn ${
+                          //order.status  control
                           activeTipOrder === order.id ? "active-button" : ""
                         } ${tippedOrders.has(order.id) ? "disabled" : ""}`}
                       >
@@ -326,6 +327,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                       </button>
                       <button
                         onClick={() => {
+                          //order.status  control
                           if (reviewedOrders.has(order.id)) {
                             alert(
                               "You already submitted a review for this order."
@@ -336,7 +338,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                         }}
                         className={`order-btn ${
                           activeReviewOrder === order.id ? "active-button" : ""
-                        } ${reviewedOrders.has(order.id) ? "disabled" : ""}`}
+                        } ${reviewedOrders.has(order.id) ? "disabled" : ""}`} //order.status  control  this is for cancel button
                       >
                         Review
                       </button>
@@ -345,6 +347,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                       </button>
                       <button
                         onClick={() => {
+                          //order.status  control
                           if (refundedOrders.has(order.id)) {
                             alert(
                               "You already requested a refund for this order."

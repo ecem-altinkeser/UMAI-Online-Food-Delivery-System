@@ -35,25 +35,27 @@ const RestaurantProfile = () => {
   }, [RESTAURANT_ID]);
 
   useEffect(() => {
-    axios.get("http://localhost:8080/api/cuisine/get-cuisine-types")
-    .then((response) => {
-      setCuisineTypes(response.data);
-    })
-    .catch((error) => {
-      console.error("Error while fetching cuisine types.");
-    });
+    axios
+      .get("http://localhost:8080/api/cuisine/get-cuisine-types")
+      .then((response) => {
+        setCuisineTypes(response.data);
+      })
+      .catch((error) => {
+        console.error("Error while fetching cuisine types.");
+      });
   }, []);
 
   // Yeni menü eklemek için POST isteği (endpoint: /add-menu-item)
   const handleAddConfirm = () => {
-    if (!newName || !newPrice || !newCategory || !newDescription || !imageFile) return;
+    if (!newName || !newPrice || !newCategory || !newDescription || !imageFile)
+      return;
     const formData = new FormData();
     formData.append("name", newName);
     formData.append("price", parseFloat(newPrice));
     formData.append("category", newCategory);
     formData.append("description", newDescription);
     formData.append("restaurantId", RESTAURANT_ID);
-  
+
     // Check if an image file is provided, append it
     if (imageFile) {
       formData.append("image", imageFile);
@@ -160,7 +162,10 @@ const RestaurantProfile = () => {
                   value={newPrice}
                   onChange={(e) => setNewPrice(e.target.value)}
                 />
-                <select value={newCategory} onChange={(e) => setNewCategory(e.target.value)}>
+                <select
+                  value={newCategory}
+                  onChange={(e) => setNewCategory(e.target.value)}
+                >
                   <option value="" disabled hidden>
                     Select category
                   </option>
@@ -208,13 +213,17 @@ const RestaurantProfile = () => {
                         value={editPrice}
                         onChange={(e) => setEditPrice(e.target.value)}
                       />
-                      <select value={editCategory} onChange={(e) => setEditCategory(e.target.value)}>
+                      <select
+                        value={editCategory}
+                        onChange={(e) => setEditCategory(e.target.value)}
+                      >
                         <option value="" disabled hidden>
                           Select category
                         </option>
                         {cuisineTypes.map((type) => (
                           <option key={type.id} value={type.name}>
-                            {type.name.charAt(0) + type.name.slice(1).toLowerCase()}
+                            {type.name.charAt(0) +
+                              type.name.slice(1).toLowerCase()}
                           </option>
                         ))}
                       </select>
@@ -233,8 +242,12 @@ const RestaurantProfile = () => {
                   ) : (
                     <>
                       <div className="food-name">{item.name}</div>
-                      <div className="food-price">Price: ₺{item.discountedPrice}</div>
-                      <div className="food-category">Category: {item.category}</div>
+                      <div className="food-price">
+                        Price: ₺{item.discountedPrice}
+                      </div>
+                      <div className="food-category">
+                        Category: {item.category}
+                      </div>
                       <div className="food-description">{item.description}</div>
                     </>
                   )}
@@ -259,10 +272,9 @@ const RestaurantProfile = () => {
 };
 
 export default RestaurantProfile;
-//restaurant gelen orderı confirm iptal edebilir veya kurye atayabilir 
-//bu order statuslere göre kontrol edilecek NOT RESTAURANT KURYE ATATIDIĞINDA 
+//restaurant gelen orderı confirm iptal edebilir veya kurye atayabilir
+//bu order statuslere göre kontrol edilecek NOT RESTAURANT KURYE ATATIDIĞINDA
 // LOOKING_FOR_COURIER STATUSU YOLLANACAK .COURIER_REJECTED ve COURIER_ASSIGNED statusleri kurye veriyor burayla ilgisi yok
-
 
 /*BACKENDDEKİ STATUS DEĞİŞİMLERİ
  private boolean isValidStatusTransition(String currentStatus, String newStatus) {

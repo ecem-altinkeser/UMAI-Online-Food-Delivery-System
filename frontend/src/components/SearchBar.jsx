@@ -57,7 +57,7 @@ const SearchBar = ({
 
   return (
     <div className="search-bar-container">
-      {!hideSearchBar && (
+      {(!isLoggedIn || userRole === "CUSTOMER") && !hideSearchBar && (
         <div className="search-bar">
           <input
             type="text"

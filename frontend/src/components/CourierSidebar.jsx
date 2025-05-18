@@ -7,16 +7,30 @@ export default function CourierSidebar() {
   return (
     <nav className="courier-sidebar">
       <ul>
-      <li>
-          <NavLink to="/courier/profile" className={({isActive}) => isActive ? "active" : ""}>
+        <li>
+          <NavLink
+            to="/courier/profile"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
             My Profile
           </NavLink>
         </li>
         <li>
-          <NavLink to="/courier/orders" className={({isActive}) => isActive ? "active" : ""}>
+          <NavLink
+            to="/courier/orders"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
             My Orders
           </NavLink>
-        </li>       
+        </li>
+        <li>
+          <NavLink
+            to="/courier/tips"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
+            My Tips
+          </NavLink>
+        </li>
       </ul>
     </nav>
   );
