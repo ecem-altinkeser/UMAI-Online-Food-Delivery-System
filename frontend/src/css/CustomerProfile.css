@@ -137,12 +137,13 @@
     background-color: #e04e4e;
 }
 
+
 .customer-sidebar {
     position: fixed;         /* Ekranda sabit kalır */
     top: 55%;                /* Sayfanın ortası */
     left: 0;                 /* En sol */
     transform: translateY(-50%);  /* Dikey ortalama */
-    height: 800px;
+    height: 75vh;
     width: 220px;
     padding: 2rem 1rem;
     display: flex;
@@ -151,6 +152,20 @@
     /* Removed background color */
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
     z-index: 1000;
+  }
+
+  /* Tablet devices */
+  @media (max-height: 900px) {
+    .customer-sidebar {
+      height: 65vh;
+    }
+  }
+
+  /* Mobile devices */
+  @media (max-height: 500px) {
+    .customer-sidebar {
+      height: 50vh;
+    }
   }
   
   .customer-sidebar h2 {
@@ -207,10 +222,7 @@
   
   .order-history-container {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  }
-
-  .order-history-container h2 {
-    padding-left: 10px;
+    padding-left: 20px;
   }
 
   .order-history-item {

@@ -23,6 +23,24 @@ const restaurantImg = [
   { name: "r6", image: "/src/assets/r6.jpg" },
 ];
 
+const restaurantReviews = [
+  {
+    customer: "Alice",
+    text: "The food was amazing and the staff was super friendly!",
+    rating: 5,
+  },
+  {
+    customer: "Bob",
+    text: "Great atmosphere but the food was average.",
+    rating: 3,
+  },
+  {
+    customer: "Charlie",
+    text: "Quick service and delicious meals!",
+    rating: 4,
+  },
+];
+
 const PublicRestaurant = () => {
   const { id } = useParams(); // Restaurant ID'sini URL'den al
   const { data: Restaurant, isLoading: restaurantLoading } =
@@ -211,6 +229,28 @@ const PublicRestaurant = () => {
             ) : (
               <p>No items available for this restaurant.</p>
             )}
+          </div>
+        </div>
+
+        <div className="review-section">
+          <h4>Review(s)</h4>
+          <div className="restaurant-reviews">
+            {/*  review text, rating, customer   */}
+            {restaurantReviews.map((review, index) => (
+              <div key={index} className="review-card">
+                <p>
+                  <strong>{review.customer}</strong>
+                </p>
+                <p>{review.text}</p>
+                <div className="star-rating-in-resPage">
+                  {[...Array(review.rating)].map((_, i) => (
+                    <span key={i} style={{ color: "gold" }}>
+                      ★
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

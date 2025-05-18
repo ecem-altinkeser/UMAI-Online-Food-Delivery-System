@@ -11,7 +11,7 @@ const RestaurantCard = ({
   isLoggedIn,
   rating, // New prop
   photoBase64,
-  photoContentType
+  photoContentType,
 }) => {
   const navigate = useNavigate();
 

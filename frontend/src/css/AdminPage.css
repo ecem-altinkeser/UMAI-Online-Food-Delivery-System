@@ -61,7 +61,7 @@ button:hover {
 
 :root {
   --header-height: 4rem;
-  --header-gap: 0.5rem;
+  --header-gap: 2rem;
 }
 
 .admin-sidebar {

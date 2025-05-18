@@ -70,6 +70,20 @@
   .restaurant-card {
     width: 150px; /* Adjust card width on smaller screens */
   }
+
+  .favourite-section {
+    padding: 10px !important; /* Adjust padding on smaller screens */
+    text-align: center !important; /* Center the text */
+    display: flex !important; /* Make it a flex container */
+    flex-direction: column !important; /* Stack the elements vertically */
+    align-items: center !important; /* Center the items horizontally */
+    justify-content: center !important; /* Center the items vertically */
+  }
+
+  .favourite-section h3 {
+    font-size: 1.1rem !important; /* Smaller font size on tablets */
+    margin-bottom: 16px !important; /* Adjust margin for better spacing */
+  }
 }
 
 /* Very small devices */
@@ -82,6 +96,27 @@
   .restaurant-card {
     width: 120px; /* Further adjustment for very small devices */
   }
+
+  .favourite-section {
+    padding: 8px; /* Further reduce padding on small devices */
+  }
+
+  .favourite-section h3 {
+    font-size: 1rem; /* Even smaller font size for very small devices */
+    margin-bottom: 12px; /* Adjust margin to fit better */
+  }
+}
+
+.favourite-section {
+  padding: 10px;
+  text-align: center; /* Center the text */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center the items horizontally */
+  justify-content: center; /* Center the items vertically */
+  width: 100%; /* Ensure it takes up the full width */
+  max-width: 1200px; /* Optional: to limit the width if needed */
+  margin: 0 auto; /* Center the section within the parent container */
 }
 
 .favourite-section h3 {

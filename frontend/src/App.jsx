@@ -26,6 +26,7 @@ import RestaurantAccount from "./pages/RestaurantAccount";
 import CourierDashboard from "./pages/CourierDashboard";
 import CourierOrders from "./pages/CourierOrders";
 import CourierProfile from "./pages/CourierProfile";
+import CourierTips from "./pages/CourierTips";
 
 // ← ADDED: Restaurant Dashboard imports
 import RestaurantDashboard from "./pages/RestaurantDashboard";
@@ -76,7 +77,6 @@ const App = () => {
         >
           {/* Index/Home */}
           <Route index element={<Home />} />
-          
 
           {/* Customer profile (only renders the form) */}
           <Route
@@ -103,6 +103,7 @@ const App = () => {
           >
             <Route index element={<Navigate to="orders" replace />} />
             <Route path="orders" element={<CourierOrders />} />
+            <Route path="tips" element={<CourierTips />} />
             <Route
               path="profile"
               element={<CourierProfile setIsLoggedIn={setIsLoggedIn} />}

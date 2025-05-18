@@ -4,7 +4,6 @@ import { useOutletContext } from "react-router-dom";
 import RestaurantCard from "../components/RestaurantCard";
 import "../css/Home.css";
 
-
 const cuisines = [
   { name: "Hamburger", image: "/src/assets/hamburger-cuisine.png" },
   { name: "Chicken", image: "/src/assets/chicken-cuisine.png" },
@@ -19,8 +18,8 @@ const restaurantImg = [
   { name: "r3", image: "/src/assets/r3.jpg" },
   { name: "r4", image: "/src/assets/r4.jpg" },
   { name: "r5", image: "/src/assets/r5.jpg" },
-  { name: "r6", image: "/src/assets/r6.jpg" }
-]
+  { name: "r6", image: "/src/assets/r6.jpg" },
+];
 
 const Home = () => {
   // 🔐 Simulate login state
@@ -55,18 +54,22 @@ const Home = () => {
       const customerId = user?.id;
 
       if (!customerId) return;
-      axios.get(`http://localhost:8080/api/customer-favorite/${customerId}/favorites`)
-        .then(response => {
+      axios
+        .get(
+          `http://localhost:8080/api/customer-favorite/${customerId}/favorites`
+        )
+        .then((response) => {
           setFavouriteRestaurants(response.data); // Update state with the user's favorites
         })
-        .catch(error => {
+        .catch((error) => {
           console.error("Error fetching user favorites:", error);
         });
     }
   }, [isLoggedIn]);
 
   useEffect(() => {
-    axios.get("http://localhost:8080/api/cuisine/get-cuisine-types")
+    axios
+      .get("http://localhost:8080/api/cuisine/get-cuisine-types")
       .then((response) => {
         setCuisineTypes(response.data);
       })
@@ -206,7 +209,6 @@ const Home = () => {
     }
   };
   return (
-
     <div className="home-container">
       {/* Cuisine filter buttons */}
       <div className="cuisine-filter">
@@ -215,11 +217,15 @@ const Home = () => {
           {cuisineTypes.map((cuisine) => (
             <div
               key={cuisine.name}
-              className={`cuisine-item ${selectedCuisine === cuisine.name ? "selected" : ""
-                }`}
+              className={`cuisine-item ${
+                selectedCuisine === cuisine.name ? "selected" : ""
+              }`}
               onClick={() => handleCuisineClick(cuisine.name)}
             >
-              <img src={`data:image/jpeg;base64,${cuisine.image}`} alt={cuisine.name} />
+              <img
+                src={`data:image/jpeg;base64,${cuisine.image}`}
+                alt={cuisine.name}
+              />
               <p>{cuisine.name}</p>
             </div>
           ))}
@@ -229,7 +235,7 @@ const Home = () => {
       {isLoggedIn && favouriteRestaurants.length > 0 && (
         <>
           <div className="favourite-section">
-            <h3>❤️ Your Favourite Restaurants</h3>
+            <h3>❤️ Your Favourite Restaurants:</h3>
             <div className="restaurant-list">
               {favouriteRestaurants.map((rest) => (
                 <RestaurantCard
