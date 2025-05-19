@@ -73,4 +73,12 @@ public class CourierServiceImpl implements CourierService {
         c.setResetPasswordExpiresAt(null);
         courierRepository.save(c);
     }
+
+    @Override
+    public void addTipToCourier(Long courierId, double tipAmount) {
+        Courier courier = courierRepository.findById(courierId)
+            .orElseThrow(() -> new RuntimeException("Courier not found"));
+        courier.setTotalGain(courier.getTotalGain() + tipAmount);
+        courierRepository.save(courier);
+    }
 }

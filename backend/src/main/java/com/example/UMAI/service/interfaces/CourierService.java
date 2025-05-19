@@ -15,4 +15,5 @@ public interface CourierService {
     public Optional<Courier> getByResetToken(String token);
     public void clearPasswordResetToken(Courier c);
     public Courier updateCourier(Courier courier);
+    public void addTipToCourier(Long courierId, double tipAmount);
 }

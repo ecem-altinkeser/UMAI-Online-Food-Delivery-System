@@ -118,6 +118,30 @@ public class CourierController {
         return ResponseEntity.ok(dtos);
     }
 
+
+
+    //DELIVERED ORDER ÇEKILECEK FRONTENDDEN TIPI GÖRMEK IÇIN
+    @GetMapping("/{courierId}/delivered-orders")
+    public ResponseEntity<?> getDeliveredOrders(@PathVariable Long courierId) {
+        Courier courier = courierService.findCourier(courierId);
+        if (courier == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("Courier not found");
+        }
+
+        List<OrderResponseDTO> dtos = orderService.getAllOrders().stream()
+                .filter(o -> "DELIVERED".equals(o.getStatus()) &&
+                        o.getCourier() != null &&
+                        o.getCourier().getId().equals(courierId))
+                .map(OrderResponseDTO::new)
+                .toList();
+        
+        return ResponseEntity.ok(dtos);
+    }
+
+
+
+
     @PutMapping("/{courierId}/orders/{orderId}/accept")
     public ResponseEntity<?> acceptOrder(
             @PathVariable Long courierId,

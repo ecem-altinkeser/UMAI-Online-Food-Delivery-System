@@ -68,14 +68,15 @@ public class Order {
     @Column(name = "is_refund_requested")
     private Boolean isRefundRequested = false;
 
-    /*@Column(name = "refund_reason")
-    private String refundReason;
-
-    @Column(name = "refund_status")
-    private String refundStatus;*/
-
+    
     @OneToOne(mappedBy = "order") //emin değilim
     private Refund refund;
+
+
+    @Column(name = "tip_amount")
+    private double tipAmount = 0.0; 
+
+    
 
     @ManyToMany
     @JoinTable(name = "order_rejected_by", joinColumns = @JoinColumn(name = "order_id"), inverseJoinColumns = @JoinColumn(name = "courier_id"))
