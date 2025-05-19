@@ -70,6 +70,9 @@ public class Courier {
     @Enumerated(EnumType.STRING)
     private Role role = Role.COURIER;
 
+    @Column(name = "total_tip_gain")
+    private double totalGain=0.0;
+
     public String getFullName() {
         return firstname + " " + lastname;
     }

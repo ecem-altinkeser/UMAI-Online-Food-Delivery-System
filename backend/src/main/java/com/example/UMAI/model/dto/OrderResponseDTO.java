@@ -16,6 +16,7 @@ public class OrderResponseDTO {
     private String customerAddress;
     private String restaurantName;
     private double totalPrice;
+    private double tipAmount;
 
     public OrderResponseDTO(com.example.UMAI.model.entity.Order o) {
         this.id              = o.getId();
@@ -24,5 +25,6 @@ public class OrderResponseDTO {
         this.customerAddress = o.getCustomer().getAddress();
         this.restaurantName  = o.getRestaurant().getRestaurantName();
         this.totalPrice      = o.getTotalPrice();
+        this.tipAmount        = o.getTipAmount();
     }
 }
