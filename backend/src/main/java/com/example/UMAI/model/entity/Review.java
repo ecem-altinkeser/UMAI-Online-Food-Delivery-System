@@ -16,31 +16,24 @@ public class Review {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "rating", nullable = false)
-    private int rating; // 1 to 5
+    @Column(name = "rating")
+    private Integer rating; // 1 to 5, nullable
 
-    @Column(name = "comment")
-    private String comment;
+    @Column(name = "comment", columnDefinition = "TEXT")
+    private String comment; // nullable
 
     @Column(name = "timestamp", nullable = false)
     private LocalDateTime timestamp;
 
     @ManyToOne
-    @JoinColumn(name = "customer_id")
+    @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
     @ManyToOne
-    @JoinColumn(name = "restaurant_id")
+    @JoinColumn(name = "restaurant_id", nullable = false)
     private Restaurant restaurant;
 
-    @ManyToOne
-    @JoinColumn(name = "order_id")
+    @OneToOne // Changed from ManyToOne to OneToOne since one order can have only one review
+    @JoinColumn(name = "order_id", nullable = false, unique = true)
     private Order order;  
-    
-    @ManyToOne
-    @JoinColumn(name = "courier_id")
-    private Courier courier; // Optional, if the review is for a courier
-
-    @Column (name = "courier_rating")
-    private int courierRating; // 1 to 5, if the review is for a courier
 }

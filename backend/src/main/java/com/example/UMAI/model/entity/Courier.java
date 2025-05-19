@@ -53,9 +53,7 @@ public class Courier {
     @JsonIgnore
     private List<Order> orders;
 
-    @OneToMany(mappedBy = "courier", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonIgnore
-    private List<Review> reviews;
+    
 
     @Column(name = "reset_password_token", unique = true)
     private String resetPasswordToken;

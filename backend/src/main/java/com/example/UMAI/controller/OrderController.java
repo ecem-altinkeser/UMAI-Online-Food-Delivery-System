@@ -31,7 +31,7 @@ import com.example.UMAI.model.entity.Customer;
 import com.example.UMAI.model.entity.MenuItem;
 import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.model.entity.OrderItem;
-import com.example.UMAI.model.entity.Payment;
+//import com.example.UMAI.model.entity.Payment;
 import com.example.UMAI.model.entity.Restaurant;
 import com.example.UMAI.service.interfaces.CustomerService;
 import com.example.UMAI.service.interfaces.MenuItemService;
