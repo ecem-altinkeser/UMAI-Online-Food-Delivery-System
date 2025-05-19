@@ -42,14 +42,22 @@ public class Restaurant {
     @Column(name = "password", nullable = false)
     private String password;
 
-    @Column(name = "rating", nullable = false)
-    private double rating;
+     // Changed to Double (nullable) to handle restaurants without any ratings
+    @Column(name = "rating")
+    private Double rating=null;
 
     @Column(name = "status", nullable = false)
     private String status;
 
     @Column(name = "isBanned", nullable = false)
     private Boolean isBanned;
+
+    @Column(name = "total_rating_points")
+    private Integer totalRatingPoints = 0;
+
+    @Column(name = "rating_count") 
+    private Integer ratingCount = 0;
+
 
     @OneToMany(mappedBy = "restaurant", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore

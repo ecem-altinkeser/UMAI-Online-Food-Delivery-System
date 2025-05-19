@@ -75,6 +75,7 @@ public class RefundController {
         refund.setOrder(order);
         refund.setRefundText(refundRequestDTO.getRefundText());
         refund.setStatus("PENDING");
+        order.setIsRefundRequested(true);
         
         Refund savedRefund = refundService.saveRefund(refund);
         RefundResponseDTO dto = new RefundResponseDTO(savedRefund);
