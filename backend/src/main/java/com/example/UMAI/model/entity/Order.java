@@ -54,9 +54,9 @@ public class Order {
     @JsonManagedReference
     private List<OrderItem> items;
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToOne(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
-    private List<Review> reviews;
+    private Review review; // Changed from List<Review> to Review since one order has max one review
 
     @OneToOne(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
@@ -76,7 +76,7 @@ public class Order {
     @Column(name = "tip_amount")
     private double tipAmount = 0.0; 
 
-    
+
 
     @ManyToMany
     @JoinTable(name = "order_rejected_by", joinColumns = @JoinColumn(name = "order_id"), inverseJoinColumns = @JoinColumn(name = "courier_id"))
