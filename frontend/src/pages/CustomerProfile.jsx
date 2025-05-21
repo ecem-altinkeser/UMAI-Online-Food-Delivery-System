@@ -137,12 +137,31 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
   };
 
   const submitTip = (orderId) => {
-    const amount = tipAmounts[orderId];
-    alert(`You tipped $${amount} for order #${orderId}`);
-    // Add logic to send tip to backend here
-    setTippedOrders(new Set([...tippedOrders, orderId]));
-    setActiveTipOrder(null);
+    const amount = parseFloat(tipAmounts[orderId]);
+    if (!amount || amount <= 0) {
+      alert("Please enter a valid tip amount.");
+      return;
+    }
+
+    fetch("http://localhost:8080/api/order/add-tip", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ orderId, tipAmount: amount }),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error("Tip failed");
+        alert(`₺${amount} tip sent for order #${orderId}`);
+        setTippedOrders(new Set([...tippedOrders, orderId]));
+        setActiveTipOrder(null);
+      })
+      .catch((err) => {
+        console.error("Tip error:", err);
+        alert("Failed to send tip.");
+      });
   };
+
 
   const submitReview = (orderId) => {
     const review = reviews[orderId];
@@ -156,11 +175,40 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
 
   const submitRefund = (orderId) => {
     const refund = refunds[orderId];
-    alert(`You sent the refund request with reason: "${refund.text}"`);
-    // Add logic to save refunds to backend here
-    setRefundedOrders(new Set([...refundedOrders, orderId]));
-    setActiveRefundOrder(null);
+    if (!refund?.text?.trim()) {
+      alert("Please enter a reason for refund.");
+      return;
+    }
+
+    fetch("http://localhost:8080/api/refund/request", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        orderId,
+        refundText: refund.text,
+      }),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          return response.text().then((text) => {
+            throw new Error(text || "Refund request failed.");
+          });
+        }
+        return response.text();
+      })
+      .then(() => {
+        alert(`Refund request sent for order #${orderId}`);
+        setRefundedOrders(new Set([...refundedOrders, orderId]));
+        setActiveRefundOrder(null);
+      })
+      .catch((error) => {
+        console.error("Error submitting refund:", error);
+        alert(`Failed to submit refund: ${error.message}`);
+      });
   };
+
 
   const handleCancel = (orderId) => {
     // Handle order cancellation logic
@@ -321,7 +369,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                         className={`order-btn ${
                           //order.status  control
                           activeTipOrder === order.id ? "active-button" : ""
-                        } ${tippedOrders.has(order.id) ? "disabled" : ""}`}
+                          } ${tippedOrders.has(order.id) ? "disabled" : ""}`}
                       >
                         Tip
                       </button>
@@ -336,9 +384,8 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                             handleReview(order.id);
                           }
                         }}
-                        className={`order-btn ${
-                          activeReviewOrder === order.id ? "active-button" : ""
-                        } ${reviewedOrders.has(order.id) ? "disabled" : ""}`} //order.status  control  this is for cancel button
+                        className={`order-btn ${activeReviewOrder === order.id ? "active-button" : ""
+                          } ${reviewedOrders.has(order.id) ? "disabled" : ""}`} //order.status  control  this is for cancel button
                       >
                         Review
                       </button>
@@ -356,9 +403,8 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                             handleRefund(order.id);
                           }
                         }}
-                        className={`order-btn ${
-                          activeRefundOrder === order.id ? "active-button" : ""
-                        } ${refundedOrders.has(order.id) ? "disabled" : ""}`}
+                        className={`order-btn ${activeRefundOrder === order.id ? "active-button" : ""
+                          } ${refundedOrders.has(order.id) ? "disabled" : ""}`}
                       >
                         Refund Order
                       </button>

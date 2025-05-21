@@ -12,6 +12,7 @@ import com.example.UMAI.model.entity.Courier;
 import com.example.UMAI.model.entity.Order;
 import com.example.UMAI.service.interfaces.OrderService;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import java.util.List;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -118,9 +119,7 @@ public class CourierController {
         return ResponseEntity.ok(dtos);
     }
 
-
-
-    //DELIVERED ORDER ÇEKILECEK FRONTENDDEN TIPI GÖRMEK IÇIN
+    // DELIVERED ORDER ÇEKILECEK FRONTENDDEN TIPI GÖRMEK IÇIN
     @GetMapping("/{courierId}/delivered-orders")
     public ResponseEntity<?> getDeliveredOrders(@PathVariable Long courierId) {
         Courier courier = courierService.findCourier(courierId);
@@ -135,12 +134,9 @@ public class CourierController {
                         o.getCourier().getId().equals(courierId))
                 .map(OrderResponseDTO::new)
                 .toList();
-        
+
         return ResponseEntity.ok(dtos);
     }
-
-
-
 
     @PutMapping("/{courierId}/orders/{orderId}/accept")
     public ResponseEntity<?> acceptOrder(
@@ -311,6 +307,18 @@ public class CourierController {
         Order updated = orderService.saveOrder(order);
         return ResponseEntity.ok(new OrderResponseDTO(updated));
 
+    }
+
+    @GetMapping("/{courierId}/total-tip")
+    public ResponseEntity<Double> getTotalTip(@PathVariable Long courierId) {
+        double total = orderService.getAllOrders().stream()
+                .filter(o -> o.getCourier() != null &&
+                        o.getCourier().getId().equals(courierId) &&
+                        o.getTipAmount() > 0) // null hatası olmaz
+                .mapToDouble(Order::getTipAmount)
+                .sum();
+
+        return ResponseEntity.ok(total);
     }
 
 }

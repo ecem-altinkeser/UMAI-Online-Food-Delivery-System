@@ -1,6 +1,7 @@
 // src/pages/CourierProfile.jsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 import "../css/CourierProfile.css";
 
 export default function CourierProfile({ setIsLoggedIn }) {
@@ -12,7 +13,23 @@ export default function CourierProfile({ setIsLoggedIn }) {
   const [vehicle, setVehicle] = useState(user.vehicleType);
   const [successMsg, setSuccessMsg] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deliveredOrders, setDeliveredOrders] = useState([]);
+  const [totalTip, setTotalTip] = useState(0);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!user?.id) return;
+
+    axios
+      .get(`http://localhost:8080/api/courier/${user.id}/total-tip`)
+      .then((res) => setTotalTip(res.data))
+      .catch((err) => console.error("Failed to fetch total tip", err));
+
+    axios
+      .get(`http://localhost:8080/api/courier/${user.id}/delivered-orders`)
+      .then((res) => setDeliveredOrders(res.data))
+      .catch((err) => console.error("Failed to fetch delivered orders", err));
+  }, [user?.id]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -48,7 +65,6 @@ export default function CourierProfile({ setIsLoggedIn }) {
         method: "DELETE",
       });
       if (!resp.ok) throw new Error(await resp.text());
-      // on success:
       localStorage.removeItem("user");
       setIsLoggedIn(false);
       navigate("/", { replace: true });
@@ -92,17 +108,25 @@ export default function CourierProfile({ setIsLoggedIn }) {
         />
 
         <label>Vehicle Type</label>
-        <input
-          type="text"
-          value={vehicle}
-          //onChange={e => setVehicle(e.target.value)}
-          readOnly
-        />
+        <input type="text" value={vehicle} readOnly />
 
         <button type="submit">Save Changes</button>
-
         {successMsg && <div className="success-msg">{successMsg}</div>}
       </form>
+
+      <div className="courier-profile-stats">
+        <h2>Total Tips Gained</h2>
+        <p style={{ fontSize: "20px", fontWeight: "bold" }}>₺{totalTip?.toFixed(2)}</p>
+
+        <h2>Delivered Orders with Tips</h2>
+        <ul>
+          {deliveredOrders.map((order) => (
+            <li key={order.orderId}>
+              Order #{order.orderId} – Total: ₺{order.totalPrice.toFixed(2)} – Tip: ₺{order.tipAmount.toFixed(2)}
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {confirmDelete ? (
         <div className="confirm-delete">
@@ -110,18 +134,12 @@ export default function CourierProfile({ setIsLoggedIn }) {
           <button className="yes-btn" onClick={handleConfirmDelete}>
             Yes
           </button>
-          <button
-            className="cancel-btn"
-            onClick={() => setConfirmDelete(false)}
-          >
+          <button className="cancel-btn" onClick={() => setConfirmDelete(false)}>
             Cancel
           </button>
         </div>
       ) : (
-        <button
-          className="delete-account-btn"
-          onClick={() => setConfirmDelete(true)}
-        >
+        <button className="delete-account-btn" onClick={() => setConfirmDelete(true)}>
           Delete Account
         </button>
       )}

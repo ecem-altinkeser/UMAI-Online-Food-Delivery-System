@@ -20,7 +20,7 @@ export default function CourierSidebar() {
             to="/courier/orders"
             className={({ isActive }) => (isActive ? "active" : "")}
           >
-            My Orders
+            Active Orders
           </NavLink>
         </li>
         <li>
@@ -29,6 +29,15 @@ export default function CourierSidebar() {
             className={({ isActive }) => (isActive ? "active" : "")}
           >
             My Tips
+          </NavLink>
+        </li>
+        <li>
+          <NavLink
+            to="/courier/previous"
+
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
+            Previous Orders
           </NavLink>
         </li>
       </ul>

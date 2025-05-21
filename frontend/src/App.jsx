@@ -27,6 +27,7 @@ import CourierDashboard from "./pages/CourierDashboard";
 import CourierOrders from "./pages/CourierOrders";
 import CourierProfile from "./pages/CourierProfile";
 import CourierTips from "./pages/CourierTips";
+import CourierPreviousOrders from "./pages/CourierPreviousOrders";
 
 // ← ADDED: Restaurant Dashboard imports
 import RestaurantDashboard from "./pages/RestaurantDashboard";
@@ -108,6 +109,7 @@ const App = () => {
               path="profile"
               element={<CourierProfile setIsLoggedIn={setIsLoggedIn} />}
             />
+            <Route path="previous" element={<CourierPreviousOrders />} />
           </Route>
 
           {/* ← UPDATED: Restaurant Dashboard & Admin profile */}
