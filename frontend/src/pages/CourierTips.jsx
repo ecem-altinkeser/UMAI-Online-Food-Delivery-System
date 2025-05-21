@@ -1,19 +1,36 @@
+// src/pages/CourierTips.jsx
 import React, { useState, useEffect } from "react";
+import axios from "axios";
 
 export default function Couriertips() {
+  const user = JSON.parse(localStorage.getItem("user"));
   const [tips, setTips] = useState([]);
+  const [totalTip, setTotalTip] = useState(0);
 
   useEffect(() => {
-    // Simulating fetch with dummy data
-    const dummyTips = [
-      { orderId: "123", tipAmount: 5.0 },
-      { orderId: "124", tipAmount: 3.5 },
-      { orderId: "125", tipAmount: 7.25 },
-    ];
-    setTips(dummyTips);
-  }, []);
+    if (!user?.id) return;
 
-  const totalTips = tips.reduce((sum, tip) => sum + tip.tipAmount, 0);
+    console.log("user id for tips:", user.id);
+
+    axios
+      .get(`http://localhost:8080/api/courier/${user.id}/tips`)
+      .then((res) => setTips(res.data))
+      .catch((err) => {
+        console.error("Failed to fetch tips", err);
+        setTips([]);
+      });
+
+    axios
+      .get(`http://localhost:8080/api/courier/${user.id}/total-tip`)
+      .then((res) => {
+        console.log("Fetched total tip:", res.data);
+        setTotalTip(res.data);
+      })
+      .catch((err) => {
+        console.error("Failed to fetch total tip", err);
+        setTotalTip(0);
+      });
+  }, [user?.id]);
 
   return (
     <div
@@ -36,7 +53,6 @@ export default function Couriertips() {
         My Tips
       </h2>
 
-      {/* Total Tip Amount */}
       <p
         style={{
           fontSize: "21px",
@@ -44,7 +60,7 @@ export default function Couriertips() {
           marginBottom: "16px",
         }}
       >
-        Total Tip Amount: ${totalTips.toFixed(2)}
+        Total Tip Amount: ₺{totalTip.toFixed(2)}
       </p>
 
       {tips.length === 0 ? (
@@ -66,7 +82,7 @@ export default function Couriertips() {
                 <strong>Order ID:</strong> {tip.orderId}
               </p>
               <p style={{ margin: "4px 0" }}>
-                <strong>Tip Amount:</strong> ${tip.tipAmount.toFixed(2)}
+                <strong>Tip Amount:</strong> ₺{tip.tipAmount.toFixed(2)}
               </p>
             </li>
           ))}
