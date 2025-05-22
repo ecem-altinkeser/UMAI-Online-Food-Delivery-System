@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 export default function RestaurantAccount({ setIsLoggedIn }) {
   const user = JSON.parse(localStorage.getItem("user"));
-  const id = user.id;
+  const id = user.user.id;
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -23,10 +23,16 @@ export default function RestaurantAccount({ setIsLoggedIn }) {
   const [showConfirm, setShowConfirm] = useState(false);
   const [photoFile, setPhotoFile] = useState(null);
   const [preview, setPreview] = useState(null);
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
     axios
-      .get(`http://localhost:8080/api/restaurant/${id}/account`)
+      .get(`http://localhost:8080/api/restaurant/${id}/account`,
+        {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
       .then(({ data }) => {
         setForm({
           firstname: data.firstname,
@@ -84,7 +90,7 @@ export default function RestaurantAccount({ setIsLoggedIn }) {
 
     axios
       .put(`http://localhost:8080/api/restaurant/${id}/account/update`, body, {
-        headers: { "Content-Type": "multipart/form-data" },
+        headers: { "Content-Type": "multipart/form-data", "Authorization": `Bearer ${token}`,},
       })
       .then(() => alert("Updated!"))
       .catch((err) => alert("Error: " + err.message));
@@ -98,7 +104,9 @@ export default function RestaurantAccount({ setIsLoggedIn }) {
     )
       return;
     axios
-      .delete(`http://localhost:8080/api/restaurant/${id}/delete`)
+      .delete(`http://localhost:8080/api/restaurant/${id}/delete`, {headers: {
+    "Authorization": `Bearer ${token}`,
+  },})
       .then(() => {
         // clean up and redirect
         localStorage.removeItem("user");

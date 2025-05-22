@@ -34,7 +34,8 @@ const Payment = () => {
   const navigate = useNavigate();
 
   const user = JSON.parse(localStorage.getItem("user")); // Kullanıcıyı localStorage'dan al
-  const customerId = user?.id;
+  console.log(user);
+  const customerId = user?.user.id;
   console.log("restaurantId: ", cartRestaurantId); //
   console.log("cusId", customerId); //
 
@@ -66,12 +67,14 @@ const Payment = () => {
     };
 
     try {
+      const token = localStorage.getItem("token");
       const response = await fetch(
         "http://localhost:8080/api/order/payment-process",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
           },
           body: JSON.stringify(paymentData),
         }

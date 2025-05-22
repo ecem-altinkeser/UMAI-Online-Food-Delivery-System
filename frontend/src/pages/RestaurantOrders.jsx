@@ -4,15 +4,17 @@ import "../css/RestaurantOrders.css";
 
 
 export default function RestaurantOrders() {
-    const restaurantId = JSON.parse(localStorage.getItem("user"))?.id;
+    const restaurantId = JSON.parse(localStorage.getItem("user"))?.user.id;
     const [orders, setOrders] = useState([]);
     const [couriersMap, setCouriersMap] = useState({});
-
+    const token = localStorage.getItem("token");
     useEffect(() => {
         if (!restaurantId) return;
 
         axios
-            .get(`http://localhost:8080/api/restaurant/${restaurantId}/orders`)
+            .get(`http://localhost:8080/api/restaurant/${restaurantId}/orders`, {headers: {
+                "Authorization": `Bearer ${token}`,
+            },})
             .then((res) => {
                 if (Array.isArray(res.data)) {
                     setOrders(res.data);
@@ -26,7 +28,9 @@ export default function RestaurantOrders() {
 
     const fetchAvailableCouriers = (orderId) => {
         axios
-            .get(`http://localhost:8080/api/restaurant/${restaurantId}/orders/${orderId}/available-couriers`)
+            .get(`http://localhost:8080/api/restaurant/${restaurantId}/orders/${orderId}/available-couriers`, {headers: {
+                "Authorization": `Bearer ${token}`,
+            },})
             .then((res) => {
                 setCouriersMap((prev) => ({ ...prev, [orderId]: res.data }));
             })
@@ -39,7 +43,12 @@ export default function RestaurantOrders() {
         axios
             .put(
                 `http://localhost:8080/api/restaurant/${restaurantId}/orders/${orderId}/status`,
-                { status: newStatus }
+                { status: newStatus },
+                {
+                    headers: {
+                    Authorization: `Bearer ${token}`,
+                    },
+                },
             )
             .then((res) => {
                 setOrders((prev) =>
@@ -61,7 +70,14 @@ export default function RestaurantOrders() {
 
     const handleAssignCourier = (orderId, courierId) => {
         axios
-            .put(`http://localhost:8080/api/restaurant/${restaurantId}/orders/${orderId}/assign-courier/${courierId}`)
+            .put(`http://localhost:8080/api/restaurant/${restaurantId}/orders/${orderId}/assign-courier/${courierId}`,
+                null,
+                {
+                    headers: {
+                    Authorization: `Bearer ${token}`,
+                    },
+                }
+            )
             .then((res) => {
                 setOrders((prev) =>
                     prev.map((order) =>

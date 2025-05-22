@@ -35,7 +35,12 @@ const AdminPage = () => {
   const handleBanToggle = async (type, id, action) => {
     try {
       await axios.put(
-        `http://localhost:8080/api/admin/${type}/${id}/${action}`
+        `http://localhost:8080/api/admin/${type}/${id}/${action}`, null, 
+         {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        }
       );
       fetchAllUsers(); // Refresh user list after action
     } catch (error) {
@@ -45,11 +50,20 @@ const AdminPage = () => {
 
   const fetchAllUsers = async () => {
     try {
+      const token = localStorage.getItem("token");
+
+      const config = {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      };
+
       const [restaurantsRes, couriersRes, customersRes] = await Promise.all([
-        axios.get("http://localhost:8080/api/admin/restaurants/all"),
-        axios.get("http://localhost:8080/api/admin/couriers/all"),
-        axios.get("http://localhost:8080/api/admin/customers/all"),
+        axios.get("http://localhost:8080/api/admin/restaurants/all", config),
+        axios.get("http://localhost:8080/api/admin/couriers/all", config),
+        axios.get("http://localhost:8080/api/admin/customers/all", config),
       ]);
+
       setAllRestaurants(restaurantsRes.data);
       setAllCouriers(couriersRes.data);
       setAllCustomers(customersRes.data);
@@ -57,6 +71,7 @@ const AdminPage = () => {
       console.error("Error fetching all users:", error);
     }
   };
+
 
   const renderUserListCard = (entity, type) => (
     <div key={entity.id} className="admin-card">
@@ -112,10 +127,19 @@ const AdminPage = () => {
 
   const fetchPendingData = async () => {
     try {
+      const token = localStorage.getItem("token");
+
+      const config = {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      };
+
       const [restaurantRes, courierRes] = await Promise.all([
-        axios.get("http://localhost:8080/api/admin/restaurants/pending"),
-        axios.get("http://localhost:8080/api/admin/couriers/pending"),
+        axios.get("http://localhost:8080/api/admin/restaurants/pending", config),
+        axios.get("http://localhost:8080/api/admin/couriers/pending", config),
       ]);
+
       setRestaurants(restaurantRes.data);
       setCouriers(courierRes.data);
     } catch (error) {
@@ -123,11 +147,21 @@ const AdminPage = () => {
     }
   };
 
+
   const handleAction = async (type, id, action) => {
     try {
+      const token = localStorage.getItem("token");
+
       await axios.put(
-        `http://localhost:8080/api/admin/${type}/${id}/${action}`
+        `http://localhost:8080/api/admin/${type}/${id}/${action}`,
+        null, // no request body
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
+
       fetchPendingData(); // Refresh after action
     } catch (error) {
       console.error(`Error trying to ${action} ${type} with id ${id}`, error);
@@ -177,9 +211,12 @@ const AdminPage = () => {
 
   const fetchDiscounts = async () => {
     try {
-      const res = await axios.get(
-        "http://localhost:8080/api/admin/get-discounts"
-      );
+      const token = localStorage.getItem("token");
+      const res = await axios.get("http://localhost:8080/api/admin/get-discounts", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       setDiscounts(res.data);
     } catch (error) {
       console.error("Error fetching discounts:", error);
@@ -188,9 +225,18 @@ const AdminPage = () => {
 
   const handleCreatePromotion = async () => {
     try {
-      await axios.post("http://localhost:8080/api/admin/create-discount", {
-        discountPercentage: newDiscount,
-      });
+      const token = localStorage.getItem("token");
+      await axios.post(
+        "http://localhost:8080/api/admin/create-discount",
+        {
+          discountPercentage: newDiscount,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
       setNewDiscount("");
       fetchDiscounts();
     } catch (error) {
@@ -200,8 +246,15 @@ const AdminPage = () => {
 
   const handlePromoAction = async (id, action) => {
     try {
+      const token = localStorage.getItem("token");
       await axios.put(
-        `http://localhost:8080/api/admin/discounts/${id}/${action}`
+        `http://localhost:8080/api/admin/discounts/${id}/${action}`,
+        null, // No body, just headers
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
       fetchDiscounts();
     } catch (error) {
@@ -211,12 +264,18 @@ const AdminPage = () => {
 
   const handleDeletePromotion = async (id) => {
     try {
-      await axios.delete(`http://localhost:8080/api/admin/discounts/${id}`);
+      const token = localStorage.getItem("token");
+      await axios.delete(`http://localhost:8080/api/admin/discounts/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
       fetchDiscounts();
     } catch (error) {
       console.error("Error deleting promotion:", error);
     }
   };
+
 
   const [selectedSection, setSelectedSection] = useState("pendingRestaurants");
 
@@ -352,10 +411,18 @@ const AdminPage = () => {
                   }
                   formData.append("name", cuisineName);
 
+                  const token = localStorage.getItem("token");
+
                   axios
                     .post(
                       `http://localhost:8080/api/cuisine/add-cuisine`,
-                      formData
+                      formData,
+                      {
+                        headers: {
+                          Authorization: `Bearer ${token}`,
+                          "Content-Type": "multipart/form-data", // important for image upload
+                        },
+                      }
                     )
                     .then((response) => {
                       setCuisines([...cuisines, response.data]);
@@ -366,6 +433,7 @@ const AdminPage = () => {
                     .catch((error) => {
                       console.error("Cuisine couldn't be added:", error);
                     });
+
                 }}
               >
                 <div>
@@ -460,11 +528,17 @@ const AdminPage = () => {
                         if (cuisine.newImageFile) {
                           formData.append("image", cuisine.newImageFile);
                         }
-
+                        const token = localStorage.getItem("token");
                         axios
                           .put(
                             `http://localhost:8080/api/cuisine/edit-cuisine/${cuisine.id}`,
-                            formData
+                            formData,
+                            {
+                              headers: {
+                                Authorization: `Bearer ${token}`,
+                                "Content-Type": "multipart/form-data", // Optional: use multipart/form-data if formData contains files
+                              },
+                            }
                           )
                           .then((res) => {
                             const updatedCuisine = res.data;
@@ -494,7 +568,12 @@ const AdminPage = () => {
                         ) {
                           axios
                             .delete(
-                              `http://localhost:8080/api/cuisine/delete-cuisine/${cuisine.id}`
+                              `http://localhost:8080/api/cuisine/delete-cuisine/${cuisine.id}`,
+                              {
+                                headers: {
+                                  Authorization: `Bearer ${token}`,
+                                },
+                              }
                             )
                             .then(() => {
                               setCuisines((prev) =>
