@@ -23,26 +23,7 @@ const restaurantImg = [
   { name: "r6", image: "/src/assets/r6.jpg" },
 ];
 
-<h3>Reviews</h3>
-{
-  reviews.length === 0 ? (
-    <p>No reviews yet.</p>
-  ) : (
-    reviews.map((review, index) => (
-      <div key={index} className="review-card">
-        <p>
-          <strong>{review.customerName || "Anonymous"}</strong>
-        </p>
-        <p>{review.comment}</p>
-        <div className="star-rating-in-resPage">
-          {[...Array(review.rating)].map((_, i) => (
-            <span key={i} style={{ color: "gold" }}>★</span>
-          ))}
-        </div>
-      </div>
-    ))
-  )
-}
+
 
 
 const PublicRestaurant = () => {
