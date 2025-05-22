@@ -161,58 +161,52 @@ public class OrderController {
         return ResponseEntity.ok().body("Order successfully cancelled");
     }
 
+    // BURA KONTROL EDİLMELİ*****************************
 
-    
-       //BURA KONTROL EDİLMELİ*****************************
-    
     @PutMapping("/add-tip")
     public ResponseEntity<?> addTipToOrder(@RequestBody TipRequestDTO tipRequestDTO) {
         Order order = orderService.findOrder(tipRequestDTO.getOrderId());
-        
+
         if (order == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Order not found");
         }
-        
+
         // Only add tip to orders that have a courier and have been delivered
-        if (order.getCourier() == null) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Order doesn't have an assigned courier");
-        }
-        
+        // if (order.getCourier() == null) {
+        // return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Order doesn't have
+        // an assigned courier");
+        // }
+
         if (!"DELIVERED".equals(order.getStatus())) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Tip can only be added to delivered orders");
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Tip can only be added to delivered orders.");
         }
-        
-        
-        
+
         // Set the tip amount and save the order
-        double tip =tipRequestDTO.getTipAmount();
+        double tip = tipRequestDTO.getTipAmount();
         order.setTipAmount(tip);
         Order updatedOrder = orderService.saveOrder(order);
 
         Courier courier = order.getCourier();
         if (courier != null) {
-            courierService.addTipToCourier(courier.getId(), tip); //bu olaya bak
+            courierService.addTipToCourier(courier.getId(), tip); // bu olaya bak
         }
-        
+
         return ResponseEntity.ok(new TipResponseDTO(updatedOrder));
 
     }
-    
-    // Get current tip amount for an order 
+
+    // Get current tip amount for an order
     @GetMapping("/{id}/tip")
     public ResponseEntity<TipResponseDTO> getTipAmount(@PathVariable Long id) {
         Order order = orderService.findOrder(id);
-        
+
         if (order == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }
-        
+
         return ResponseEntity.ok(new TipResponseDTO(order));
     }
 
-
-
-
-    //KURYE İÇİN EKSTRA GET YAPMALI MI?
+    // KURYE İÇİN EKSTRA GET YAPMALI MI?
 
 }
