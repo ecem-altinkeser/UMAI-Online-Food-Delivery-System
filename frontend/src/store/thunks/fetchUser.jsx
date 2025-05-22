@@ -7,10 +7,11 @@ const fetchUser = createAsyncThunk("user/fetch", async ({ email, password }, { r
         email,
         password,
       });
-  
       // Only set if response is successful and contains valid user data
       if (response.data) {
         localStorage.setItem("user", JSON.stringify(response.data));
+        localStorage.setItem("token", response.data.token);
+        console.log("token -> ", localStorage.getItem("token"));
       }
   
       return response.data;

@@ -4,9 +4,12 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.example.UMAI.model.enums.Role;
 
@@ -15,7 +18,7 @@ import com.example.UMAI.model.enums.Role;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "restaurant")
-public class Restaurant {
+public class Restaurant implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "restaurant_id", nullable = false)
@@ -95,6 +98,16 @@ public class Restaurant {
   
     @Column(name = "photo_content_type")
     private String photoContentType;
+
+    @Override
+    public String getUsername() {
+        return email;
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_CUSTOMER"));
+    }
 
 
     public String getFullName() { return firstname + " " + lastname; }
