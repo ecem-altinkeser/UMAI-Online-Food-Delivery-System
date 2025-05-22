@@ -47,7 +47,7 @@ const RestaurantProfile = () => {
 
   // Yeni menü eklemek için POST isteği (endpoint: /add-menu-item)
   const handleAddConfirm = () => {
-    if (!newName || !newPrice || !newCategory || !newDescription || !imageFile)
+    if (!newName || !newPrice || !newCategory || !newDescription)
       return;
     const formData = new FormData();
     formData.append("name", newName);
