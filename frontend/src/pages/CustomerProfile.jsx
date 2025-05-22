@@ -55,6 +55,27 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
     console.log("orders: ", orders);
   }, [orders]);
 
+  // After fetching orders, fetch tip info for each order
+  useEffect(() => {
+    async function fetchTippedOrders() {
+      const tipped = new Set();
+      for (const order of orders) {
+        const response = await fetch(
+          `http://localhost:8080/api/order/${order.id}/tip`
+        );
+        if (response.ok) {
+          const data = await response.json();
+          if (data.tipAmount > 0) {
+            tipped.add(order.id);
+          }
+        }
+      }
+      setTippedOrders(tipped);
+    }
+
+    fetchTippedOrders();
+  }, [orders]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -124,18 +145,42 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
 
   const handleTip = (orderId) => {
     setActiveTipOrder(orderId === activeTipOrder ? null : orderId); // Toggle
+
+    // Clear tip input for the order
+    setTipAmounts((prev) => {
+      const updated = { ...prev };
+      delete updated[orderId];
+      return updated;
+    });
+
     setActiveReviewOrder(null);
     setActiveRefundOrder(null);
   };
 
   const handleReview = (orderId) => {
     setActiveReviewOrder(orderId === activeReviewOrder ? null : orderId); // Toggle
+
+    // Clear review input for the order
+    setReviews((prev) => {
+      const updated = { ...prev };
+      delete updated[orderId];
+      return updated;
+    });
+
     setActiveTipOrder(null);
     setActiveRefundOrder(null);
   };
 
   const handleRefund = (orderId) => {
     setActiveRefundOrder(orderId === activeRefundOrder ? null : orderId); // Toggle
+
+    // Clear refund input for the order
+    setRefunds((prev) => {
+      const updated = { ...prev };
+      delete updated[orderId];
+      return updated;
+    });
+
     setActiveTipOrder(null);
     setActiveReviewOrder(null);
   };
@@ -154,18 +199,19 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
       },
       body: JSON.stringify({ orderId, tipAmount: amount }),
     })
-      .then((res) => {
-        if (!res.ok) throw new Error("Tip failed");
+      .then(async (res) => {
+        const text = await res.text();
+        if (!res.ok) throw new Error(text || "Tip failed");
+
         alert(`₺${amount} tip sent for order #${orderId}`);
-        setTippedOrders(new Set([...tippedOrders, orderId]));
+        setTippedOrders((prev) => new Set(prev).add(orderId));
         setActiveTipOrder(null);
       })
       .catch((err) => {
         console.error("Tip error:", err);
-        alert("Failed to send tip.");
+        alert(err.message || "Failed to send tip.");
       });
   };
-
 
   const submitReview = (orderId) => {
     const review = reviews[orderId];
@@ -212,7 +258,6 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
         alert(`Failed to submit refund: ${error.message}`);
       });
   };
-
 
   const handleCancel = (orderId) => {
     // Handle order cancellation logic
@@ -397,19 +442,13 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                     {/* Buttons */}
                     <div className="order-actions">
                       <button
-                        onClick={() => {
-                          if (tippedOrders.has(order.id)) {
-                            alert("You already tipped for this order.");
-                          } else {
-                            handleTip(order.id);
-                          }
-                        }}
+                        onClick={() => handleTip(order.id)}
+                        disabled={tippedOrders.has(order.id)}
                         className={`order-btn ${
-                          //order.status  control
                           activeTipOrder === order.id ? "active-button" : ""
-                          } ${tippedOrders.has(order.id) ? "disabled" : ""}`}
+                        } ${tippedOrders.has(order.id) ? "disabled" : ""}`}
                       >
-                        Tip
+                        {tippedOrders.has(order.id) ? "Tipped" : "Tip"}
                       </button>
                       <button
                         onClick={() => {
@@ -422,8 +461,9 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                             handleReview(order.id);
                           }
                         }}
-                        className={`order-btn ${activeReviewOrder === order.id ? "active-button" : ""
-                          } ${reviewedOrders.has(order.id) ? "disabled" : ""}`} //order.status  control  this is for cancel button
+                        className={`order-btn ${
+                          activeReviewOrder === order.id ? "active-button" : ""
+                        } ${reviewedOrders.has(order.id) ? "disabled" : ""}`} //order.status  control  this is for cancel button
                       >
                         Review
                       </button>
@@ -441,8 +481,9 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                             handleRefund(order.id);
                           }
                         }}
-                        className={`order-btn ${activeRefundOrder === order.id ? "active-button" : ""
-                          } ${refundedOrders.has(order.id) ? "disabled" : ""}`}
+                        className={`order-btn ${
+                          activeRefundOrder === order.id ? "active-button" : ""
+                        } ${refundedOrders.has(order.id) ? "disabled" : ""}`}
                       >
                         Refund Order
                       </button>

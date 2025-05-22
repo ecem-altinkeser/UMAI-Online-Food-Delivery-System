@@ -1,35 +1,58 @@
-// src/pages/CourierTips.jsx
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
-export default function Couriertips() {
+export default function CourierTips() {
   const user = JSON.parse(localStorage.getItem("user"));
+  const [deliveredOrders, setDeliveredOrders] = useState([]);
   const [tips, setTips] = useState([]);
   const [totalTip, setTotalTip] = useState(0);
 
   useEffect(() => {
     if (!user?.id) return;
 
-    console.log("user id for tips:", user.id);
+    async function fetchDeliveredOrdersAndTips() {
+      try {
+        // 1. Fetch delivered orders for this courier
+        const res = await axios.get(
+          `http://localhost:8080/api/courier/${user.id}/delivered-orders`
+        );
+        const orders = res.data;
+        setDeliveredOrders(orders);
 
-    axios
-      .get(`http://localhost:8080/api/courier/${user.id}/tips`)
-      .then((res) => setTips(res.data))
-      .catch((err) => {
-        console.error("Failed to fetch tips", err);
+        // 2. For each order, fetch tip info
+        const tipsArray = [];
+        for (const order of orders) {
+          try {
+            const tipRes = await fetch(
+              `http://localhost:8080/api/order/${order.id}/tip`
+            );
+            if (!tipRes.ok) continue;
+            const tipData = await tipRes.json();
+            if (tipData.tipAmount > 0) {
+              tipsArray.push({
+                orderId: order.id,
+                tipAmount: tipData.tipAmount,
+              });
+            }
+          } catch (err) {
+            console.error(`Error fetching tip for order ${order.id}:`, err);
+          }
+        }
+
+        setTips(tipsArray);
+
+        // 3. Calculate total tips
+        const total = tipsArray.reduce((acc, t) => acc + t.tipAmount, 0);
+        setTotalTip(total);
+      } catch (error) {
+        console.error("Failed to fetch delivered orders or tips", error);
+        setDeliveredOrders([]);
         setTips([]);
-      });
-
-    axios
-      .get(`http://localhost:8080/api/courier/${user.id}/total-tip`)
-      .then((res) => {
-        console.log("Fetched total tip:", res.data);
-        setTotalTip(res.data);
-      })
-      .catch((err) => {
-        console.error("Failed to fetch total tip", err);
         setTotalTip(0);
-      });
+      }
+    }
+
+    fetchDeliveredOrdersAndTips();
   }, [user?.id]);
 
   return (
@@ -44,22 +67,12 @@ export default function Couriertips() {
       }}
     >
       <h2
-        style={{
-          fontSize: "24px",
-          fontWeight: "bold",
-          marginBottom: "16px",
-        }}
+        style={{ fontSize: "24px", fontWeight: "bold", marginBottom: "16px" }}
       >
         My Tips
       </h2>
 
-      <p
-        style={{
-          fontSize: "21px",
-          fontWeight: "500",
-          marginBottom: "16px",
-        }}
-      >
+      <p style={{ fontSize: "21px", fontWeight: "500", marginBottom: "16px" }}>
         Total Tip Amount: ₺{totalTip.toFixed(2)}
       </p>
 
@@ -67,9 +80,9 @@ export default function Couriertips() {
         <p>No tips received yet.</p>
       ) : (
         <ul style={{ listStyle: "none", padding: 0 }}>
-          {tips.map((tip, index) => (
+          {tips.map((tip) => (
             <li
-              key={index}
+              key={tip.orderId}
               style={{
                 padding: "16px",
                 border: "1px solid #ddd",

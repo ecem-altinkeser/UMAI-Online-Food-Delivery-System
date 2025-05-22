@@ -21,20 +21,6 @@ export default function CourierProfile({ setIsLoggedIn }) {
   const [showConfirm, setShowConfirm] = useState(false);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (!user?.id) return;
-
-    axios
-      .get(`http://localhost:8080/api/courier/${user.id}/total-tip`)
-      .then((res) => setTotalTip(res.data))
-      .catch((err) => console.error("Failed to fetch total tip", err));
-
-    axios
-      .get(`http://localhost:8080/api/courier/${user.id}/delivered-orders`)
-      .then((res) => setDeliveredOrders(res.data))
-      .catch((err) => console.error("Failed to fetch delivered orders", err));
-  }, [user?.id]);
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     const payload = {
@@ -164,32 +150,24 @@ export default function CourierProfile({ setIsLoggedIn }) {
         {successMsg && <div className="success-msg">{successMsg}</div>}
       </form>
 
-      <div className="courier-profile-stats">
-        <h2>Total Tips Gained</h2>
-        <p style={{ fontSize: "20px", fontWeight: "bold" }}>₺{totalTip?.toFixed(2)}</p>
-
-        <h2>Delivered Orders with Tips</h2>
-        <ul>
-          {deliveredOrders.map((order) => (
-            <li key={order.orderId}>
-              Order #{order.orderId} – Total: ₺{order.totalPrice.toFixed(2)} – Tip: ₺{order.tipAmount.toFixed(2)}
-            </li>
-          ))}
-        </ul>
-      </div>
-
       {confirmDelete ? (
         <div className="confirm-delete">
           <p>Are you sure you want to delete your account?</p>
           <button className="yes-btn" onClick={handleConfirmDelete}>
             Yes
           </button>
-          <button className="cancel-btn" onClick={() => setConfirmDelete(false)}>
+          <button
+            className="cancel-btn"
+            onClick={() => setConfirmDelete(false)}
+          >
             Cancel
           </button>
         </div>
       ) : (
-        <button className="delete-account-btn" onClick={() => setConfirmDelete(true)}>
+        <button
+          className="delete-account-btn"
+          onClick={() => setConfirmDelete(true)}
+        >
           Delete Account
         </button>
       )}
