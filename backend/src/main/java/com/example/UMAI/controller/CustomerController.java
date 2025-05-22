@@ -93,6 +93,9 @@ public class CustomerController {
             if (customer.getAddress() != null) {
                 existingCustomer.setAddress(customer.getAddress());
             }
+            if (customer.getPassword() != null) {
+                existingCustomer.setPassword(customer.getPassword());
+            }
             
             customerService.saveCustomer(existingCustomer);
 

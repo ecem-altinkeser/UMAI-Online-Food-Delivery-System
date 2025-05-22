@@ -13,6 +13,10 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
   const [successMsg, setSuccessMsg] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleteUser] = useDeleteUserMutation();
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const [updateUser, { isLoading, error }] = useUpdateUserMutation();
 
   const navigate = useNavigate();
@@ -60,7 +64,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
         firstname: name,
         lastname: surname,
         email,
-        password: userInfo.password,
+        ...(password ? { password } : {}),
         phoneNumber: phone,
         address,
       };
@@ -293,6 +297,40 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Enter your address"
               />
+
+              <label>Password</label>
+              <div style={{ position: "relative" }}>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  placeholder="Enter new password"
+                  style={{ paddingRight: "2rem" }}
+                />
+                <span
+                  onClick={() => setShowPassword(!showPassword)}
+                  style={{ position: "absolute", right: 8, top: 20, cursor: "pointer", userSelect: "none" }}
+                >
+                  {showPassword ? "🙈" : "👁️"}
+                </span>
+              </div>
+
+              <label>Confirm Password</label>
+              <div style={{ position: "relative" }}>
+                <input
+                  type={showConfirm ? "text" : "password"}
+                  value={confirmPassword}
+                  onChange={e => setConfirmPassword(e.target.value)}
+                  placeholder="Confirm new password"
+                  style={{ paddingRight: "2rem" }}
+                />
+                <span
+                  onClick={() => setShowConfirm(!showConfirm)}
+                  style={{ position: "absolute", right: 8, top: 20, cursor: "pointer", userSelect: "none" }}
+                >
+                  {showConfirm ? "🙈" : "👁️"}
+                </span>
+              </div>
 
               <button type="submit" disabled={isLoading}>
                 {isLoading ? "Saving..." : "Save Changes"}
