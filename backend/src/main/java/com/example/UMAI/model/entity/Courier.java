@@ -1,6 +1,7 @@
 package com.example.UMAI.model.entity;
 
 import java.time.Instant;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import com.example.UMAI.model.enums.Role;
@@ -11,12 +12,16 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.util.Set;
 
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
 @Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name="courier")
-public class Courier {
+public class Courier implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "courier_id", nullable = false)
@@ -69,9 +74,19 @@ public class Courier {
     private Role role = Role.COURIER;
 
     @Column(name = "total_tip_gain")
-    private double totalGain=0.0;
+    private Double totalGain=0.0;
 
     public String getFullName() {
         return firstname + " " + lastname;
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_CUSTOMER"));
+    }
+
+    @Override
+    public String getUsername() {
+        return email;
     }
 }

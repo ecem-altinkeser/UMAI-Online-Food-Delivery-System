@@ -5,11 +5,12 @@ import { useDeleteUserMutation, useUpdateUserMutation } from "../store";
 
 const CustomerProfile = ({ setIsLoggedIn }) => {
   const userInfo = JSON.parse(localStorage.getItem("user"));
-  const [name, setName] = useState(userInfo.firstname);
-  const [surname, setSurname] = useState(userInfo.lastname);
-  const [email, setEmail] = useState(userInfo.email);
-  const [phone, setPhone] = useState(userInfo.phoneNumber);
-  const [address, setAddress] = useState(userInfo.address || "");
+  console.log(userInfo.user);
+  const [name, setName] = useState(userInfo.user.firstname);
+  const [surname, setSurname] = useState(userInfo.user.lastname);
+  const [email, setEmail] = useState(userInfo.user.email);
+  const [phone, setPhone] = useState(userInfo.user.phoneNumber);
+  const [address, setAddress] = useState(userInfo.user.address || "");
   const [successMsg, setSuccessMsg] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleteUser] = useDeleteUserMutation();
@@ -22,7 +23,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
   const navigate = useNavigate();
 
   const [orders, setOrders] = useState([]);
-  const customerId = userInfo?.id;
+  const customerId = userInfo.user.id;
 
   const fetchOrders = async () => {
     if (!customerId) {
@@ -30,8 +31,17 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
       return;
     }
     try {
+      const token = localStorage.getItem("token"); // Get JWT from storage
+
       const response = await fetch(
-        `http://localhost:8080/api/customer/${customerId}/orders`
+        `http://localhost:8080/api/customer/${customerId}/orders`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`, // Include JWT
+          },
+        }
       );
       if (!response.ok) {
         throw new Error("Failed to fetch orders.");
@@ -81,7 +91,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
 
     try {
       const updatedUser = {
-        id: userInfo.id,
+        id: userInfo.user.id,
         firstname: name,
         lastname: surname,
         email,
@@ -89,9 +99,9 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
         phoneNumber: phone,
         address,
       };
-
+      console.log("userinfo id", userInfo.user.id);
       const response = await updateUser({
-        id: userInfo.id,
+        id: userInfo.user.id,
         data: updatedUser,
       }).unwrap();
       console.log(response);
@@ -106,7 +116,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
   };
 
   const handleConfirmDelete = () => {
-    deleteUser(userInfo.id);
+    deleteUser(userInfo.user.id);
     localStorage.removeItem("user");
     navigate("/", { replace: true });
     setIsLoggedIn(false); // Uncomment if using state management

@@ -3,6 +3,7 @@ package com.example.UMAI.service.interfaces;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.security.core.userdetails.UserDetails;
 import com.example.UMAI.model.entity.Restaurant;
 
 public interface RestaurantService {
@@ -17,4 +18,6 @@ public interface RestaurantService {
     public void clearPasswordResetToken(Restaurant c);
     Restaurant updateRestaurant(Restaurant restaurant);
     void deleteRestaurant(Long id);
+    UserDetails loadUserByEmail(String email);
+    Optional<Restaurant> findByEmail(String email);
 }
