@@ -23,23 +23,8 @@ const restaurantImg = [
   { name: "r6", image: "/src/assets/r6.jpg" },
 ];
 
-const restaurantReviews = [
-  {
-    customer: "Alice",
-    text: "The food was amazing and the staff was super friendly!",
-    rating: 5,
-  },
-  {
-    customer: "Bob",
-    text: "Great atmosphere but the food was average.",
-    rating: 3,
-  },
-  {
-    customer: "Charlie",
-    text: "Quick service and delicious meals!",
-    rating: 4,
-  },
-];
+
+
 
 const PublicRestaurant = () => {
   const { id } = useParams(); // Restaurant ID'sini URL'den al
@@ -94,6 +79,26 @@ const PublicRestaurant = () => {
   const isFavourite = favouriteRestaurants.some(
     (fav) => fav.id === parseInt(id)
   );
+
+  const [reviews, setReviews] = useState([]);
+
+  useEffect(() => {
+    if (Restaurant) {
+      setRestaurant(Restaurant);
+      setName(Restaurant.restaurantName);
+
+      axios
+        .get(`http://localhost:8080/api/review/restaurant/${id}`)
+        .then((res) => {
+          setReviews(res.data);
+        })
+        .catch((err) => {
+          console.error("Failed to fetch reviews:", err);
+          setReviews([]); // boş geç fallback
+        });
+    }
+  }, [Restaurant]);
+
 
   const toggleFavourite = () => {
     if (!isLoggedIn) {
@@ -236,21 +241,26 @@ const PublicRestaurant = () => {
           <h4>Review(s)</h4>
           <div className="restaurant-reviews">
             {/*  review text, rating, customer   */}
-            {restaurantReviews.map((review, index) => (
-              <div key={index} className="review-card">
-                <p>
-                  <strong>{review.customer}</strong>
-                </p>
-                <p>{review.text}</p>
-                <div className="star-rating-in-resPage">
-                  {[...Array(review.rating)].map((_, i) => (
-                    <span key={i} style={{ color: "gold" }}>
-                      ★
-                    </span>
-                  ))}
+            {reviews.length === 0 ? (
+              <p>No reviews yet.</p>
+            ) : (
+              reviews.map((review, index) => (
+                <div key={index} className="review-card">
+                  <p>
+                    <strong>{review.customerName || "Anonymous"}</strong>
+                  </p>
+                  <p>{review.comment}</p>
+                  <div className="star-rating-in-resPage">
+                    {[...Array(review.rating)].map((_, i) => (
+                      <span key={i} style={{ color: "gold" }}>
+                        ★
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
+
           </div>
         </div>
       </div>

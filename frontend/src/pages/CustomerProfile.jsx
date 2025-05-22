@@ -213,15 +213,32 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
       });
   };
 
-  const submitReview = (orderId) => {
+  const submitReview = async (orderId) => {
     const review = reviews[orderId];
-    alert(
-      `You reviewed order #${orderId} with ${review.rating} stars and said: "${review.text}"`
-    );
-    // Add logic to save review to backend here
-    setReviewedOrders(new Set([...reviewedOrders, orderId]));
-    setActiveReviewOrder(null);
+    if (!review?.rating) return;
+
+    try {
+      await fetch("http://localhost:8080/api/review/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderId,
+          rating: review.rating,
+          comment: review.text || "",
+        }),
+      });
+
+      // Yorumlandı olarak işaretle
+      setReviewedOrders(new Set([...reviewedOrders, orderId]));
+      setActiveReviewOrder(null);
+    } catch (err) {
+      // Hata olsa bile sessizce yoksay
+      console.error("Review failed silently", err);
+    }
   };
+
+
+
 
   const submitRefund = (orderId) => {
     const refund = refunds[orderId];
@@ -230,33 +247,30 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
       return;
     }
 
-    fetch("http://localhost:8080/api/refund/request", {
+    fetch("http://localhost:8080/api/review/submit", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         orderId,
-        refundText: refund.text,
+        rating: review.rating,
+        comment: review.text || "",
       }),
     })
-      .then((response) => {
-        if (!response.ok) {
-          return response.text().then((text) => {
-            throw new Error(text || "Refund request failed.");
-          });
+      .then(async (res) => {
+        const body = await res.text();
+        if (res.status >= 200 && res.status < 300) {
+          alert("Review submitted successfully!");
+          setReviewedOrders(new Set([...reviewedOrders, orderId]));
+          setActiveReviewOrder(null);
+        } else {
+          throw new Error(body);
         }
-        return response.text();
       })
-      .then(() => {
-        alert(`Refund request sent for order #${orderId}`);
-        setRefundedOrders(new Set([...refundedOrders, orderId]));
-        setActiveRefundOrder(null);
-      })
-      .catch((error) => {
-        console.error("Error submitting refund:", error);
-        alert(`Failed to submit refund: ${error.message}`);
+      .catch((err) => {
+        console.error("Review error:", err);
+        alert("Failed to submit review.");
       });
+
   };
 
   const handleCancel = (orderId) => {
@@ -444,9 +458,8 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                       <button
                         onClick={() => handleTip(order.id)}
                         disabled={tippedOrders.has(order.id)}
-                        className={`order-btn ${
-                          activeTipOrder === order.id ? "active-button" : ""
-                        } ${tippedOrders.has(order.id) ? "disabled" : ""}`}
+                        className={`order-btn ${activeTipOrder === order.id ? "active-button" : ""
+                          } ${tippedOrders.has(order.id) ? "disabled" : ""}`}
                       >
                         {tippedOrders.has(order.id) ? "Tipped" : "Tip"}
                       </button>
@@ -461,9 +474,8 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                             handleReview(order.id);
                           }
                         }}
-                        className={`order-btn ${
-                          activeReviewOrder === order.id ? "active-button" : ""
-                        } ${reviewedOrders.has(order.id) ? "disabled" : ""}`} //order.status  control  this is for cancel button
+                        className={`order-btn ${activeReviewOrder === order.id ? "active-button" : ""
+                          } ${reviewedOrders.has(order.id) ? "disabled" : ""}`} //order.status  control  this is for cancel button
                       >
                         Review
                       </button>
@@ -481,9 +493,8 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                             handleRefund(order.id);
                           }
                         }}
-                        className={`order-btn ${
-                          activeRefundOrder === order.id ? "active-button" : ""
-                        } ${refundedOrders.has(order.id) ? "disabled" : ""}`}
+                        className={`order-btn ${activeRefundOrder === order.id ? "active-button" : ""
+                          } ${refundedOrders.has(order.id) ? "disabled" : ""}`}
                       >
                         Refund Order
                       </button>
@@ -558,6 +569,8 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                         </button>
                       </div>
                     )}
+
+
 
                     {/* Refund Input Box */}
                     {activeRefundOrder === order.id && (
