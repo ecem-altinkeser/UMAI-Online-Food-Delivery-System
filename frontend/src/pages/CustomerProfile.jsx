@@ -225,7 +225,10 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
 
   const submitReview = async (orderId) => {
     const review = reviews[orderId];
-    if (!review?.rating) return;
+    if (!review || review.rating === 0 || review.rating == null) {
+      alert("Please give a rating.");
+      return;
+    }
 
     try {
       await fetch("http://localhost:8080/api/review/submit", {
@@ -257,31 +260,30 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
       return;
     }
 
-    fetch("http://localhost:8080/api/review/submit", {
+    fetch("http://localhost:8080/api/refund/request", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        orderId,
-        rating: review.rating,
-        comment: review.text || "",
+        orderId: orderId,
+        refundText: refund.text,
       }),
     })
       .then(async (res) => {
         const body = await res.text();
         if (res.status >= 200 && res.status < 300) {
-          alert("Review submitted successfully!");
-          setReviewedOrders(new Set([...reviewedOrders, orderId]));
-          setActiveReviewOrder(null);
+          alert("Refund request submitted!");
+          setRefundedOrders(new Set([...refundedOrders, orderId]));
+          setActiveRefundOrder(null);
         } else {
           throw new Error(body);
         }
       })
       .catch((err) => {
-        console.error("Review error:", err);
-        alert("Failed to submit review.");
+        console.error("Refund error:", err);
+        alert("Failed to submit refund.");
       });
-
   };
+
 
   const handleCancel = (orderId) => {
     // Handle order cancellation logic
