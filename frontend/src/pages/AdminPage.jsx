@@ -19,7 +19,21 @@ const AdminPage = () => {
     fetchAllUsers();
     fetchDiscounts();
     fetchCuisines();
+    fetchRefundRequests();
+
   }, []);
+
+  const [refundRequests, setRefundRequests] = useState([]);
+
+  const fetchRefundRequests = async () => {
+    try {
+      const res = await axios.get("http://localhost:8080/api/refund/pending");
+      setRefundRequests(res.data);
+    } catch (error) {
+      console.error("Error fetching refund requests:", error);
+    }
+  };
+
 
   const fetchCuisines = async () => {
     try {
@@ -168,7 +182,15 @@ const AdminPage = () => {
     }
   };
 
-  const handleRefundAction = async (type, id, action) => {};
+  const handleRefundAction = async (id, action) => {
+    try {
+      await axios.put(`http://localhost:8080/api/refund/${action}/${id}`);
+      fetchRefundRequests(); // Güncelleme sonrası yenile
+    } catch (err) {
+      console.error(`Failed to ${action} refund`, err);
+    }
+  };
+
 
   const renderEntityCard = (entity, type) => (
     <div key={entity.id} className="admin-card">
@@ -596,26 +618,42 @@ const AdminPage = () => {
           </div>
         );
       case "refundRequests":
-        const dummyRefunds = [
-          {
-            id: 1,
-            orderId: 1001,
-            customerId: 201,
-            reason: "Food was cold and missing items.",
-          },
-          {
-            id: 2,
-            orderId: 1002,
-            customerId: 202,
-            reason: "Received the wrong order.",
-          },
-          {
-            id: 3,
-            orderId: 1003,
-            customerId: 203,
-            reason: "Delivery was delayed by 2 hours.",
-          },
-        ];
+        return (
+          <div className="admin-section">
+            <h3>Refund Requests</h3>
+
+            {refundRequests.length === 0 ? (
+              <p>No refund requests available.</p>
+            ) : (
+              refundRequests.map((entity) => (
+                <div key={entity.id} className="admin-card">
+                  <p><strong>Order ID:</strong> {entity.orderId}</p>
+                  <p><strong>Customer:</strong> {entity.customerName || "Anonymous"}</p>
+                  <p><strong>Reason:</strong> {entity.refundText}</p>
+                  <p><strong>Status:</strong> {entity.status}</p>
+
+                  <div className="admin-card-buttons">
+                    <button
+                      onClick={() => handleRefundAction(entity.id, "accept")}
+                      className="approve-btn"
+                      disabled={entity.status === "ACCEPTED"}
+                    >
+                      Accept
+                    </button>
+                    <button
+                      onClick={() => handleRefundAction(entity.id, "reject")}
+                      className="reject-btn"
+                      disabled={entity.status === "REJECTED"}
+                    >
+                      Reject
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        );
+
         return (
           <div className="admin-section">
             <h3>Refund Requests</h3>
