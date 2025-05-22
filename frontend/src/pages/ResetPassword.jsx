@@ -27,7 +27,12 @@ export default function ResetPassword() {
       setTokenValid(false);
       return;
     }
-    fetch(`http://localhost:8080/api/central-user/validate-reset-token?token=${encodeURIComponent(token)}`)
+    fetch(`http://localhost:8080/api/central-user/validate-reset-token?token=${encodeURIComponent(token)}`,
+      {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      })
       .then(res => {
         console.log("validate-reset-token status:", res.status);
         if (res.ok) {
@@ -82,7 +87,11 @@ export default function ResetPassword() {
         `http://localhost:8080/api/central-user/reset-password?token=${encodeURIComponent(
           token
         )}&newPassword=${encodeURIComponent(newPassword)}`,
-        { method: "POST" }
+        { method: "POST",
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        }
       );
 
       if (resp.ok) {

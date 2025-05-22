@@ -9,7 +9,7 @@ const Cart = () => {
   const navigate = useNavigate();
 
   const user = JSON.parse(localStorage.getItem("user")); // Kullanıcıyı localStorage'dan al
-  const customerId = user?.id;
+  const customerId = user?.user.id;
   const cartRestaurantId = cart.length > 0 ? cart[0].restaurantId : null;
   console.log("User:", user); //
   console.log("Customer ID:", customerId); //

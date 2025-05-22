@@ -7,15 +7,21 @@ export default function CourierPreviousOrders() {
   const [deliveredOrders, setDeliveredOrders] = useState([]);
 
   useEffect(() => {
-    if (!user?.id) return;
-    axios
-      .get(`http://localhost:8080/api/courier/${user.id}/delivered-orders`)
+    if (!user?.user.id) return;
+    const token = localStorage.getItem("token");
+
+      axios
+        .get(`http://localhost:8080/api/courier/${user.user.id}/delivered-orders`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        })
       .then((res) => setDeliveredOrders(res.data))
       .catch((err) => {
         console.error("Failed to fetch delivered orders", err);
         setDeliveredOrders([]);
       });
-  }, [user?.id]);
+  }, [user?.user.id]);
 
   return (
     <div style={{ padding: "2rem", fontFamily: "sans-serif" }}>

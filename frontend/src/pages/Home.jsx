@@ -44,6 +44,7 @@ const Home = () => {
   });
   const [discount, setDiscount] = useState(null);
   const [cuisineTypes, setCuisineTypes] = useState([]);
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
     if (isLoggedIn) {
@@ -56,7 +57,8 @@ const Home = () => {
       if (!customerId) return;
       axios
         .get(
-          `http://localhost:8080/api/customer-favorite/${customerId}/favorites`
+          `http://localhost:8080/api/customer-favorite/${customerId}/favorites`,
+          {headers: { Authorization: `Bearer ${token}` }},
         )
         .then((response) => {
           setFavouriteRestaurants(response.data); // Update state with the user's favorites
@@ -69,7 +71,9 @@ const Home = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:8080/api/cuisine/get-cuisine-types")
+      .get(
+        "http://localhost:8080/api/cuisine/get-cuisine-types", 
+      )
       .then((response) => {
         setCuisineTypes(response.data);
       })
@@ -85,7 +89,7 @@ const Home = () => {
   const fetchActiveDiscount = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:8080/api/discount/active-discount"
+        "http://localhost:8080/api/discount/active-discount",
       );
       if (res.data) {
         setDiscount(res.data);

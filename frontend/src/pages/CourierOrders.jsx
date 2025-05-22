@@ -4,39 +4,49 @@ import axios from "axios";
 
 export default function CourierOrders() {
   const user = JSON.parse(localStorage.getItem("user"));
-  const courierId = user?.id;
+  const courierId = user?.user.id;
   const [available, setAvailable] = useState(false);
   const [orderRequests, setOrderRequests] = useState([]);
   const [acceptedOrders, setAcceptedOrders] = useState([]);
   const [rejectedOrders, setRejectedOrders] = useState([]);
 
+  const token = localStorage.getItem("token");
+  const config = {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  };
+
   // Fetch initial data
   useEffect(() => {
     if (!courierId) return;
+
     // Availability
     axios
-      .get(`http://localhost:8080/api/courier/${courierId}/availability`)
+      .get(`http://localhost:8080/api/courier/${courierId}/availability`, config)
       .then((res) => setAvailable(res.data))
       .catch(() => {});
+
     // Incoming requests
     axios
-      .get(`http://localhost:8080/api/courier/${courierId}/order-requests`)
+      .get(`http://localhost:8080/api/courier/${courierId}/order-requests`, config)
       .then((res) => {
         console.log("🛠 order-requests payload:", res.data);
         if (Array.isArray(res.data)) {
           setOrderRequests(res.data);
         } else {
           console.error("Expected an array, got:", res.data);
-          setOrderRequests([]); // fall back to empty
+          setOrderRequests([]); // fallback to empty
         }
       })
       .catch((err) => {
         console.error("Fetch error:", err);
         setOrderRequests([]);
       });
+
     // Already accepted (in case of page reload)
     axios
-      .get(`http://localhost:8080/api/courier/${courierId}/orders`)
+      .get(`http://localhost:8080/api/courier/${courierId}/orders`, config)
       .then((res) => {
         const all = res.data;
         setAcceptedOrders(
@@ -44,18 +54,23 @@ export default function CourierOrders() {
             ["COURIER_ASSIGNED", "ON_THE_WAY"].includes(o.status)
           )
         );
-        // you can also pull delivered here if you like
+        // optionally pull delivered here if needed
       })
       .catch(() => {});
   }, [courierId]);
 
+
   // Toggle availability
   const toggleAvailable = () => {
     axios
-      .put(`http://localhost:8080/api/courier/${courierId}/availability`, {
-        courierId,
-        available: !available,
-      })
+      .put(
+        `http://localhost:8080/api/courier/${courierId}/availability`,
+        {
+          courierId,
+          available: !available,
+        },
+        config
+      )
       .then((res) => setAvailable(res.data.available))
       .catch(console.error);
   };
@@ -64,7 +79,9 @@ export default function CourierOrders() {
   const handleAccept = (order) => {
     axios
       .put(
-        `http://localhost:8080/api/courier/${courierId}/orders/${order.id}/accept`
+        `http://localhost:8080/api/courier/${courierId}/orders/${order.id}/accept`,
+        null,
+        config
       )
       .then((res) => {
         setAcceptedOrders([...acceptedOrders, res.data]);
@@ -72,10 +89,13 @@ export default function CourierOrders() {
       })
       .catch(console.error);
   };
+
   const handleReject = (order) => {
     axios
       .put(
-        `http://localhost:8080/api/courier/${courierId}/orders/${order.id}/reject`
+        `http://localhost:8080/api/courier/${courierId}/orders/${order.id}/reject`,
+        null,
+        config
       )
       .then((res) => {
         setOrderRequests(orderRequests.filter((o) => o.id !== order.id));
@@ -88,10 +108,11 @@ export default function CourierOrders() {
   const handleStartDelivery = (order) => {
     axios
       .put(
-        `http://localhost:8080/api/courier/${courierId}/orders/${order.id}/on-the-way`
+        `http://localhost:8080/api/courier/${courierId}/orders/${order.id}/on-the-way`,
+        null,
+        config
       )
       .then((res) => {
-        // update your local state so the UI re-renders with the new status
         setAcceptedOrders(
           acceptedOrders.map((o) => (o.id === order.id ? res.data : o))
         );
@@ -106,11 +127,13 @@ export default function CourierOrders() {
   const handleDelivered = (order) => {
     axios
       .put(
-        `http://localhost:8080/api/courier/${courierId}/orders/${order.id}/delivered`
+        `http://localhost:8080/api/courier/${courierId}/orders/${order.id}/delivered`,
+        null,
+        config
       )
       .then((res) => {
         setAcceptedOrders(acceptedOrders.filter((o) => o.id !== order.id));
-        // you could also push into a delivered list
+        // optionally add to delivered list
       })
       .catch(console.error);
   };

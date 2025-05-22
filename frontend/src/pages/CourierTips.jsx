@@ -8,23 +8,34 @@ export default function CourierTips() {
   const [totalTip, setTotalTip] = useState(0);
 
   useEffect(() => {
-    if (!user?.id) return;
+    if (!user?.user.id) return;
 
     async function fetchDeliveredOrdersAndTips() {
+      const token = localStorage.getItem("token");
       try {
         // 1. Fetch delivered orders for this courier
         const res = await axios.get(
-          `http://localhost:8080/api/courier/${user.id}/delivered-orders`
+          `http://localhost:8080/api/courier/${user.user.id}/delivered-orders`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
         );
         const orders = res.data;
         setDeliveredOrders(orders);
 
-        // 2. For each order, fetch tip info
+        // 2. For each order, fetch tip info with JWT token
         const tipsArray = [];
         for (const order of orders) {
           try {
             const tipRes = await fetch(
-              `http://localhost:8080/api/order/${order.id}/tip`
+              `http://localhost:8080/api/order/${order.id}/tip`,
+              {
+                headers: {
+                  Authorization: `Bearer ${token}`,
+                },
+              }
             );
             if (!tipRes.ok) continue;
             const tipData = await tipRes.json();
@@ -53,7 +64,7 @@ export default function CourierTips() {
     }
 
     fetchDeliveredOrdersAndTips();
-  }, [user?.id]);
+  }, [user?.user.id]);
 
   return (
     <div

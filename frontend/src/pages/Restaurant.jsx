@@ -107,17 +107,24 @@ const PublicRestaurant = () => {
     }
 
     const user = JSON.parse(localStorage.getItem("user"));
-    const customerId = user?.id;
+    const customerId = user?.user.id;
     console.log("customerId: ", customerId);
 
     if (!customerId) {
       console.error("Customer ID not found in localStorage.");
       return;
     }
+    const token = localStorage.getItem("token");
+
     if (isFavourite) {
       axios
         .delete(
-          `http://localhost:8080/api/customer-favorite/${customerId}/remove-favorite/${id}`
+          `http://localhost:8080/api/customer-favorite/${customerId}/remove-favorite/${id}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
         )
         .then(() => {
           setFavouriteRestaurants((prev) =>
@@ -130,7 +137,13 @@ const PublicRestaurant = () => {
     } else {
       axios
         .post(
-          `http://localhost:8080/api/customer-favorite/${customerId}/add-favorites/${id}`
+          `http://localhost:8080/api/customer-favorite/${customerId}/add-favorites/${id}`,
+          null,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
         )
         .then(() => {
           setFavouriteRestaurants((prev) => [...prev, restaurant]);
@@ -139,6 +152,7 @@ const PublicRestaurant = () => {
           console.error("Error adding favorite restaurant:", error);
         });
     }
+
   };
 
   const handleAddToCart = (item) => {

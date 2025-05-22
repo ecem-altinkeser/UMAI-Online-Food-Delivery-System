@@ -24,7 +24,7 @@ export default function CourierProfile({ setIsLoggedIn }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const payload = {
-      id: user.id,
+      id: user.user.id,
       firstname,
       lastname,
       email,
@@ -44,10 +44,15 @@ export default function CourierProfile({ setIsLoggedIn }) {
       }
     }
 
+    const token = localStorage.getItem("token");
+
     try {
       const resp = await fetch("http://localhost:8080/api/courier/update", {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
         body: JSON.stringify(payload),
       });
       if (!resp.ok) throw new Error(await resp.text());
@@ -59,22 +64,27 @@ export default function CourierProfile({ setIsLoggedIn }) {
       setSuccessMsg("Error updating profile ❌");
     }
     setTimeout(() => setSuccessMsg(""), 3000);
-  };
+    };
 
-  const handleConfirmDelete = async () => {
-    try {
-      const resp = await fetch(`http://localhost:8080/api/courier/${user.id}`, {
-        method: "DELETE",
-      });
-      if (!resp.ok) throw new Error(await resp.text());
-      localStorage.removeItem("user");
-      setIsLoggedIn(false);
-      navigate("/", { replace: true });
-    } catch (err) {
-      console.error("Delete failed", err);
-      alert("Failed to delete account");
-    }
-  };
+    const handleConfirmDelete = async () => {
+      const token = localStorage.getItem("token");
+      try {
+        const resp = await fetch(`http://localhost:8080/api/courier/${user.user.id}`, {
+          method: "DELETE",
+          headers: {
+            "Authorization": `Bearer ${token}`
+          }
+        });
+        if (!resp.ok) throw new Error(await resp.text());
+        localStorage.removeItem("user");
+        setIsLoggedIn(false);
+        navigate("/", { replace: true });
+      } catch (err) {
+        console.error("Delete failed", err);
+        alert("Failed to delete account");
+      }
+    };
+
 
   return (
     <div className="courier-profile-container">

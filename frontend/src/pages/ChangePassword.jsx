@@ -25,12 +25,17 @@ const ChangePassword = () => {
       setMessageType("error");
       return;
     }
+    const token = localStorage.getItem("token");
+
     try {
       const response = await fetch(
-        `http://localhost:8080/api/central-user/forgot-password?email=${encodeURIComponent(
-          email
-        )}`,
-        { method: "POST" }
+        `http://localhost:8080/api/central-user/forgot-password?email=${encodeURIComponent(email)}`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
 
       if (response.ok ) {

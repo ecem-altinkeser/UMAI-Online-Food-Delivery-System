@@ -24,6 +24,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
 
   const [orders, setOrders] = useState([]);
   const customerId = userInfo.user.id;
+  const token = localStorage.getItem("token");
 
   const fetchOrders = async () => {
     if (!customerId) {
@@ -39,7 +40,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`, // Include JWT
+            "Authorization": `Bearer ${token}`, // Include JWT
           },
         }
       );
@@ -69,9 +70,15 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
   useEffect(() => {
     async function fetchTippedOrders() {
       const tipped = new Set();
+
       for (const order of orders) {
         const response = await fetch(
-          `http://localhost:8080/api/order/${order.id}/tip`
+          `http://localhost:8080/api/order/${order.id}/tip`,
+          {
+            headers: {
+              "Authorization": `Bearer ${token}`,
+            },
+          }
         );
         if (response.ok) {
           const data = await response.json();
@@ -83,8 +90,11 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
       setTippedOrders(tipped);
     }
 
-    fetchTippedOrders();
+    if (orders.length > 0) {
+      fetchTippedOrders();
+    }
   }, [orders]);
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -206,6 +216,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`,
       },
       body: JSON.stringify({ orderId, tipAmount: amount }),
     })
@@ -262,7 +273,10 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
 
     fetch("http://localhost:8080/api/refund/request", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`,
+      },
       body: JSON.stringify({
         orderId: orderId,
         refundText: refund.text,
@@ -297,6 +311,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`,
         },
       })
         .then((response) => {
