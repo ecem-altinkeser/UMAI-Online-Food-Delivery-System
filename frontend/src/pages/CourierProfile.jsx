@@ -15,6 +15,10 @@ export default function CourierProfile({ setIsLoggedIn }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deliveredOrders, setDeliveredOrders] = useState([]);
   const [totalTip, setTotalTip] = useState(0);
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -40,7 +44,19 @@ export default function CourierProfile({ setIsLoggedIn }) {
       email,
       phoneNumber: phone,
       vehicleType: vehicle,
+      ...(password ? { password } : {})
     };
+    if (password) {
+      if ((password || confirmPassword) && password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+      if (!passwordRegex.test(password)) {
+        alert("Password must be at least 8 characters long and include at least 1 number, 1 uppercase and 1 lowercase letter.");
+        return;
+      }
+    }
 
     try {
       const resp = await fetch("http://localhost:8080/api/courier/update", {
@@ -109,6 +125,40 @@ export default function CourierProfile({ setIsLoggedIn }) {
 
         <label>Vehicle Type</label>
         <input type="text" value={vehicle} readOnly />
+
+        <label>Password</label>
+        <div style={{ position: "relative" }}>
+          <input
+            type={showPassword ? "text" : "password"}
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            placeholder="Enter new password"
+            style={{ paddingRight: "2rem" }}
+          />
+          <span
+            onClick={() => setShowPassword(!showPassword)}
+            style={{ position: "absolute", right: 8, top: 20, cursor: "pointer", userSelect: "none" }}
+          >
+            {showPassword ? "🙈" : "👁️"}
+          </span>
+        </div>
+
+        <label>Confirm Password</label>
+        <div style={{ position: "relative" }}>
+          <input
+            type={showConfirm ? "text" : "password"}
+            value={confirmPassword}
+            onChange={e => setConfirmPassword(e.target.value)}
+            placeholder="Confirm new password"
+            style={{ paddingRight: "2rem" }}
+          />
+          <span
+            onClick={() => setShowConfirm(!showConfirm)}
+            style={{ position: "absolute", right: 8, top: 20, cursor: "pointer", userSelect: "none" }}
+          >
+            {showConfirm ? "🙈" : "👁️"}
+          </span>
+        </div>
 
         <button type="submit">Save Changes</button>
         {successMsg && <div className="success-msg">{successMsg}</div>}

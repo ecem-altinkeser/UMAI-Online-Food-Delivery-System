@@ -93,7 +93,7 @@ public class CentralUserController {
                 courier.setPhoneNumber(registerDTO.getPhoneNumber());
                 courier.setVehicleType(registerDTO.getVehicleType());
                 courier.setIsBanned(false);
-                courier.setTotalGain(0);
+                courier.setTotalGain(0.0);
                 Courier registeredCourier = courierService.saveCourier(courier);
                 return ResponseEntity.ok(registeredCourier);
             default:
