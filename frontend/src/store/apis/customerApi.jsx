@@ -2,7 +2,16 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const customerApi = createApi({
   reducerPath: "customers",
-  baseQuery: fetchBaseQuery({ baseUrl: "http://localhost:8080/api/customer" }),
+  baseQuery: fetchBaseQuery({ 
+    baseUrl: "http://localhost:8080/api/customer",
+    prepareHeaders: (headers) => {
+      const token = localStorage.getItem("token");
+      if (token) {
+          headers.set("Authorization", `Bearer ${token}`);
+      }
+      return headers;
+    }  
+  }),
   tagTypes: ["Customers"],
   endpoints: (builder) => ({
     updateUser: builder.mutation({

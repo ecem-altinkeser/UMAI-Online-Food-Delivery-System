@@ -45,6 +45,7 @@ const SearchBar = ({
   };
   const handleLogoutClick = () => {
     localStorage.removeItem("user");
+    localStorage.removeItem("token");
     setIsLoggedIn(false);
     navigate("/");
   };

@@ -2,6 +2,7 @@ package com.example.UMAI.service.interfaces;
 
 import java.time.Instant;
 import java.util.Optional;
+import org.springframework.security.core.userdetails.UserDetails;
 import com.example.UMAI.model.entity.Admin;
 
 public interface AdminService {
@@ -11,4 +12,6 @@ public interface AdminService {
     void createPasswordResetToken(String email, String token, Instant expiresAt);
     public Optional<Admin> getByResetToken(String token);
     public void clearPasswordResetToken(Admin c);
+    UserDetails loadUserByEmail(String email);
+    Optional<Admin> findByEmail(String email);
 }

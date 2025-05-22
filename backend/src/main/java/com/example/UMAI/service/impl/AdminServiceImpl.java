@@ -2,6 +2,9 @@ package com.example.UMAI.service.impl;
 
 import java.time.Instant;
 import java.util.Optional;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.example.UMAI.model.entity.Admin;
 import com.example.UMAI.repository.AdminRepository;
@@ -13,9 +16,10 @@ import lombok.RequiredArgsConstructor;
 public class AdminServiceImpl implements AdminService {
     
     private final AdminRepository adminRepository;
-
+    private final PasswordEncoder passwordEncoder;
     @Override
     public Admin saveAdmin(Admin admin) {
+        admin.setPassword(passwordEncoder.encode(admin.getPassword()));
         return adminRepository.save(admin);
     }
 
@@ -50,4 +54,16 @@ public class AdminServiceImpl implements AdminService {
         c.setResetPasswordExpiresAt(null);
         adminRepository.save(c);
     }
+
+    @Override
+    public UserDetails loadUserByEmail(String email) {
+        return adminRepository.findByEmail(email)
+            .orElseThrow(() -> new UsernameNotFoundException("Customer not found with email: " + email));
+    }
+
+    @Override
+    public Optional<Admin> findByEmail(String email) {
+        return adminRepository.findByEmail(email);
+    }
+
 }

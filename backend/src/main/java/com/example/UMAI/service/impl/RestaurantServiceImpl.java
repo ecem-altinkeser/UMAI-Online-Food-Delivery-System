@@ -1,5 +1,8 @@
 package com.example.UMAI.service.impl;
 
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -15,12 +18,14 @@ import java.util.concurrent.ThreadLocalRandom;
 @RequiredArgsConstructor
 public class RestaurantServiceImpl implements RestaurantService {
     private final RestaurantRepository restaurantRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public Restaurant saveRestaurant(Restaurant restaurant) {
         restaurant.setStatus("pending");
         double rating = ThreadLocalRandom.current().nextInt(30, 51) / 10.0;
         restaurant.setRating(rating);
+        restaurant.setPassword(passwordEncoder.encode(restaurant.getPassword()));
         return restaurantRepository.save(restaurant);
     }
 
@@ -81,6 +86,17 @@ public class RestaurantServiceImpl implements RestaurantService {
     @Override
     public void deleteRestaurant(Long id) {
         restaurantRepository.deleteById(id);
+    }
+
+    @Override
+    public UserDetails loadUserByEmail(String email) {
+        return restaurantRepository.findByEmail(email)
+        .orElseThrow(() -> new UsernameNotFoundException("Restaurant not found with email: " + email));
+    }
+
+    @Override
+    public Optional<Restaurant> findByEmail(String email) {
+        return restaurantRepository.findByEmail(email);
     }
 
 }

@@ -3,6 +3,9 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 import com.example.UMAI.service.interfaces.CourierService;
@@ -13,10 +16,12 @@ import com.example.UMAI.model.entity.Courier;
 @RequiredArgsConstructor
 public class CourierServiceImpl implements CourierService {
     private final CourierRepository courierRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public Courier saveCourier(Courier courier) {
         courier.setStatus("pending");
+        courier.setPassword(passwordEncoder.encode(courier.getPassword()));
         return courierRepository.save(courier);
     }
 
@@ -80,5 +85,16 @@ public class CourierServiceImpl implements CourierService {
             .orElseThrow(() -> new RuntimeException("Courier not found"));
         courier.setTotalGain(courier.getTotalGain() + tipAmount);
         courierRepository.save(courier);
+    }
+
+    @Override
+    public UserDetails loadUserByEmail(String email) {
+        return courierRepository.findByEmail(email)
+            .orElseThrow(() -> new UsernameNotFoundException("Customer not found with email: " + email));
+    }
+
+    @Override
+    public Optional<Courier> findByEmail(String email) {
+        return courierRepository.findByEmail(email);
     }
 }
