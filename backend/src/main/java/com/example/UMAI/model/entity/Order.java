@@ -63,7 +63,7 @@ public class Order {
     private Payment payment;
 
     @Column(name = "total_price")
-    private double totalPrice; // Total price of the order
+    private Double totalPrice; // Total price of the order
 
     @Column(name = "is_refund_requested")
     private Boolean isRefundRequested = false;
@@ -74,7 +74,7 @@ public class Order {
 
 
     @Column(name = "tip_amount")
-    private double tipAmount = 0.0; 
+    private Double tipAmount = 0.0; 
 
 
 

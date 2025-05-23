@@ -5,7 +5,7 @@ import "../css/RestaurantProfile.css";
 // Backend URL'lerinizi belirleyin, artık Menü işlemleri için
 const API_BASE_URL = "http://localhost:8080/api/menu-items";
 // Sabit restaurantId; dinamik hale getirmek isterseniz uygun şekilde düzenleyin.
-const RESTAURANT_ID = JSON.parse(localStorage.getItem("user"))?.user.id;
+const restaurant = JSON.parse(localStorage.getItem("user"));
 
 const RestaurantProfile = () => {
   const [menu, setMenu] = useState([]);
@@ -24,15 +24,20 @@ const RestaurantProfile = () => {
   const [cuisineTypes, setCuisineTypes] = useState([]);
   // Sayfa yüklendiğinde ilgili restoranın menü öğelerini veritabanından çekelim
   useEffect(() => {
+    const RESTAURANT_ID = restaurant?.user.id;
     axios
-      .get(`${API_BASE_URL}/list?restaurantId=${RESTAURANT_ID}`)
+      .get(`${API_BASE_URL}/list?restaurantId=${RESTAURANT_ID}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      })
       .then((response) => {
         setMenu(response.data);
       })
       .catch((error) => {
         console.error("Menü verileri alınırken hata oluştu:", error);
       });
-  }, [RESTAURANT_ID]);
+  }, [restaurant]);
 
   useEffect(() => {
     axios
@@ -54,14 +59,19 @@ const RestaurantProfile = () => {
     formData.append("price", parseFloat(newPrice));
     formData.append("category", newCategory);
     formData.append("description", newDescription);
-    formData.append("restaurantId", RESTAURANT_ID);
+    formData.append("restaurantId", restaurant.user.id);
 
     // Check if an image file is provided, append it
     if (imageFile) {
       formData.append("image", imageFile);
     }
     axios
-      .post(`${API_BASE_URL}/add-menu-item`, formData)
+      .post(`${API_BASE_URL}/add-menu-item`, formData, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`, // Add JWT token
+          "Content-Type": "multipart/form-data" // Required for FormData
+        }
+      })
       .then((response) => {
         setMenu([...menu, response.data]);
         setAdding(false);

@@ -119,7 +119,7 @@ public class ReviewController {
             restaurant.setRatingCount(1);
             System.out.println("Restaurant rating is null, setting it to: " + restaurant.getRating());
         }
-        restaurantService.saveRestaurant(restaurant);
+        restaurantService.updateRestaurant(restaurant);
     }
 
     /*

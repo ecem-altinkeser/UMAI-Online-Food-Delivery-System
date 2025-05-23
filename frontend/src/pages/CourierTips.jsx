@@ -3,6 +3,7 @@ import axios from "axios";
 
 export default function CourierTips() {
   const user = JSON.parse(localStorage.getItem("user"));
+  console.log("userr", user);
   const [deliveredOrders, setDeliveredOrders] = useState([]);
   const [tips, setTips] = useState([]);
   const [totalTip, setTotalTip] = useState(0);
@@ -18,11 +19,12 @@ export default function CourierTips() {
           `http://localhost:8080/api/courier/${user.user.id}/delivered-orders`,
           {
             headers: {
-              Authorization: `Bearer ${token}`,
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
             },
           }
         );
         const orders = res.data;
+        console.log("orders", orders);
         setDeliveredOrders(orders);
 
         // 2. For each order, fetch tip info with JWT token

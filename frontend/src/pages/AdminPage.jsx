@@ -13,6 +13,7 @@ const AdminPage = () => {
   const [cuisineName, setCuisineName] = useState("");
   const [imageFile, setImageFile] = useState(null);
   const [cuisines, setCuisines] = useState([]);
+  const [refundRequests, setRefundRequests] = useState([]);
 
   useEffect(() => {
     fetchPendingData();
@@ -20,14 +21,18 @@ const AdminPage = () => {
     fetchDiscounts();
     fetchCuisines();
     fetchRefundRequests();
-
   }, []);
-
-  const [refundRequests, setRefundRequests] = useState([]);
 
   const fetchRefundRequests = async () => {
     try {
-      const res = await axios.get("http://localhost:8080/api/refund/pending");
+      const res = await axios.get(
+        "http://localhost:8080/api/refund/pending",
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        }
+      );
       setRefundRequests(res.data);
     } catch (error) {
       console.error("Error fetching refund requests:", error);
@@ -183,8 +188,16 @@ const AdminPage = () => {
   };
 
   const handleRefundAction = async (id, action) => {
+    console.log("refund action");
     try {
-      await axios.put(`http://localhost:8080/api/refund/${action}/${id}`);
+      await axios.put(
+        `http://localhost:8080/api/refund/${action}/${id}`,
+        null,
+      {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
       fetchRefundRequests(); // Güncelleme sonrası yenile
     } catch (err) {
       console.error(`Failed to ${action} refund`, err);
