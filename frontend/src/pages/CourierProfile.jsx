@@ -6,11 +6,11 @@ import "../css/CourierProfile.css";
 
 export default function CourierProfile({ setIsLoggedIn }) {
   const user = JSON.parse(localStorage.getItem("user"));
-  const [firstname, setFirstname] = useState(user.firstname);
-  const [lastname, setLastname] = useState(user.lastname);
-  const [email, setEmail] = useState(user.email);
-  const [phone, setPhone] = useState(user.phoneNumber);
-  const [vehicle, setVehicle] = useState(user.vehicleType);
+  const [firstname, setFirstname] = useState(user.user.firstname);
+  const [lastname, setLastname] = useState(user.user.lastname);
+  const [email, setEmail] = useState(user.user.email);
+  const [phone, setPhone] = useState(user.user.phoneNumber);
+  const [vehicle, setVehicle] = useState(user.user.vehicleType);
   const [successMsg, setSuccessMsg] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deliveredOrders, setDeliveredOrders] = useState([]);

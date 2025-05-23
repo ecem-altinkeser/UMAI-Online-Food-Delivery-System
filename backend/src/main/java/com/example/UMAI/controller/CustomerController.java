@@ -2,6 +2,8 @@ package com.example.UMAI.controller;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import com.example.UMAI.model.dto.OrderResponseDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -106,9 +108,10 @@ public class CustomerController {
     }
 
     @GetMapping("/{customerId}/orders")
-    public ResponseEntity<List<Order>> getCustomerOrders(@PathVariable Long customerId) {
+    public ResponseEntity<List<OrderResponseDTO>> getCustomerOrders(@PathVariable Long customerId) {
         List<Order> orders = customerService.getCustomerOrders(customerId);
-        return ResponseEntity.ok(orders);
+        List<OrderResponseDTO> result = orders.stream().map(OrderResponseDTO::new).collect(Collectors.toList());
+        return ResponseEntity.ok(result);
     }
 
     @DeleteMapping("/delete/{id}")

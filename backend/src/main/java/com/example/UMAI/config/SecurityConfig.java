@@ -33,7 +33,8 @@ public class SecurityConfig {
                     "/api/discount/active-discount",
                     "/api/restaurant/all",
                     "/api/restaurant/all/**",
-                    "/api/menu-items/restaurant/**"
+                    "/api/menu-items/restaurant/**",
+                    "/api/review/restaurant/**"
                     ).permitAll()
                 .anyRequest().authenticated()
             )

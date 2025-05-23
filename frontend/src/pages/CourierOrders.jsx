@@ -11,6 +11,7 @@ export default function CourierOrders() {
   const [rejectedOrders, setRejectedOrders] = useState([]);
 
   const token = localStorage.getItem("token");
+  console.log("tokenc", token);
   const config = {
     headers: {
       Authorization: `Bearer ${token}`,
@@ -23,13 +24,21 @@ export default function CourierOrders() {
 
     // Availability
     axios
-      .get(`http://localhost:8080/api/courier/${courierId}/availability`, config)
+      .get(`http://localhost:8080/api/courier/${courierId}/availability`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
       .then((res) => setAvailable(res.data))
       .catch(() => {});
 
     // Incoming requests
     axios
-      .get(`http://localhost:8080/api/courier/${courierId}/order-requests`, config)
+      .get(`http://localhost:8080/api/courier/${courierId}/order-requests`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
       .then((res) => {
         console.log("🛠 order-requests payload:", res.data);
         if (Array.isArray(res.data)) {
@@ -46,7 +55,11 @@ export default function CourierOrders() {
 
     // Already accepted (in case of page reload)
     axios
-      .get(`http://localhost:8080/api/courier/${courierId}/orders`, config)
+      .get(`http://localhost:8080/api/courier/${courierId}/orders`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
       .then((res) => {
         const all = res.data;
         setAcceptedOrders(

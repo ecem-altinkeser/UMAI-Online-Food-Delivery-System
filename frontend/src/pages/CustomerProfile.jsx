@@ -32,8 +32,6 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
       return;
     }
     try {
-      const token = localStorage.getItem("token"); // Get JWT from storage
-
       const response = await fetch(
         `http://localhost:8080/api/customer/${customerId}/orders`,
         {
@@ -244,7 +242,10 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
     try {
       await fetch("http://localhost:8080/api/review/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify({
           orderId,
           rating: review.rating,
@@ -464,7 +465,7 @@ const CustomerProfile = ({ setIsLoggedIn }) => {
                 {orders.map((order) => (
                   <div key={order.id} className="order-box">
                     <h4>Order #{order.id}</h4>
-                    <p>Restaurant: {order.restaurant.restaurantName}</p>
+                    <p>Restaurant: {order.restaurantName}</p>
                     <p>Status: {order.status}</p>
                     <p>
                       Order Time: {new Date(order.orderTime).toLocaleString()}
