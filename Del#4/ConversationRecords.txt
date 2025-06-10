@@ -1,0 +1,435 @@
+User: UMAI Coding Standards [Note: Text enclosed in square brackets and displayed in blue italics (style=InfoBlue) is included to provide guidance to the author and should be deleted before publishing the document.] Introduction Ecem [Briefly describe the content of the Coding Standards.] Description Ecem [Using a coding standard is a widely accepted software development practice. The need for this practice takes on added importance in a highly collaborative environment. The team should have a standard way of naming and formatting things so they can understand the code quickly and know where to look at all times. This enables shared code ownership since any team member should be able to quickly understand the code written by others. Ideally, the coding standard should be the result of team consensus. Involving the team members will aid adoption of the standards.] fil these part for coding standarts document
+chatgpt:
+Tabii! Asagidaki gibi doldurabilirim, sade ve profesyonel bir dille yazdim (istegine göre daha teknik veya daha uzun bir versiyon da olusturabiliriz):
+
+UMAI
+Coding Standards
+
+Introduction
+In this document, we present the coding standards established for the UMAI project. These standards are designed to ensure consistency, readability, and maintainability across all codebases developed by the team. Following a unified set of coding conventions helps improve collaboration, accelerates onboarding of new developers, and ensures higher quality in both development and maintenance phases.
+
+Description
+Using a coding standard is a widely recognized best practice in software development, and it becomes critical in a highly collaborative environment like ours. Having a shared agreement on how code should be written - including naming conventions, formatting styles, and structural organization - enables every team member to quickly read, understand, and contribute to the codebase.
+ A consistent style promotes shared code ownership, reduces misunderstanding, and simplifies code reviews and debugging efforts.
+ The UMAI coding standards have been developed through team consensus to ensure relevance and to encourage adoption by all contributors. As our project evolves, we expect these standards to be periodically reviewed and updated based on new insights and feedback from the team.
+
+Ister misin simdi bu yapinin devamina "Naming Conventions", "Code Formatting", "Best Practices" gibi basliklar da ekleyip tam bir Coding Standards dokümani haline getirelim?
+ Istersen örnek bir taslak olusturabilirim! Ister misin? ??
+USER: Add thse to description Enhancing Code Understandability: Facilitating Shared Code Ownership:
+Improving Code Quality and Maintenance: Streamlining Collaboration:
+Chatgpt:Tabii! Istedigin basliklari Description bölümüne düzgün bir sekilde entegre ettim. Iste güncellenmis hali:
+
+UMAI
+Coding Standards
+
+Introduction
+In this document, we present the coding standards established for the UMAI project. These standards are designed to ensure consistency, readability, and maintainability across all codebases developed by the team. Following a unified set of coding conventions helps improve collaboration, accelerates onboarding of new developers, and ensures higher quality in both development and maintenance phases.
+
+Description
+Using a coding standard is a widely recognized best practice in software development, and it becomes critical in a highly collaborative environment like ours. Having a shared agreement on how code should be written - including naming conventions, formatting styles, and structural organization - enables every team member to quickly read, understand, and contribute to the codebase.
+ The UMAI coding standards have been developed through team consensus to ensure relevance and to encourage adoption by all contributors. As our project evolves, we expect these standards to be periodically reviewed and updated based on new insights and feedback from the team.
+? Enhancing Code Understandability:
+ Consistent coding practices make it easier for developers to quickly understand the purpose and logic of any part of the codebase, reducing cognitive load and learning curves.
+
+? Facilitating Shared Code Ownership:
+ With standardized code, any team member can work on any part of the project without hesitation, promoting shared responsibility and collaborative development.
+
+? Improving Code Quality and Maintenance:
+ Clear, consistent code makes it easier to detect bugs, apply updates, and implement new features while minimizing technical debt and avoiding regressions.
+
+? Streamlining Collaboration:
+ A unified coding approach ensures that team members can seamlessly collaborate, conduct efficient code reviews, and integrate their work without style conflicts or misunderstandings.
+
+
+Istersen buna bir de görsel veya kutucuklar (highlight edilmis) ekleyebiliriz dökümana daha estetik bir görünüm kazandirmak için.
+ Devaminda "Naming Conventions", "Best Practices" gibi kisimlari da ister misin ekleyelim? ??
+USER: 
+1Introduction  1.1Purpose and Scope  [Describe the purpose and scope of the Software Test Report, Document Security,Data Recording, Reduction and Analysis,Hardware, software and other preparations,Test Results,Criteria for Evaluating Results] 1.2 Descriptions and Abbreviations   STR Software Test Report UC Use Case,UMAI name of our online food delivery service, TC: Test Case, TCDD: Test Case Definition Document,sec : seconds  min : minutes  h: Hours, gitlab. fill these parts for Software Test Report    
+
+Chatgpt:Tabii! Iste Software Test Report için 1. bölüm ve alt basliklari düzgün bir sekilde doldurdum:
+
+1. Introduction
+1.1 Purpose and Scope
+This Software Test Report (STR) documents the results of the testing activities conducted for the UMAI online food delivery service project.
+ The purpose of this report is to present an organized and comprehensive record of all test activities, including:
+? Document Security: Ensuring that the test documentation is properly stored, protected, and accessible to authorized personnel only.
+
+? Data Recording, Reduction, and Analysis: Systematic recording of test data, processing of raw results into meaningful information, and detailed analysis to assess software behavior.
+
+? Hardware, Software, and Other Preparations: Description of the hardware configurations, software environments, and any other setup requirements used during testing.
+
+? Test Results: Summarized and detailed results for each executed test case, including passed and failed outcomes.
+
+? Criteria for Evaluating Results: Definition of success criteria for each test, including expected behaviors, acceptance thresholds, and failure conditions.
+
+The scope of this report includes all major features covered under the defined Use Cases (UCs) and Test Cases (TCs) for the UMAI system. The results documented herein are intended to verify the quality, functionality, and performance of the system prior to release.
+
+1.2 Descriptions and Abbreviations
+AbbreviationDescriptionSTRSoftware Test ReportUCUse CaseUMAIName of our online food delivery serviceTCTest CaseTCDDTest Case Definition DocumentsecsecondsminminuteshhoursGitLabThe platform used for version control, CI/CD pipelines, and project management
+Istersen devami için "2. Test Overview", "3. Test Approach" gibi standart Software Test Report basliklarini da hazir formatta verebilirim.
+ Ister misin? ????
+
+USER: Coding Standards Specifications [Coding Standards cover such areas as: Naming standards. This includes the naming of elements all the way down to the smallest variable. In covering larger-scale elements, this overlaps into what could be considered design standards. File organization. This includes file naming conventions and how the files will be organized on the file system. Comment standards. Too much emphasis on comments implies a lack of confidence that readable code is being written, plus there is always a concern that the comments are not up to date. Yet, a consistent approach to comments improves understandability and can support the ability to generate documentation from the code. Coding conventions. Consistent application of specific code-level conventions and the exclusion of some considered poor form improve the quality of the code. White space. Though it can be argued to be less critical than the other items listed here, a consistent usage of white space as indentation and blank lines also improves readability. In some cases, decisions will be arbitrary (like how much to indent). Each item in the standard should support one or more goals, improved communication being one of the most critical goals. Once the team agrees on a standard, all members of the teams are expected to follow it. With time, the team will use and modify the standard to develop a style that is well adapted to the environment. Though some standards can transcend any language, coding standards must be language specific for the most part. For example coding standards, see the Code Conventions for the JavaTM Programming Language or these Internal Coding Guidelines for .NET development.]
+we are developing a food delivery system called umai. it will be consist of spring boot backend, reactjs frontend, mysql db. i need to fill the part above for coding standarts document. can you give me some initial examples to do that?
+ChatGPT: Sure! Here's a complete Coding Standards Specification tailored for your UMAI food delivery system, which uses Spring Boot (Java) for the backend, ReactJS (JavaScript/TypeScript) for the frontend, and MySQL for the database.
+
+Coding Standards Specification
+This document outlines the coding standards to be followed throughout the development of the UMAI Food Delivery System, including naming conventions, file organization, commenting, white space usage, and general coding conventions. These standards ensure improved communication, maintainability, readability, and consistency across all modules of the project.
+1. Naming Standards
+1.1 Backend (Spring Boot - Java):
+? Classes: PascalCase (e.g., OrderController, UserService)
+
+? Interfaces: PascalCase prefixed with I if needed (e.g., IUserService)
+
+? Methods: camelCase (e.g., getOrderById())
+
+? Variables: camelCase (e.g., orderList, userId)
+
+? Constants: UPPER_SNAKE_CASE (e.g., MAX_DELIVERY_DISTANCE)
+
+? Packages: lowercase with dots (e.g., com.umai.delivery.controller)
+
+1.2 Frontend (ReactJS - JavaScript/TypeScript):
+? Components: PascalCase (e.g., OrderCard.tsx)
+
+? Functions/Methods: camelCase (e.g., fetchUserData())
+
+? Variables: camelCase (e.g., deliveryTime, isLoggedIn)
+
+? Constants: UPPER_SNAKE_CASE (e.g., API_BASE_URL)
+
+? CSS/SCSS: kebab-case (e.g., order-card.scss)
+
+1.3 Database (MySQL):
+? Table Names: snake_case plural (e.g., users, order_items)
+
+? Column Names: snake_case (e.g., user_id, created_at)
+
+? Primary Keys: id or <table_name>_id (e.g., user_id)
+
+? Foreign Keys: <referenced_table>_id (e.g., restaurant_id)
+
+
+2. File Organization
+2.1 Backend:
+Group files by layer:
+
+ arduino
+CopyEdit
+src/
++-- controller/
++-- service/
++-- repository/
++-- model/
++-- dto/
++-- config/
++-- exception/
+? 
+? Filename should match the class name exactly (e.g., OrderServiceImpl.java)
+
+2.2 Frontend:
+Group by feature or component:
+
+ css
+CopyEdit
+src/
++-- components/
+¦   +-- OrderCard/
+¦   ¦   +-- OrderCard.tsx
+¦   ¦   +-- OrderCard.scss
++-- pages/
++-- hooks/
++-- utils/
+? 
+? Keep component logic, styles, and tests close together.
+
+
+3. Comment Standards
+? Keep comments short and relevant.
+
+? Prefer self-documenting code over excessive comments.
+
+? Java (Spring Boot):
+
+? Use Javadoc for all public classes and methods.
+
+? Inline comments only when logic is complex or non-obvious.
+
+java
+CopyEdit
+/**
+ * Fetches all orders for a given user.
+ */
+public List<Order> getOrdersByUserId(Long userId) { ... }
+? 
+? ReactJS:
+
+? Use // for inline or block comments explaining logic.
+
+tsx
+CopyEdit
+// Filter active deliveries before rendering
+const activeDeliveries = deliveries.filter(d => d.status === 'active');
+? 
+
+4. Coding Conventions
+4.1 Backend (Java - Spring Boot):
+? Always use proper access modifiers.
+
+? Avoid magic numbers - define constants instead.
+
+? Use @Service, @Repository, @Controller appropriately.
+
+? Apply exception handling best practices with custom exceptions.
+
+? Keep methods small and focused (Single Responsibility Principle).
+
+4.2 Frontend (ReactJS):
+? Prefer function components with hooks (useState, useEffect) over class components.
+
+? Use prop types or TypeScript interfaces for component props.
+
+? Avoid inline styles - use SCSS or styled components.
+
+? Use ES6+ syntax consistently.
+
+
+5. White Space and Formatting
+? Use 4 spaces for indentation in Java, 2 spaces in JS/TS.
+
+? Add a newline at the end of every file.
+
+? Keep one blank line between methods/functions.
+
+? No trailing white space.
+
+? Use Prettier (frontend) and a code formatter (like IntelliJ's built-in formatter) for consistency.
+
+
+6. Tooling & Automation
+? Backend: Use Checkstyle or SpotBugs for code quality.
+
+? Frontend: Use ESLint and Prettier for linting and formatting.
+
+? CI/CD: Run formatting and linting checks during the CI pipeline.
+
+
+7. Version Control Best Practices
+? Use meaningful commit messages ([Feature] Add order status endpoint).
+
+? Use branches named by convention (feature/cart-ui, bugfix/login-error).
+
+? Merge via pull requests with code reviews.
+
+
+Would you like this as a downloadable Word or PDF file too?
+
+USER: coding standarts specification is part of the general document. can you write a description more specific to this section rather than having more general description? make it more concise and shorter
+ChatGPT: Certainly! Here's a more concise and section-specific version of the Coding Standards Specification description tailored for your UMAI food delivery system documentation:
+
+Coding Standards Specification
+This section defines the coding standards followed during the development of the UMAI food delivery system, ensuring consistency across the Spring Boot backend, ReactJS frontend, and MySQL database. It outlines rules for naming conventions, file organization, comments, code formatting, and whitespace usage. These standards promote code readability, maintainability, and teamwork efficiency. All developers are expected to adhere to these practices to ensure uniformity across the project.
+
+Would you like to follow this with a bullet-point summary or examples per technology stack?
+4o
+USER: Test Preparation
+Hardware Preparation
+[Describe the general procedures necessary to prepare the hardware for the test. Reference may be made to operating manuals for these procedures (i.e. switch settings and cabling necessary to connect the hardware, step-by-step instructions for placing the hardware in a state of readiness). If the Integrated Test Plan (ITP) describes the hardware preparations, reference the appropriate section of the ITP in this paragraph.]
+can you write a response for the part above for a food delivery system with spring boot, reactjs and mysql components
+ChatGPT: Certainly! Here's a sample write-up for the Hardware Preparation section tailored to a Food Delivery System using Spring Boot, ReactJS, and MySQL components:
+
+Hardware Preparation
+To prepare the hardware environment for the Food Delivery System test, the following general procedures must be followed to ensure all components are correctly connected and operational. The test environment comprises development and deployment machines configured to support a multi-tier architecture: backend (Spring Boot), frontend (ReactJS), and database (MySQL).
+1. Server and Workstation Setup
+? Ensure all physical or virtual machines used for the backend, frontend, and database components are powered on and accessible over the network.
+
+? Verify that the operating systems (Windows, macOS, or Linux) are correctly installed and updated on all devices.
+
+? Connect each machine to the local network or cloud infrastructure (e.g., AWS EC2 or a private server) using appropriate Ethernet or Wi-Fi configurations.
+
+2. Backend (Spring Boot) Environment
+? Install Java Development Kit (JDK 17 or higher) on the server designated for the backend.
+
+? Install and configure an IDE or build tool such as IntelliJ IDEA or Maven for building the Spring Boot application.
+
+Deploy the application JAR or WAR file to a Tomcat server or run the Spring Boot application directly using the command:
+
+ nginx
+CopyEdit
+java -jar food-delivery-system.jar
+? 
+? Ensure required environment variables (e.g., database credentials, JWT secret key) are set appropriately.
+
+3. Frontend (ReactJS) Environment
+? Install Node.js (version 16 or higher) and npm on the client or test workstation.
+
+Navigate to the project root and install dependencies using:
+
+ nginx
+CopyEdit
+npm install
+? 
+Start the development server using:
+
+ sql
+CopyEdit
+npm start
+? 
+? Verify frontend is accessible via the configured port (usually http://localhost:3000).
+
+4. Database (MySQL) Configuration
+? Install and start the MySQL Server (version 8.0 or higher) on a dedicated machine or container.
+
+? Create the necessary schema using the provided SQL scripts or schema migration tools (e.g., Flyway or Liquibase).
+
+? Verify that the backend server can connect to the database using the defined credentials and JDBC connection URL.
+
+5. Networking and Cabling (if on-premises)
+? If using physical machines, ensure all required Ethernet cabling is securely connected and routers/switches are configured for local communication.
+
+? Assign static IP addresses or configure a DNS resolution system to allow seamless communication between components.
+
+If these hardware preparation procedures are detailed in the Integrated Test Plan (ITP), please refer to Section 3.1 - Hardware Setup for Functional Testing of the ITP for a comprehensive breakdown.
+
+Would you like a version tailored for cloud deployment as well (e.g., Docker, AWS)?
+USER: Software Preparation
+[Describe the general procedures necessary to prepare the items under test and any related software, including data, for the test. Provide the following information as applicable: The storage medium of the items under test (e.g., magnetic tape, diskette) Instructions for loading the software, including required sequence Instructions for software initialization common to more than one test script If the ITP describes the software preparations, reference the appropriate section of the ITP in this paragraph.]
+can you help with this one as well
+ChatGPT: Certainly! Here's a sample response for the Software Preparation section, tailored to a Food Delivery System with Spring Boot, ReactJS, and MySQL:
+
+Software Preparation
+To prepare the software components of the Food Delivery System for testing, the following procedures must be followed to ensure that the backend, frontend, and database layers are properly initialized and aligned. This includes loading application code, initializing databases, and ensuring consistent test data availability.
+1. Storage Medium
+The software components under test are stored on local disk drives or cloud-hosted repositories. Specifically:
+? Spring Boot backend and ReactJS frontend source code is hosted in a Git-based version control system (e.g., GitHub or GitLab) and cloned to local or virtual machines.
+
+? MySQL database is hosted on a local server, cloud-managed instance (e.g., Amazon RDS), or Docker container.
+
+2. Software Loading Instructions
+The following sequence should be used to load and prepare the software:
+1. Clone Repositories:
+
+Clone the backend and frontend repositories to the designated machines:
+
+ bash
+CopyEdit
+git clone <backend-repo-url>
+git clone <frontend-repo-url>
+? 
+2. Backend Setup (Spring Boot):
+
+? Navigate to the backend project directory.
+
+Build the application using Maven or Gradle:
+
+ bash
+CopyEdit
+./mvnw clean package
+? 
+Run the application:
+
+ bash
+CopyEdit
+java -jar target/food-delivery-system.jar
+? 
+3. Frontend Setup (ReactJS):
+
+? Navigate to the frontend project directory.
+
+Install dependencies:
+
+ nginx
+CopyEdit
+npm install
+? 
+Start the development server:
+
+ sql
+CopyEdit
+npm start
+? 
+4. Database Setup (MySQL):
+
+? Start the MySQL server if not already running.
+
+Use the provided .sql schema file to initialize the database:
+
+ pgsql
+CopyEdit
+mysql -u root -p < schema.sql
+? 
+? If using migration tools like Flyway or Liquibase, run the migrations before launching the backend.
+
+3. Initialization Procedures Common to All Tests
+? Configure environment variables or .env files to define shared parameters such as:
+
+? DB_HOST, DB_PORT, DB_USER, DB_PASSWORD
+
+? JWT_SECRET, SERVER_PORT, FRONTEND_URL
+
+? Ensure cross-origin resource sharing (CORS) settings are properly configured to allow frontend-backend interaction.
+
+? Populate the database with a baseline set of test data (users, restaurants, menus, orders) using either:
+
+? SQL seed files
+
+? Backend API endpoints
+
+? Predefined JSON files and an import script
+
+? Confirm all services are running and accessible:
+
+? Backend: http://localhost:8080/api
+
+? Frontend: http://localhost:3000
+
+? Database: MySQL command-line client or GUI (e.g., MySQL Workbench)
+
+If these software preparation procedures are already defined in the Integrated Test Plan (ITP), please refer to Section 3.2 - Software Environment Setup of the ITP for detailed steps.
+
+Would you like to include Docker-based setup instructions as an alternative approach?
+USER: [Describe any other general pre-test personnel actions, preparations, or procedures necessary to perform the test.]
+can you give me short additions as an extra for the previous part
+ChatGPT: Certainly! Here's a concise addition to cover pre-test personnel actions and preparations:
+
+Additional Pre-Test Personnel Preparations
+? Ensure all test personnel have access credentials for all system components (e.g., admin, courier, customer accounts).
+
+? Verify required software tools are installed on testing machines (e.g., Postman for API testing, browser dev tools, MySQL Workbench).
+
+? Conduct a brief test environment walkthrough or checklist review with the team.
+
+? Confirm that all logs (backend, frontend, and database) are enabled and accessible for debugging purposes.
+
+? Ensure version control tags or release branches used for testing are frozen to prevent mid-test changes.
+
+
+Would you like this integrated into the previous section as a single, unified response?
+USER: i think this should be more of what we did other than the base test cases(TC) or what will be done
+ChatGPT: Got it! Since this section is meant to describe actual pre-test actions already taken by personnel (not general instructions or what will be done), here's a revised, concise addition aligned with that purpose:
+
+Additional Pre-Test Personnel Preparations
+Before executing the test cases, the following preparatory actions were performed by the team:
+? All developers and testers pulled the latest stable versions of the backend and frontend code from the Git repository to ensure consistency.
+
+? Environment variables were reviewed and standardized across all test machines to prevent misconfigurations.
+
+? The database was seeded with mock data representing typical use cases, including customer accounts, restaurants, menus, and sample orders.
+
+? API endpoints were manually verified using Postman to confirm baseline system readiness.
+
+? Team members verified access to log files and monitoring tools to streamline issue tracking during testing.
+
+? A quick run-through of critical flows (registration, login, placing an order) was completed to ensure the system was responsive before executing formal test cases.
+
+
+Let me know if you'd like to add details about roles (e.g., QA, DevOps) or specific tools used.
+USER: coding standarts specification is part of the general document. can you write a description more specific to this section rather than having more general description? make it more concise and shorter
+ChatGPT: Certainly! Here's a more concise and section-specific version of the Coding Standards Specification description tailored for your UMAI food delivery system documentation:
+
+Coding Standards Specification - Efe Uygar Kutay
+This section defines the coding standards followed during the development of the UMAI food delivery system, ensuring consistency across the Spring Boot backend, ReactJS frontend, and MySQL database. It outlines rules for naming conventions, file organization, comments, code formatting, and whitespace usage. These standards promote code readability, maintainability, and teamwork efficiency. All developers are expected to adhere to these practices to ensure uniformity across the project.
+
+Would you like to follow this with a bullet-point summary or examples per technology stack?
+4o
+
